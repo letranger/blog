@@ -4,7 +4,7 @@
 
 #+BEGIN_EXPORT html
 <nav class="cat-nav">
-<a href="#cat-Life">Life <span>143</span></a>
+<a href="#cat-Life">Life <span>144</span></a>
 <a href="#cat-Technology">Technology <span>85</span></a>
 <a href="#cat-Academic">Academic <span>30</span></a>
 <a href="#cat-Linux">Linux <span>27</span></a>
@@ -16,12 +16,13 @@
 </nav>
 #+END_EXPORT
 
-* Life（143）
+* Life（144）
 :PROPERTIES:
 :CUSTOM_ID: cat-Life
 :END:
 #+BEGIN_EXPORT html
 <div class="grid">
+<a class="card" href="posts/10%E5%B9%B4%E4%B9%8B%E5%BE%8C.html"><span class="card-img"><img src="images/thumbs/%E5%B9%BE%E4%BD%95%E7%B6%B2%E9%BB%9E%E9%A2%A8%E6%A0%BC%E7%9A%84%E5%81%B4%E8%87%89%E7%85%99%E6%96%97%E8%82%96%E5%83%8F.png.jpg" alt="" loading="lazy" /></span><span class="card-title">10年之後</span><span class="card-date">2026-12-06</span></a>
 <a class="card" href="posts/james-finished-his-entrance-examination.html"><span class="card-img"><img src="images/thumbs/dayone-2015-05-18.jpg.jpg" alt="" loading="lazy" /></span><span class="card-title">James finished his entrance examination</span><span class="card-date">2015-05-18</span></a>
 <a class="card" href="posts/vanessa-draws-her-class.html"><span class="card-img"><img src="images/thumbs/dayone-2015-05-18-vanessa.jpg.jpg" alt="" loading="lazy" /></span><span class="card-title">Vanessa draws her class</span><span class="card-date">2015-05-18</span></a>
 <a class="card" href="posts/oversleep-on-train.html"><span class="card-img"><img src="images/thumbs/dayone-2013-10-03.jpg.jpg" alt="" loading="lazy" /></span><span class="card-title">Overslept on the train</span><span class="card-date">2013-10-03</span></a>

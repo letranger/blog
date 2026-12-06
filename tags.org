@@ -36,6 +36,7 @@
 </nav>
 <details class="more-tags"><summary>其他標籤（49）</summary>
 <nav class="cat-nav tag-nav">
+<a href="#tag-Letranger">Letranger <span>2</span></a>
 <a href="#tag-security">security <span>2</span></a>
 <a href="#tag-CentOS">CentOS <span>2</span></a>
 <a href="#tag-Redhat">Redhat <span>2</span></a>
@@ -74,7 +75,6 @@
 <a href="#tag-DVD">DVD <span>1</span></a>
 <a href="#tag-D8">D8 <span>1</span></a>
 <a href="#tag-Latex">Latex <span>1</span></a>
-<a href="#tag-Letranger">Letranger <span>1</span></a>
 <a href="#tag-wiki">wiki <span>1</span></a>
 <a href="#tag-algorithm">algorithm <span>1</span></a>
 <a href="#tag-PGP">PGP <span>1</span></a>
@@ -664,6 +664,17 @@
 </div>
 #+END_EXPORT
 
+* Letranger（2）
+:PROPERTIES:
+:CUSTOM_ID: tag-Letranger
+:END:
+#+BEGIN_EXPORT html
+<div class="grid">
+<a class="card" href="posts/10%E5%B9%B4%E4%B9%8B%E5%BE%8C.html"><span class="card-img"><img src="images/thumbs/%E5%B9%BE%E4%BD%95%E7%B6%B2%E9%BB%9E%E9%A2%A8%E6%A0%BC%E7%9A%84%E5%81%B4%E8%87%89%E7%85%99%E6%96%97%E8%82%96%E5%83%8F.png.jpg" alt="" loading="lazy" /></span><span class="card-title">10年之後</span><span class="card-date">2026-12-06</span></a>
+<a class="card" href="posts/about.html"><span class="card-text">*Young-Chin Yen*, received the B.A. degree fromNTTC in 1992, the M.A.T. in infor…</span><span class="card-title">About Letranger</span><span class="card-date">2004-10-26</span></a>
+</div>
+#+END_EXPORT
+
 * security（2）
 :PROPERTIES:
 :CUSTOM_ID: tag-security
@@ -1050,16 +1061,6 @@
 #+BEGIN_EXPORT html
 <div class="grid">
 <a class="card" href="posts/latex.html"><span class="card-text">大家來學LaTex</span><span class="card-title">LaTex</span><span class="card-date">2005-05-17</span></a>
-</div>
-#+END_EXPORT
-
-* Letranger（1）
-:PROPERTIES:
-:CUSTOM_ID: tag-Letranger
-:END:
-#+BEGIN_EXPORT html
-<div class="grid">
-<a class="card" href="posts/about.html"><span class="card-text">*Young-Chin Yen*, received the B.A. degree fromNTTC in 1992, the M.A.T. in infor…</span><span class="card-title">About Letranger</span><span class="card-date">2004-10-26</span></a>
 </div>
 #+END_EXPORT
 
