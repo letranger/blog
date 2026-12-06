@@ -212,7 +212,7 @@
       posts "")
      "</div>\n#+END_EXPORT\n")))
 
-;; 歸檔：每一年一張整年月曆，有文章的日子是藍色圓點，滑過會跳出預覽
+;; 月曆（archive.html）：每一年一張整年月曆，有文章的日子是藍色圓點，滑過會跳出預覽
 (defun blog/calendar-month (y m posts)
   (let* ((first (calendar-day-of-week (list m 1 y)))
          (cells (make-list first "<span></span>"))
@@ -336,7 +336,7 @@
 (defun blog/write-pages (posts)
   (blog/write-page "index.org" blog/title
                    (concat (blog/masthead) "\n" (blog/timeline posts)))
-  (blog/write-page "archive.org" "歸檔" (blog/archive posts))
+  (blog/write-page "archive.org" "月曆" (blog/archive posts))
   (blog/write-page "categories.org" "分類" (blog/category-grid posts))
   (blog/write-page "tags.org" "標籤" (blog/tag-grid posts)))
 
