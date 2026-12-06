@@ -1,0 +1,9 @@
+#+TITLE: WordPress相關網站
+#+DATE: 2004-01-20
+#+CATEGORY: Technology
+#+FILETAGS: :blog:
+
+[[http://wordpress.org/]]\\
+[[http://zonble.twbbs.org/]]\\
+[[http://photomatt.net/]]\\
+[[http://zed1.com/b2/]]

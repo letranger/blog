@@ -1,0 +1,12 @@
+#+TITLE: NTSwitch
+#+DATE: 2006-10-19
+#+CATEGORY: Technology
+#+FILETAGS: :Windows:
+
+[[http://letranger.org/wordpress/?attachment_id=215][NTSwitch]]\\
+聽說是一支由匈奴--不對，是匈牙利人寫的工具\\
+聽說可以分文不花就將2000 professtional變成2000 server, 將xp professional變成xp server\\
+聽說有人成功，有人裝完後立刻再裝ghost\\
+anyway,沒試過
+
+ps.最近的聽說(http://www.tiec.tp.edu.tw/lifetype/post/102/5490)是：解析度要改為800*600，否則畫面會空無一物... 那不就要在執行之前就先改好解析度了嗎????

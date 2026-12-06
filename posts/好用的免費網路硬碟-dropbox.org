@@ -1,0 +1,7 @@
+#+TITLE: 好用的免費網路硬碟-DropBox
+#+DATE: 2010-05-20
+#+CATEGORY: Technology
+#+FILETAGS: :Dropbox:
+
+[[file:../images/referral_ill_1.jpg]]\\
+這 是個極好用的免費網路空間，只要建好帳號、在電腦上裝好軟體，就可以把這個免費的網路空間當作一般的資料夾來用，更方便的是...可以在數台電腦裝上 Dropbox的軟體，這些資料就會自動在這些電腦裡同步.....:D

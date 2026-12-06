@@ -1,0 +1,6 @@
+#+TITLE: Googoe Movie Previews
+#+DATE: 2006-06-26
+#+CATEGORY: Technology
+#+FILETAGS: :Google:
+
+http://video.google.com/movietrailers.html

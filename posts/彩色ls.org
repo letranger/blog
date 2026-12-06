@@ -1,0 +1,10 @@
+#+TITLE: 彩色ls
+#+DATE: 2006-04-06
+#+CATEGORY: Technology
+#+FILETAGS: :Linux:
+
+- 安裝gnuls\\
+  cd /usr/ports/misc/gnuls\\
+  make install clean
+- 於~/.shrc中加入\\
+  alias ls='gnuls --color'

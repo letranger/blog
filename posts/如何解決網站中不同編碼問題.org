@@ -1,0 +1,12 @@
+#+TITLE: 如何解決網站中不同編碼問題
+#+DATE: 2004-03-17
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+在 [[http://xfile.xjp.ks.edu.tw][電腦教室首頁]] 上裝了MT充當門面後,順便將httpd.conf中的AddDefaultCharset改為UTF-8,\\
+結果原本的一些舊網頁全部都變成亂碼,再改回來Big5, MT又變成亂碼,\\
+最糟的是,原本可以正常顯示的學生網頁全部都要手動加上編碼才會正常顯示
+
+#+begin_quote
+結果...原來這問題有個很簡單的解決方式....把http.conf中那行AddDefaultCharset*#*掉....
+#+end_quote

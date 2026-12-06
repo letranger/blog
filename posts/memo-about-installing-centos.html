@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>memo about installing CentOS</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">memo about installing CentOS</h1>
+<p class="post-meta"><span class="date">2007 年 9 月 11 日 週二</span> · <a href="../categories.html#cat-Linux">Linux</a> · <a href="../tags.html#tag-CentOS">#CentOS</a></p>
+
+<ol class="org-ol">
+<li>檢查一下網路的幾個相關設定檔：<br />
+/etc/sysconfig/network<br />
+/etc/sysconfig/network-scripts/ifcfg-eth0, ifcfg-eth1, ifcfg-eth2<br />
+/etc/resolv.conf<br />
+/etc/hosts<br />
+前三個設定其實在光碟安裝過程都已設定，除非有誤，否則不需要更改。<br />
+hosts 則將區域網路中的 IP 與主機名稱手動輸入。</li>
+<li>設定 Yum 網路更新：<br />
+cd /etc/yum.repos.d<br />
+cp CentOS-Base.repo tnc-mirror.repo<br />
+mv CentOS-Base.repo CentOS-Base.default<br />
+vi tnc-mirror.repo (修改成<a href="ftp://ftp2.tnc.edu.tw/pub1/centos">ftp://ftp2.tnc.edu.tw/pub1/centos</a>&hellip;)<br />
+rpm &ndash;import <a href="ftp://ftp2.tnc.edu.tw/pub1/centos/RPM-GPG-KEY-CentOS-4">ftp://ftp2.tnc.edu.tw/pub1/centos/RPM-GPG-KEY-CentOS-4</a><br />
+yum -y update</li>
+<li>設定 i18n終端機中文支援<br />
+vi /etc/sysconfig/i18n<br />
+原始內容是→<br />
+LANG="zh_TW.UTF-8"<br />
+SUPPORTED="zh_TW.UTF-8:zh_TW:zh:en_US.UTF-8:en_US:en"<br />
+SYSFONT="latarcyrheb-sun16"<br />
+改成這樣：<br />
+LANG="zh_TW.Big5"<br />
+SUPPORTED="zh_TW.Big5:zh_TW.UTF-8:zh_TW:zh:en_US.UTF-8:en_US:en"<br />
+SYSFONT="latarcyrheb-sun16"</li>
+<li>yum -y install sysstat<br />
+mpstat -P ALL</li>
+<li>rsync遠端備份: <a href="http://linux.tnc.edu.tw/techdoc/rsync.htm">http://linux.tnc.edu.tw/techdoc/rsync.htm</a></li>
+</ol>
+
+<nav class="post-nav"><a class="newer" href="freebsd-忘記root密碼重新設定root密碼.html">← FreeBSD 忘記root密碼/重新設定root密碼</a><a class="older" href="test-3.html">超乎想像.... →</a></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+#+TITLE: kdb120
+#+DATE: 2003-07-17
+#+CATEGORY: Technology
+
+[[http://omega.idv.tw/kdb120/]]

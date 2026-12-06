@@ -1,0 +1,16 @@
+#+TITLE: 刪除大量檔案的方式
+#+DATE: 2008-04-08
+#+CATEGORY: Linux
+#+FILETAGS: :FreeBSD:
+
+在FreeBSD的/var/spool/clientmqueue下累積了大量的檔案，檔名多為
+
+#+begin_quote
+dfm36JIRT1012327 dfm33LBxlQ038458
+#+end_quote
+
+使用=rm -rf *=時回報檔案數量太多，無法刪除 另一個方法：
+
+#+begin_quote
+ls -l awk ‘{print $9}’ xargs rm
+#+end_quote

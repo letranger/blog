@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BlogMap</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">BlogMap</h1>
+<p class="post-meta"><span class="date">2006 年 5 月 9 日 週二</span> · <a href="../categories.html#cat-Technology">Technology</a> · <a href="../tags.html#tag-blog">#blog</a></p>
+
+<p>
+這個東西可以顯示Blog所在位置及附近的Blog同好，將BlogMap加入Blog的*可能*程序如下：
+</p>
+
+<ol class="org-ol">
+<li>到<a href="http://mmap.no-ip.info/">這個</a>網站來查自己Blog所在的經緯度。</li>
+
+<li>到這個<a href="http://www.feedmap.net/BlogMap/submit.aspx">網站</a>來為自己的Blog申請一筆記錄：在”Enter your blog (or feed) url”的這個空格上填入Blog的ATOM或RSS,然後按Submit Blog!，這會帶出另一個網頁要求填入詳細地址或經緯度。</li>
+
+<li>在”Enter latitude/longitude coordinates:“的兩個空格填入步驟1.所查到的經緯度，再按一次Submit就OK了。</li>
+
+<li><p>
+將申請好的BlogMap放到自己的Blog上：這必須要手動修改blog的template，一般是放在sidebar這類側邊欄，找一個適當的地方填入如下的code(以下是以<a href="http://www.blogspot.com">blogspot</a>的atom為例):
+</p>
+
+<blockquote>
+<p>
+
+</p>
+
+<h2>
+
+<p>
+BlogMap
+</p>
+
+<script type="text/javascript" src="http://www.feedmap.net/blogmap/blogapi.ashx?method=blogmapbadge&feed=http://你的BLOG.blogspot.com/atom.xml"></script>
+</blockquote></li>
+
+<li><p>
+本來以為應該是到這裡就OK了，但是根本沒反應，後來索興再去做一次update locateion，得到的訊息是：“No geo tags (such as ICBM or geoposition) found in your feed; Cannot update location.”。所以就找到首頁(也可以是header.php)手動加入底下這段code(放到
+</p>
+
+<head>
+
+<p>
+和
+</p>
+
+<title>
+
+<p>
+之間即可)：
+</p>
+
+<blockquote>
+<p>
+
+</p>
+
+<META NAME="geo.position" CONTENT="22.61481711155728; 120.3324609410021">
+
+<META NAME="geo.placename" CONTENT="Feng-Shan, Kaohsiung">
+
+<META NAME="geo.region" CONTENT="TW-KHH">
+</blockquote>
+
+<p>
+上面這段code的geo.position要填上步驟1.所查到的經緯度；geo.placename則是填上所在地名；至於geo.region則有固定格式，台灣地區各大城市的代號如下(依據ISO3166-2 regions for TW)：
+</p>
+
+<blockquote>
+<p>
+TW-KHH : Kaohsiung TW-TPE : Taipei TW-CYI : Chisyi TW-HSZ : Hsinchu TW-KEE : Keelung TW-TXG : Taichung TW-TNN : Tainan TW-CHA : Changhua TW-CYI : Chiayi TW-HSZ : Hsinchu TW-HUA : Hualien TW-ILA : Ilan TW-KHH : Kaohsiung TW-MIA : Miaoli TW-NAN : Nantou TW-PEN : Penghu TW-PIF : Pingtung TW-TXG : Taichung TW-TNN : Tainan TW-TPE : Taipei TW-TTT : Taitung TW-TAO : Taoyuan TW-YUN : Yunlin
+</p>
+</blockquote></li>
+
+<li>最後再到feedmap做一次<a href="http://www.feedmap.net/BlogMap/ping.aspx">update location</a></li>
+</ol>
+
+<p>
+P.S. 上面的程序不保證正確，甚至有可能多做了我不知道的、不必要的工作，但是我手上的三個BLOG都依上述程序加上BlogMap了。
+</p>
+
+<nav class="post-nav"><a class="newer" href="蘇格拉底搬進清大.html">← 蘇格拉底搬進清大</a><a class="older" href="wordpress中文化.html">wordpress中文化 →</a></nav>
+</div>
+</body>
+</html>

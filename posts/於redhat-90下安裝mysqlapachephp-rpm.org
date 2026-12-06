@@ -1,0 +1,37 @@
+#+TITLE: 於Redhat 9.0下安裝mysql+apache+php (RPM)
+#+DATE: 2003-09-17
+#+CATEGORY: Linux
+#+FILETAGS: :Redhat:
+
+[find的語法]\\
+find /mnt/cdrom -type f | grep -i perl
+
+1. MySQL\\
+   進入CD2的RPM目錄\\
+   cd /mnt/cdrom/RedHat/RPMS,安裝MySQL的perl相依套件\\
+   rpm -ivh MySQL-shared-3.23.54a-1.i386.rpm\\
+   (上述rpm是為了提供libmysqlclient.so.10 ,可於ftp://at.rpmfind.net/linux/MySQL/Downloads/MySQL-3.23/MySQL-shared-3.23.54a-1.i386.rpm找到)\\
+   rpm -ivh perl-CGI-2.81-88.i386.rpm\\
+   rpm -ivh perl-DBD-MySQL-2.1021-3.i386.rpm\\
+   rpm -ivh perl-DBI-1.32-5.i386.rpm\\
+   rpm -ivh mysql-3.23.54a-11.i386.rpm\\
+   rpm -ivh mysql-devel-3.23.54a-11.i386.rpm\\
+   rpm -ivh mysql-server-3.23.54a-11.i386.rpm\\
+   查詢是否有MySQL帳號及群組,\\
+   grep mysql /etc/passwd\\
+   沒有就建立\\
+   groupadd -g 27 mysql\\
+   useradd -u 27 -g mysql -d /usr/local/mysql/data -M mysql\\
+   拷貝,修改my.cnf
+
+建立資料庫\\
+/usr/bin/mysql_install_db
+
+執行檔在:/etc/rc.d/init.d/mysqld\\
+可以 /etc/rc.d/init.d/mysqld restart方式啟動\\
+也可以ntsysv方式使其自動開機啟動\\
+設定root密碼\\
+/usr/bin/mysqladmin -u root password ‘密碼'\\
+-----\\
+2.安裝apache\\
+3.安裝php, php-mysql

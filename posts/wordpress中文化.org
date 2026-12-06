@@ -1,0 +1,11 @@
+#+TITLE: wordpress中文化
+#+DATE: 2006-05-09
+#+CATEGORY: Technology
+#+FILETAGS: :blog:
+
+1. 到[[http://rt.openfoundry.org/Foundry/Project/Download/Attachment/57477/40218/zhtw.tgz][OpenFoundry]]下載語系檔
+2. 將解開的language資料夾放到wp-includes目錄下
+3. 修改wp-config.php，將\\
+   define ('WPLANG', '');\\
+   改成\\
+   define ('WPLANG', 'zh_TW');

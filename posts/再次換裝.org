@@ -1,0 +1,6 @@
+#+TITLE: 再次換裝
+#+DATE: 2003-07-26
+#+CATEGORY: Technology
+#+FILETAGS: :blog:web:
+
+從[[http://penk.no-ip.org/][. : [penk's blog] : .]]借用了CSS來換新裝,我想日後就以這個為底來做細部修正了...

@@ -1,0 +1,34 @@
+#+TITLE: 有關newsyslog rotate後access.log不會重新記錄的問題
+#+DATE: 2004-02-23
+#+CATEGORY: Technology
+#+FILETAGS: :Linux:Apache:
+
+發信人: Jian-Da Li &ltjdli@FreeBSD.csie.NCTU.edu.tw>, 看板: bsd\\
+標 題: Re: 奇怪的 newsyslog\\
+發信站: NCTU CSIE FreeBSD Server (Wed May 14 09:05:13 1997)\\
+轉信站: star!news.ee.nthu!news.cis.nctu!UUserv.Net.tw!aidebbs!netnews.csie.nct
+
+一年3000篇的碩碩 &ltShuo.bbs@BBS.me.nctu.edu.tw> 提到:\\
+> ==> 在 cchuang@ms.nctu.edu.tw (Chao-cheng Huang) 的文章中提到:\\
+> : Hi,\\
+> : 當我使用 newsyslog 去 maintain apach 的 log file 的時候,\\
+> : 奇怪的事情發生了...\\
+> : 每當 newsyslog 幫我整理過 httpd-access.log 以及 httpd-error.log\\
+> : 以後, apache 就不幫我再繼續 log 下去了 :~\\
+> : 如此, 每次我都要 make reinstall and re-run httpd 才可以.\\
+> : 難道說 newsyslog 與 apache 相沖嗎? 可否請有經驗的網友提供我一些建議?\\
+> : 謝謝您的指教了.\\
+> 不用啊... kill -HUP =cat ~apache_http/logs/httpd.pid= 就好啦\\
+> 不需要 reinstall 啦...\\
+> 要不然你可能要自己改 newsyslog 的 source ..\\
+> 讓他 rotate 完後也去 kill -HUP 一下 httpd
+
+apache 跟 squid 都不會 re-open log file，所以當你動到 log file\\
+後需要 kill -1。新版的 newsyslog.conf 可以指定 pid file，未來會\\
+從 3.0-current 加入到 2.2S
+
+---
+
+李 建 達 (Jian-Da Li) !(交大資工)\\
+E-Mail ： &ltjdli@csie.nctu.edu.tw>\\
+http://www.csie.nctu.edu.tw/~jdli

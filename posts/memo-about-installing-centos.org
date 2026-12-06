@@ -1,0 +1,32 @@
+#+TITLE: memo about installing CentOS
+#+DATE: 2007-09-11
+#+CATEGORY: Linux
+#+FILETAGS: :CentOS:
+
+1. 檢查一下網路的幾個相關設定檔：\\
+   /etc/sysconfig/network\\
+   /etc/sysconfig/network-scripts/ifcfg-eth0, ifcfg-eth1, ifcfg-eth2\\
+   /etc/resolv.conf\\
+   /etc/hosts\\
+   前三個設定其實在光碟安裝過程都已設定，除非有誤，否則不需要更改。\\
+   hosts 則將區域網路中的 IP 與主機名稱手動輸入。
+2. 設定 Yum 網路更新：\\
+   cd /etc/yum.repos.d\\
+   cp CentOS-Base.repo tnc-mirror.repo\\
+   mv CentOS-Base.repo CentOS-Base.default\\
+   vi tnc-mirror.repo (修改成[[ftp://ftp2.tnc.edu.tw/pub1/centos]]...)\\
+   rpm --import [[ftp://ftp2.tnc.edu.tw/pub1/centos/RPM-GPG-KEY-CentOS-4]]\\
+   yum -y update
+3. 設定 i18n終端機中文支援\\
+   vi /etc/sysconfig/i18n\\
+   原始內容是→\\
+   LANG="zh_TW.UTF-8"\\
+   SUPPORTED="zh_TW.UTF-8:zh_TW:zh:en_US.UTF-8:en_US:en"\\
+   SYSFONT="latarcyrheb-sun16"\\
+   改成這樣：\\
+   LANG="zh_TW.Big5"\\
+   SUPPORTED="zh_TW.Big5:zh_TW.UTF-8:zh_TW:zh:en_US.UTF-8:en_US:en"\\
+   SYSFONT="latarcyrheb-sun16"
+4. yum -y install sysstat\\
+   mpstat -P ALL
+5. rsync遠端備份: [[http://linux.tnc.edu.tw/techdoc/rsync.htm]]

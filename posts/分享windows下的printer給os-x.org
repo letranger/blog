@@ -1,0 +1,8 @@
+#+TITLE: 分享windows下的printer給OS X
+#+DATE: 2004-03-17
+#+CATEGORY: Technology
+#+FILETAGS: :Windows:Mac:
+
+這個問題著實困擾了我很長一段時間\\
+直到我找到這個網站....\\
+http://www.oikos.com.tw/modules/news/article.php?storyid=682

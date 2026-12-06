@@ -1,0 +1,18 @@
+#+TITLE: Bluetooth+notebook+Mobile phone
+#+DATE: 2003-06-11
+#+CATEGORY: Technology
+#+FILETAGS: :bluetooth:
+
+Bluetooth USB Dongle + PISMO + T86 = ?\\
+​* * *\\
+[[http://www.idealo.de/folder/Product/63/7/63714/produktbild_mittel.gif]]\\
+*看過[[http://support.dlink.com/products/view.asp?productid=DWB-120M][DWB-120M]]嗎?*\\
+[[http://www.dlinktw.com.tw/dk2/index.asp][D-Link]]替[[http://www.apple.com.tw][Apple]]出的[[http://www.magic-link.com.tw/FAQ/FAQ-BT&W%20LAN/BlueTooth-Introd2.htm][藍芽]]接收器，\\
+一樣是[[http://www.billionton.com/english/product/USBBT02-X.htm][藍芽接收器]]，就是有人有辦法做的比較漂亮。
+
+最近打算買個來裝在我的PISMO上，用來連我的[[http://www.sonyericsson.com/T68/][T68]]，看看能玩出什麼花樣來\\
+聽說可以用T68來控制PISMO，用來做無線簡報控制，不過好像要寫一些applescript，\\
+but，\\
+就算不行，起碼可以拿[[http://www.apple.com.tw:16080/isync/][iSync]]來編電話簿吧...]...
+
+能拿來寫論文嗎？

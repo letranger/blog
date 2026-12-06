@@ -1,0 +1,12 @@
+#+TITLE: 期刊/研討會
+#+DATE: 2004-04-30
+#+CATEGORY: Academic
+#+FILETAGS: :journal:research:
+
+1. 中華民國大學遠距教育實施現況, 2001/04/06, 原文刊於「第五屆全球華人學習科技研討會/第十屆國際電腦輔助教學研討會」大會論文集pp266-273. [[http://letranger.org/images/icon-pdf.gif]]
+2. 資訊科技融入學習領域設計策略初探, 2001/09/02, 原文載於「新世紀課程教學－九年一貫課程議題教育研討會」資訊教育程序手冊pp45-55. [[http://letranger.org/images/icon-pdf.gif]]
+3. 網路問卷的界面設計初探, 2001/10/27, 原文發表於「第五屆華人社會心理與教育測驗學術研討會」. [[http://letranger.org/images/icon-pdf.gif]]
+4. 資訊科技融入各學習領域之實施模式、策略與實例, 2001/10/10, 原文發表於「第十五屆CAI教學研討會」[[http://letranger.org/images/icon-pdf.gif]]
+5. 我國大學校院遠距教育實施現況與問題, 2001/06/07, 原文刊於視聽教育43卷2期pp23-42. [[http://letranger.org/images/icon-pdf.gif]]
+6. 資訊科技融入語文領域教學, 2002/04/22, 原文刊於資訊與教育88期pp47-55. [[http://letranger.org/images/icon-pdf.gif]]
+7. 協同合作式圖書推薦系統, 2002/10/31, 原文發表於[TANET2002]. [[http://letranger.org/images/icon-pdf.gif]]

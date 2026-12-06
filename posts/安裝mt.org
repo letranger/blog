@@ -1,0 +1,6 @@
+#+TITLE: 安裝MT
+#+DATE: 2003-08-31
+#+CATEGORY: Technology
+#+FILETAGS: :blog:
+
+[[http://blog.brain-c.com/archives/000001.html][阿基的布落格之都: MT 中文小攻略]]

@@ -1,0 +1,9 @@
+#+TITLE: 100美元的筆記型電腦
+#+DATE: 2005-12-08
+#+CATEGORY: Transaction
+#+FILETAGS: :Mac:
+
+100美元？連LCD都買不到吧？\\
+第一次聽到這個計劃時我心理這樣納悶著。\\
+[[file:../images/100laptop.jpg]]\\
+[[https://mitadmissions.org/blogs/entry/100_laptop_unveiled/][$100 Laptop]]

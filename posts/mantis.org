@@ -1,0 +1,10 @@
+#+TITLE: Mantis
+#+DATE: 2004-08-06
+#+CATEGORY: Life
+#+FILETAGS: :James:
+
+[[file:../images/mantis-1.jpg]]\\
+Look!! Here is a mantis!!
+
+[[file:../images/mantis-2.jpg]]\\
+Are you scared yet?

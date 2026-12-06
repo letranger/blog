@@ -1,0 +1,10 @@
+#+TITLE: upgrade package for FreeBSD
+#+DATE: 2007-01-09
+#+CATEGORY: Technology
+#+FILETAGS: :FreeBSD:
+
+#+begin_export html
+  <pre><code>
+  portupgrade -f -N -C -D -y portname
+  </code></pre>
+#+end_export

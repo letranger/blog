@@ -1,0 +1,7 @@
+#+TITLE: James and Joanne
+#+DATE: 2004-08-26
+#+CATEGORY: Life
+#+FILETAGS: :James:
+
+[[file:../images/james-joanne.jpg]]\\
+James and Joanne in Kitty School

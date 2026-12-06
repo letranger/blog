@@ -1,0 +1,8 @@
+#+TITLE: 主機搬家-重新開張
+#+DATE: 2005-10-04
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+將主機從家中書房移至學校電腦教室,其實暑假就搬來了,只是忙到現在才找出時間改設定,到powerdns去改ip和domain name的對應...
+
+letranger.org終於又重新開張了....

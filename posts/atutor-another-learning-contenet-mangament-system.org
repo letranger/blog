@@ -1,0 +1,8 @@
+#+TITLE: ATutor - Another Learning Contenet Mangament System
+#+DATE: 2006-04-20
+#+CATEGORY: Technology
+#+FILETAGS: :Atutor:moodle:
+
+[[http://www.atutor.ca/][ATutor]]，繼[[http://moodle.org/][moodle]]後又發現另一套LMS，加拿大出品
+
+有空再來研究，也許會換掉[[http://mail.tnfsh.tn.edu.tw/403/][RUN了很久的教學平台]]也說不定....

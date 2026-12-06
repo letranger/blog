@@ -1,0 +1,10 @@
+#+TITLE: FreeBSD 忘記root密碼/重新設定root密碼
+#+DATE: 2007-09-13
+#+CATEGORY: Linux
+#+FILETAGS: :FreeBSD:
+
+1. 重新開機後, 進入倒數10秒時, 按Space鍵
+2. boot -s
+3. fsck
+4. mount -a
+5. passwd (即可重新設定root密碼)

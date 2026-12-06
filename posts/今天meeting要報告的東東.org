@@ -1,0 +1,7 @@
+#+TITLE: 今天meeting要報告的東東
+#+DATE: 2003-06-23
+#+CATEGORY: Academic
+#+FILETAGS: :NTNU:
+
+[[http://x0.xjp.ks.edu.tw/letranger/archives/Writing%20Technical%20Papers.ppt][Download file]]\\
+一篇討論如何撰寫科技論文、如何準備口試的文章。

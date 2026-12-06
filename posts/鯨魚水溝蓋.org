@@ -1,0 +1,9 @@
+#+TITLE: 鯨魚水溝蓋
+#+DATE: 2007-11-25
+#+CATEGORY: Life
+#+FILETAGS: :penghu:
+
+利用一天的時間回故鄉一趟 在鯨魚洞看到這個特殊的水溝蓋...
+
+#+caption: whale
+[[file:../images/whale.jpg]]

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>讓xp允許兩個使用者登入</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">讓xp允許兩個使用者登入</h1>
+<p class="post-meta"><span class="date">2006 年 4 月 17 日 週一</span> · <a href="../categories.html#cat-Technology">Technology</a> · <a href="../tags.html#tag-Windows">#Windows</a> · <a href="../tags.html#tag-SAS">#SAS</a></p>
+
+<p>
+為了跑<a href="http://www.sas.com/">SAS</a>這套該死的軟體，忍痛將家用電腦從2000 server沉淪至xp，卻同時也失去了一些2000下我最常用的功能：軟體mirror和多人同時登入(遠端桌面連線時非常有用)。
+</p>
+
+<p>
+目前軟體mirror看來是無解，不過同時登入倒是找到了解決方案：<br />
+</p>
+<ol class="org-ol">
+<li>下載<a href="http://letranger.org/wordpress/wp-content/uploads/2006/04/termsrv.exe">這個</a>，解開。<br /></li>
+<li>將遠端桌面連線關閉。<br /></li>
+<li>合併裡面的reg檔，或手動修改登錄檔: HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Terminal Server\Licensing Core 新增一DWORD值 EnableConcurrentSessions 數值改為 1。<br /></li>
+<li>替換DLL檔: 以安全模式重開機，登入administrator，進入C:\Windows\system32 刪除termsrv.dll，換掉成新的termsrv.dll，重新正常啟動。<br /></li>
+<li>重新啟動遠端桌面連線功能。</li>
+</ol>
+
+<p>
+參考網站：
+</p>
+
+<ol class="org-ol">
+<li><a href="http://home.pchome.com.tw/web/remotexp/">http://home.pchome.com.tw/web/remotexp/</a></li>
+<li><a href="http://www.pcdvd.com.tw/showthread.php?t=505672&amp;goto=nextoldest">http://www.pcdvd.com.tw/showthread.php?t=505672&amp;goto=nextoldest</a></li>
+</ol>
+
+<nav class="post-nav"><a class="newer" href="找論文.html">← 找論文</a><a class="older" href="512m或1024m.html">512M或1024M →</a></nav>
+</div>
+</body>
+</html>

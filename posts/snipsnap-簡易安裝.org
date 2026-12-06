@@ -1,0 +1,6 @@
+#+TITLE: SnipSnap 簡易安裝
+#+DATE: 2003-08-30
+#+CATEGORY: Technology
+#+FILETAGS: :blog:
+
+[[http://zopezen.tcchou.org/space/SnipSnap%20%E7%B0%A1%E6%98%93%E5%AE%89%E8%A3%9D/view][TCC's Blog - SnipSnap 簡易安裝]]

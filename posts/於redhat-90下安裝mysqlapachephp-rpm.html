@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>於Redhat 9.0下安裝mysql+apache+php (RPM)</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">於Redhat 9.0下安裝mysql+apache+php (RPM)</h1>
+<p class="post-meta"><span class="date">2003 年 9 月 17 日 週三</span> · <a href="../categories.html#cat-Linux">Linux</a> · <a href="../tags.html#tag-Redhat">#Redhat</a></p>
+
+<p>
+[find的語法]<br />
+find /mnt/cdrom -type f | grep -i perl
+</p>
+
+<ol class="org-ol">
+<li>MySQL<br />
+進入CD2的RPM目錄<br />
+cd /mnt/cdrom/RedHat/RPMS,安裝MySQL的perl相依套件<br />
+rpm -ivh MySQL-shared-3.23.54a-1.i386.rpm<br />
+(上述rpm是為了提供libmysqlclient.so.10 ,可於<a href="ftp://at.rpmfind.net/linux/MySQL/Downloads/MySQL-3.23/MySQL-shared-3.23.54a-1.i386.rpm%E6%89%BE%E5%88%B0">ftp://at.rpmfind.net/linux/MySQL/Downloads/MySQL-3.23/MySQL-shared-3.23.54a-1.i386.rpm%E6%89%BE%E5%88%B0</a>)<br />
+rpm -ivh perl-CGI-2.81-88.i386.rpm<br />
+rpm -ivh perl-DBD-MySQL-2.1021-3.i386.rpm<br />
+rpm -ivh perl-DBI-1.32-5.i386.rpm<br />
+rpm -ivh mysql-3.23.54a-11.i386.rpm<br />
+rpm -ivh mysql-devel-3.23.54a-11.i386.rpm<br />
+rpm -ivh mysql-server-3.23.54a-11.i386.rpm<br />
+查詢是否有MySQL帳號及群組,<br />
+grep mysql /etc/passwd<br />
+沒有就建立<br />
+groupadd -g 27 mysql<br />
+useradd -u 27 -g mysql -d /usr/local/mysql/data -M mysql<br />
+拷貝,修改my.cnf</li>
+</ol>
+
+<p>
+建立資料庫<br />
+/usr/bin/mysql_install_db
+</p>
+
+<p>
+執行檔在:/etc/rc.d/init.d/mysqld<br />
+可以 /etc/rc.d/init.d/mysqld restart方式啟動<br />
+也可以ntsysv方式使其自動開機啟動<br />
+設定root密碼<br />
+/usr/bin/mysqladmin -u root password ‘密碼'<br />
+-----<br />
+2.安裝apache<br />
+3.安裝php, php-mysql
+</p>
+
+<nav class="post-nav"><a class="newer" href="freebsd-ipfw2dummynet-traffic-shaping.html">← FreeBSD ipfw2/dummynet traffic shaping</a><a class="older" href="linux安裝注意事項.html">Linux安裝注意事項 →</a></nav>
+</div>
+</body>
+</html>

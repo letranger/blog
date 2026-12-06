@@ -1,0 +1,11 @@
+#+TITLE: 無線路由器採購計劃之四
+#+DATE: 2003-07-30
+#+CATEGORY: Life
+#+FILETAGS: :Transaction:
+
+聽說是已經出貨了，期待中...。發現他們把我原本寫的R.O.C. Taiwan改成CHINA(Taiwan)，有點不爽說，等收到貸再mail去抗議。
+
+[[http://letranger.org/wordpress/wp-content/images/complete.jpg]] 透過DHL還可以[[http://www.dhl.com.tw/cgi-bin/track1.cgi?AWB=9420437110&Lang=C&service_type=L&name=&mail_addr=&fone_fax=&contact_phone=&continuous_flag=Y][查詢]]到現在貨物正在什麼地方，查詢結果發現我的無線路由器於30日下午四點十七分經俄亥俄州新新那提市 (Cincinnati, Ohio)運抵台北，於30日下午五點57分從台北出發運來高雄。繼續期待中...
+
+#+caption: dhl.jpg
+[[http://letranger.org/wordpress/wp-content/images/dhl.jpg]]

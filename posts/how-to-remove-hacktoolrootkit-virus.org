@@ -1,0 +1,21 @@
+#+TITLE: How to remove Hacktool.Rootkit Virus
+#+DATE: 2007-05-14
+#+CATEGORY: Linux
+#+FILETAGS: :security:
+
+最近學校一台電腦一直冒出一隻叫Hacktool.Rootkit的病毒，Norton不斷偵測、不斷隔離永無止盡的可疑文件，就是無法殺掉這隻惱人的東西，明年考慮把Norton的授權停掉，換其他版本的防毒軟體。
+
+- 狀況：不停的在Documents and Setting目錄下放置一個msdirectx.sys的文件，而Norton就不厭其煩的去把這個sys文件隔離
+
+- 解法：(以下是數種可能解法，有空再試試)
+
+- 這個msdirectx.sys隻是外殼，實際搗鬼的是一個隨機產生的隨機文件。隻要找到進程裏麵的可疑文件殺掉，同時刪除，一切OK。對我來說就是system32目錄下的xpjava.exe。這個文件隱藏的很好，隻能在命令提示符下修改屬性attrib -h -r -s xpjava.exe然後del之。另外在注冊表裏麵搜索msdirectx.sys，把找到的項統統刪掉。
+
+- 找以工作管理員刪除程序Rtvscan.exe，再找到這個程式將之刪除??
+
+- Hacktool.Rootkit在瑞星裏麵是上報的Trojan.Rootkit.m病毒。以前他有幾個版本。他主要是由於你的PC機的漏洞和設置過於簡單造成的。到現在為止已經出現6個版本。這個SPOOLV。SYS隻是最近出現的新版本。並且到摸前為止沒有一個殺毒軟件可以直接能夠完全清除此病毒。一旦你的電腦感染此病毒。那麼病毒程序會自動網你的服務裏麵寫入一個SPOOL的服務。下麵教你如何刪除此病毒
+
+1. 病毒的執行文件C:\windows\spoollv.exe.病毒文件C:WINNTsystem32spoolv.sys
+2. 因為執行文件是隱藏文件。必須使用KillBox.exe工具協助刪除此頑固文件。(下個KillBox.exe複製兩個文件路徑刪除即可)，最好是到安全模式下麵進行此操作
+3. 到正常模式下麵修改注冊表。刪除SPOOL的服務。直接到注冊表查找spoollv.exe。刪除那一項OK
+4. 去服務裏麵禁止SPOOL服務。

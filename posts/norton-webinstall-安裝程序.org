@@ -1,0 +1,47 @@
+#+TITLE: Norton Webinstall 安裝程序
+#+DATE: 2006-10-21
+#+CATEGORY: Technology
+#+FILETAGS: :web:norton:
+
+1. 將C:\Program Files\SAV\CLT-INST\下的幾個檔案複製到C:\Program Files\SAV\CLT-INST\WEBINST\webinst下
+
+   - Grc.dat
+   - Setup.exe
+   - Setup.ini
+   - instmsiw.exe
+   - Data1.cat
+   - Symantec AntVirus.msi
+   - VDefHub.zip
+
+2. 編輯C:\Program Files\SAV\CLT-INST\WEBINST\start.htm
+
+   \\
+   \\
+   \\
+
+3. 新增C:\Program Files\SAV\CLT-INST\WEBINST\webinst\setup.bat
+
+   [cite/t:@ECHO] OFF\\
+   setup.exe /s /v”/qn”\\
+   regsvr32 /u /s “%WINDIR%\Downloaded Program Files\webinst.dll”
+
+4. 修改C:\Program Files\SAV\CLT-INST\WEBINST\webinst\files.ini
+
+   FileCount=9\\
+   LaunchApplication=setup.bat\\
+   File1=Grc.dat\\
+   File2=Setup.exe\\
+   File3=Setup.ini\\
+   File4=Symantec AntiVirus.msi\\
+   File5=0x0404.ini\\
+   FIle6=Data1.cab\\
+   File7=VdefHub.zip\\
+   File8=instmsiw.exe\\
+   File9=Setup.bat
+
+5. 變更 C:\Program Files\SAV\CLT-INST\WEBINST目錄權限，新增ISUR權限 至IIS新增一虛擬目錄av
+
+   - 本機路徑： C:\Program Files\SAV\CLT-INST\WEBINST
+   - 僅勾選讀取
+   - 使用權限：無
+   - 新增MIME對應：dat, ini, msi, exe

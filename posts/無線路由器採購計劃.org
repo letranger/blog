@@ -1,0 +1,13 @@
+#+TITLE: 無線路由器採購計劃
+#+DATE: 2003-07-19
+#+CATEGORY: Transaction
+#+FILETAGS: :wifi:switch:
+
+[[file:../images/fm114p.jpg]]\\
+802.11b(最多32個user), WAN可接ADSL或CABLE, LAN*4(最多256個user), Printer Port, 防火牆功能較完善, NAT, 靜態及動態路由, 每port無限user, VPN, DHCP Client/Server, PPPoE, 自動偵測ISP位址, DMZ, DNS Proxy, 網址及網站內容過濾, email警示, CPU:ADMtek 5106, 75MHz
+
+[[file:../images/33-105-029-03.jpg]]\\
+802.11g(最多128個user),WAN可接ADSL或CABLE, LAN*4(最多256個user), NAT, 靜態及動態路由, 每port無限user, DHCP Client/Server, PPPoE, 自動偵測ISP位址
+
+#+caption: zywall-2we.jpg
+[[file:../images/zywall.jpg]]

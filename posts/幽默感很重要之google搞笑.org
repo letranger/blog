@@ -1,0 +1,14 @@
+#+TITLE: 幽默感很重要之Google搞笑
+#+DATE: 2007-04-03
+#+CATEGORY: Technology
+#+FILETAGS: :Google:
+
+[[file:../images/motherchild1.jpg]]\\
+看看這幅溫馨感人的畫面
+
+[[http://www.google.com][Google]]繼免費信箱後，再次提供免費無線網路設備，採取最新的連線模式：光纖經由下水道走入家庭，看到上圖馬桶座上的那條黑線嗎？那就是光纖了。以下是這個簡稱TISP計畫的運作原理\\
+[[file:../images/tisp_diagram1.gif]](http://www.google.com/tisp/)
+
+為了取信那些不肯在愚人節上當的疑心病患者，Google連產品包裝圖都秀出來了 [[file:../images/kit1.jpg]]
+
+什麼...你還是不相信...?? 同一時間推出的還有[[http://mail.google.com/mail/help/paper/more.html][Gmail Paper]]...，我開始期待明年的愚人節了...

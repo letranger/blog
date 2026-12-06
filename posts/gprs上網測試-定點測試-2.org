@@ -1,0 +1,13 @@
+#+TITLE: GPRS上網測試-定點測試
+#+DATE: 2004-03-24
+#+CATEGORY: Technology
+#+FILETAGS: :GPRS:
+
+[[http://letranger.org/upload/connection-status-2.jpg]][[http://letranger.org/upload/connection-status-1.jpg]]　\\
+以定點測試方式測試GPRS，平均大約每秒31K bits，尚可接受，只是斷線頻繁的問題仍未解決。不知道是不是沒有選到正確行動電話的關係？
+
+在這版的OS中只找到ERICSSON 520, T39兩個種型號，就是沒有T68，不得已只好選ERICSSON Infrarred充數。 　
+
+Anyway, at least it works.
+
+現在我最想知道的是,這樣玩了天，月底我的帳單上會出現多少GPRS費用？

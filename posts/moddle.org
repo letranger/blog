@@ -1,0 +1,9 @@
+#+TITLE: moddle
+#+DATE: 2004-03-28
+#+CATEGORY: Technology
+#+FILETAGS: :moodle:
+
+[[file:../images/moodle-logo.gif]]\\
+[[http://moodle.org/][Moodle]]，[[http://teacher.mljh.ylc.edu.tw/km/][一位朋友]]寄來的新東西，免費的 course management system (CMS)？
+
+這年頭真是什麼東西都有不用錢的版本，OpenSource萬歲！！

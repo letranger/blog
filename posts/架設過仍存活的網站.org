@@ -1,0 +1,9 @@
+#+TITLE: 架設過&仍存活的網站
+#+DATE: 2003-06-07
+#+CATEGORY: works
+#+FILETAGS: :web:
+
+[ [[http://content.edu.tw/local/ponhu/houshei/phocean/main.htm][澎湖海洋生態資源網]] ]一個提供澎湖海域相關資源的網站,我的*第一個*網站作品\\
+[[[http://xfile.xjp.ks.edu.tw][電腦D教室實驗網站]] ] : 第一次經營一間*電腦教室*\\
+[[[http://x0.xjp.ks.edu.tw/km][數位新甲]] ] : 一個嚐試性的校園*知識管理*網站\\
+[ [[http://x0.xjp.ks.edu.tw/letranger][異鄉人網誌]] ]第一次嚐試玩*BLOG*

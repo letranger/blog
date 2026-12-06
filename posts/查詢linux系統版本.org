@@ -1,0 +1,7 @@
+#+TITLE: 查詢Linux系統資訊
+#+DATE: 2008-08-04
+#+CATEGORY: Technology
+#+FILETAGS: :Linux:
+
+1. 查看系統版本：cat /etc/*-release
+2. 查看核心版本：uname -a

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>如何解決網站中不同編碼問題</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">如何解決網站中不同編碼問題</h1>
+<p class="post-meta"><span class="date">2004 年 3 月 17 日 週三</span> · <a href="../categories.html#cat-Technology">Technology</a> · <a href="../tags.html#tag-web">#web</a></p>
+
+<p>
+在 <a href="http://xfile.xjp.ks.edu.tw">電腦教室首頁</a> 上裝了MT充當門面後,順便將httpd.conf中的AddDefaultCharset改為UTF-8,<br />
+結果原本的一些舊網頁全部都變成亂碼,再改回來Big5, MT又變成亂碼,<br />
+最糟的是,原本可以正常顯示的學生網頁全部都要手動加上編碼才會正常顯示
+</p>
+
+<blockquote>
+<p>
+結果&hellip;原來這問題有個很簡單的解決方式&hellip;.把http.conf中那行AddDefaultCharset*#*掉&hellip;.
+</p>
+</blockquote>
+
+<nav class="post-nav"><a class="newer" href="分享windows下的printer給os-x.html">← 分享windows下的printer給OS X</a><a class="older" href="curriculum-base-measurement.html">Curriculum-Base Measurement →</a></nav>
+</div>
+</body>
+</html>

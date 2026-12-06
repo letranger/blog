@@ -1,0 +1,8 @@
+#+TITLE: 我的BLOG沒價值
+#+DATE: 2005-12-28
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+從[[http://pdart.blogspot.com/][義大利蔬菜湯 in PDart]]那裡看到一個評估BLOG價值的網站，然後發現原來這個部落格竟然沒有任何價值....\\
+[[file:../images/blog-worth.jpg]]\\
+[[http://www.business-opportunities.biz/projects/how-much-is-your-blog-worth/][How much is your blog worth?]]

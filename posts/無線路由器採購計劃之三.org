@@ -1,0 +1,9 @@
+#+TITLE: 無線路由器採購計劃之三
+#+DATE: 2003-07-24
+#+CATEGORY: Life
+#+FILETAGS: :Transaction:
+
+最後決定在[[http://www.provantage.com/buy-22071887-netgear-wireless-fm114p-802-11b-cable-dsl-prosafe-router-shopping.htm][PROVANTAGE]]買，人家爽快多了，雖然DHL的快遞費用就花了50美金...心痛...
+
+#+caption: provantage.jpg
+[[file:../images/provantage.jpg]]

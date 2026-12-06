@@ -1,0 +1,5 @@
+#+TITLE: [CAT相關文獻]Bibliography on Computerized Adaptive Testing (CAT)
+#+DATE: 2006-05-22
+#+CATEGORY: Academic
+
+[[http://www.psych.umn.edu/psylabs/catcentral/BibliographyComplete.htm][Bibliography on Computerized Adaptive Testing (CAT)]]

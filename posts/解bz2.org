@@ -1,0 +1,7 @@
+#+TITLE: 解.bz2
+#+DATE: 2006-11-07
+#+CATEGORY: Life
+#+FILETAGS: :Linux:
+
+*bzip2 -cd abc.tar.bz2 tar xvf -*\\
+其中 abc.tar.bz2 是壓縮檔的檔名

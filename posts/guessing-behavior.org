@@ -1,0 +1,17 @@
+#+TITLE: guessing behavior
+#+DATE: 2007-10-05
+#+CATEGORY: Academic
+#+FILETAGS: :paper:
+
+1. “Guessing” Parameter Estimates for Multidimensional Item Response Theory Models
+   - Christine E DeMars.?
+   - Educational and Psychological Measurement. Durham: Jun 2007. Vol. 67, Iss. 3; p. 433?
+2. Methods of Identifying Individual Guessers From Item Response Data.?
+   - Xiangdong Yang.?
+   - Educational & Psychological Measurement, Oct2007, Vol. 67 Issue 5, p745-764,?
+3. Setting the Response Time Threshold Parameter to Differentiate Solution?Behavior?From Rapid-GuessingBehavior.
+   - Kong, Xiaojing J.; Wise, Steven L.; Bhola, Dennison S..?
+   - Educational & Psychological Measurement, Aug2007, Vol. 67 Issue 4, p606-619
+4. Reliabilities and psychological correlates of?guessing?and scoring?behavior?in a forced-choice...
+   - Houtkooper, Joop M.; Haraldsson, Erlendur.?
+   - Journal of Parapsychology, Jun97, Vol. 61 Issue 2, p119,

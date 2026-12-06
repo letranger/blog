@@ -1,0 +1,8 @@
+#+TITLE: 嚐試由Flickr送照片到Blogger
+#+DATE: 2005-07-09
+#+CATEGORY: Technology
+#+FILETAGS: :blog:Flickr:
+
+[[file:../images/24592460_aaebc217c8_b.jpg]]
+
+試試看效果如何....

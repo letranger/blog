@@ -1,0 +1,11 @@
+#+TITLE: Title of my proposal
+#+DATE: 2006-03-28
+#+CATEGORY: Academic
+#+FILETAGS: :research:NTNU:
+
+1. The Effect of Partial Knowledge on Computerized Adaptive Testing
+2. The Use of Confidence Weighting on Computerized Adaptive Testing
+3. Applying Confidence Weighting to Computerized Adaptive Testing for Assessing Partial Knowledge
+4. Assessing Partial Knowledge in Computerized Adaptive Testing
+5. Partial Knowledge and Guessing in Computerized Adaptive Testing
+6. Use of Confidence Weighting for Accessing Partial Knowledge on Computerized Adaptive Testing

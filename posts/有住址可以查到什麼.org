@@ -1,0 +1,8 @@
+#+TITLE: 有住址可以查到什麼
+#+DATE: 2006-05-09
+#+CATEGORY: Life
+#+FILETAGS: :Google:
+
+[[http://mmap.no-ip.info/][這個]]網站，只要輸入住址，就可以查到查詢[[http://www.sunriver.com.tw/grid_tm2.htm][二度分帶座標]]、經緯度、地圖、衛星空照圖、Google Map，如果你有裝[[http://earth.google.com/][Google Eargh]]，還可以順便用它來看這個住址的空照圖...
+
+我想這個作者應該可以很快找到一份好工作..

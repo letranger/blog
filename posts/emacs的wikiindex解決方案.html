@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emacs的WikiIndex解決方案</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">Emacs的WikiIndex解決方案</h1>
+<p class="post-meta"><span class="date">2005 年 10 月 24 日 週一</span> · <a href="../categories.html#cat-Emacs">Emacs</a> · <a href="../tags.html#tag-emacs-wiki">#emacs-wiki</a></p>
+
+<p>
+最近更新emacs(<a href="http://aquamacs.org/">Aquamacs</a>)和emacs-wiki，發現emacs-wiki在publish後原有的WikiIndex全亂的&hellip;在請出Google後發現原因：
+</p>
+
+<blockquote>
+<p>
+[emacs-wiki-discuss] Re: [bug #14465] missing href to WikiIndex.html<br />
+From: Pascal Quesseveur<br />
+Subject: [emacs-wiki-discuss] Re: [bug #14465] missing href to WikiIndex.html<br />
+Date: Thu, 8 Sep 2005 17:26:51 +0200
+</p>
+
+<p>
+&gt;"TM" == TAKAGI Masahiro
+</p>
+
+<p>
+writes:
+</p>
+
+<p>
+TM&gt; I found the href to WikiIndex.html in the footer was broken in recent<br />
+TM&gt; versions of emacs-wiki. This problem seems to be caused by the change<br />
+TM&gt; of (emaacs-wiki-link-href) in patch-112:
+</p>
+
+<p>
+&gt; * emacs-wiki-publish.el (emacs-wiki-link-href): Use emacs-wiki-link-url<br />
+&gt; instead of emacs-wiki-published-name.
+</p>
+
+<p>
+TM&gt; (emacs-wiki-link-href "WikiIndex" "Index") returns [[][Index]].
+</p>
+
+<p>
+This is caused by the fact emacs-wiki-index-page doesn't exist in the<br />
+Wiki main dir. A workaround is to create an empty index file in the Wiki<br />
+main dir. The following patch tries to correct the problem (it works<br />
+on my config).
+</p>
+
+<p>
+資料來源：<a href="http://lists.gnu.org/archive/html/emacs-wiki-discuss/2005-09/msg00053.html">http://lists.gnu.org/archive/html/emacs-wiki-discuss/2005-09/msg00053.html</a><br />
+</p>
+</blockquote>
+
+<p>
+採用最簡單的治標之道：在wiki目錄下先建個空的WikiIndex檔案，於是解決這個問題。
+</p>
+
+<nav class="post-nav"><a class="newer" href="我和妹妹.html">← 我和妹妹</a><a class="older" href="南宮博士.html">南宮博士 →</a></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+#+TITLE: 網站配色支援
+#+DATE: 2004-02-01
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+[[file:4096%20Color%20Wheel][4096 Color Wheel]]\\
+[[http://kohaistyle.com/scripts/quickcolor/][QuickColor]]\\
+[[http://andy.greyledge.net/ColorChip/][ColorChip]]\\
+[[http://www.citk.net/color/color.htm][網站配色]]

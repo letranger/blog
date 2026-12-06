@@ -1,0 +1,16 @@
+#+TITLE: C#與C++差在哪??
+#+DATE: 2006-07-15
+#+CATEGORY: Coding
+#+FILETAGS: :C#:C++:
+
+最近為了一個多向度適性測驗的程式不得不開始接觸[[http://asp.net/][ASP.NET]]
+
+話說學寫[[http://www.microsoft.com/taiwan/vstudio/vcsharp/default.mspx][C#]]一個星期後,卻被一句話問倒了: C#與C++差在哪??
+
+雖然這和我的程式能否完成並沒有什麼直接的關係,但是身為一個研究生,怎麼可以不發揮一點點Google精神呢...
+
+以下是Google結果中較精簡的說明([[http://sun.cis.scu.edu.tw/~91a37/pl/new_page_12.htm][資料來源]]):
+
+1. C# 不是 C++ 的升級，C# 是專為 . NET 平台量身定作的程式語言。C# 是完全物件導向的語言，在 C# 中每一件東西都是物件，且幾乎都與 C++ 相同。
+2. C# 的型別其實就是 .[[http://msdn.microsoft.com/netframework/][NET Framework]] 所提供的型別，而且 C# 本身並無類別函式庫，而是直接使用 .NET Framework 所提供的類別函式庫。
+3. 此外，在 C# 中有關自動資源回收 (Garbage Collection)、型別安全檢查以及結構外的例外處理等都交由 .NET Framework 來處理。因此，C# 程式語言非常適合開發 .NET 的應用系統。

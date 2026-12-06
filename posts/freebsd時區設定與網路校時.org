@@ -1,0 +1,7 @@
+#+TITLE: FreeBSD時區設定與網路校時
+#+DATE: 2006-04-14
+#+CATEGORY: Linux
+#+FILETAGS: :FreeBSD:
+
+時區設定：tzsetup\\
+網路校時：ntpdate time.stdtime.gov.tw

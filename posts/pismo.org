@@ -1,0 +1,10 @@
+#+TITLE: PISMO
+#+DATE: 2004-06-26
+#+CATEGORY: Technology
+#+FILETAGS: :Mac:
+
+[[http://www.apple-history.com][AppleHistory]]\\
+[[http://www.powerlogix.com/products/g3_pismo/index.html][PowerLogix]]\\
+[[http://daystartechnology.com/Apple_Mac_Products/XLR8_Macintosh_Products/Mac_CPU_G4_Upgrade_PowerBook_Pismo_PS.html][G4 PISMO]]\\
+[[http://www.macworld.com/2003/01/features/upgrade/][Upgrade the Lombard and Pismo PowerBooks]]\\
+[[http://www.welovemacs.com/machinespecs-powerbook--firewire-.html][PowerBook (FireWire) Specifications]]

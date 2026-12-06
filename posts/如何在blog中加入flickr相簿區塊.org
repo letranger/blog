@@ -1,0 +1,17 @@
+#+TITLE: 如何在BLOG中加入Flickr相簿區塊
+#+DATE: 2006-05-15
+#+CATEGORY: Technology
+#+FILETAGS: :blog:Flickr:
+
+這裡指的Flickr相簿指的是像 letranger.org/wordpress 右側那個FLASH展示區塊：
+
+1. 你必須先有Flickr的帳號，可以用yahoo的帳號登入 www.flickr.com
+2. 先放點照片上去
+3. 登入Flickr
+4. 按右下角的Complete Sitemap> [[http://letranger.org/wordpress/wp-content/uploads/2006/05/Flickr-Zeitgeist.thumbnail.png]]
+5. 點選Your Photos段落裡的The Flickr Daily Zeiteist [[http://letranger.org/wordpress/wp-content/uploads/2006/05/Flickr-Zeitgeist-1.thumbnail.png]]
+6. 如果沒有Flickr，可以先選其他Flickr上公開的照片(Everyone's photos)來秀，不然就選自己的照片或是自己聯絡人(Your contacts' photos)的照片；選好後將方塊裡的程式碼複製下來，等一下要貼到wordpress裡的佈景主題檔案裡 [[http://letranger.org/wordpress/wp-content/uploads/2006/05/Flickr-Zeitgeist-2.thumbnail.png]]
+7. 以管理員身份登入BLOG，切到管理後台，點選”外觀”-“佈景主題編輯器”，再點一下右側的sidebar來進行編輯。 [[http://letranger.org/wordpress/wp-content/uploads/2006/05/Flickr-Zeitgeist-3.thumbnail.png]]
+8. 接下來就看你要讓這個展示區塊出現在什麼順序來決定Paste的地方，假設我想讓它出現在主頁的Search和Links之間，我就在sidebar.php這個檔案中找到描述這樣兩的程式，然後將上一段程式碼放在中間。如上圖4 (一個辨認技巧是：放在 /div 和 h2 class= ... 之間)。
+9. 最後，為了讓整體外觀更配合佈景主題，我們還要幫它加上”頭”、“尾”，基本上就是加上h2 class 和 div class= 之類的東西，然後按”更新檔案”就完成了。 [[http://letranger.org/wordpress/wp-content/uploads/2006/05/Flickr-Zeitgeist-4.thumbnail.png]]
+10. 修改檔案的方式依theme的設計而有所不同，如果你的sidebar.php是以li、/li的方式來排,那麼上圖的”頭”、“尾”最好也是比照修正。

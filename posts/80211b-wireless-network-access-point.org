@@ -1,0 +1,12 @@
+#+TITLE: 802.11b Wireless Network Access Point
+#+DATE: 2006-12-29
+#+CATEGORY: Technology
+#+FILETAGS: :wifi:
+
+[[http://images.belkin.com/F5D6130/THN1001_F5D6130.gif]]
+
+[[http://www.belkin.com/support/article/?lid=en&pid=F5D6130&aid=4395&scid=221&fid=191&fn=F5D6130.exe][管理軟體]]
+
+[[http://www.belkin.com/support/article/?lid=en&pid=F5D6130&aid=4798&scid=221][韌體升級]]
+
+[[http://www.belkin.com/support/article/?lid=en&pid=F5D6130&aid=4394&scid=221][說明文件]]

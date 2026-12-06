@@ -1,0 +1,8 @@
+#+TITLE: 我值得被封鎖嗎？
+#+DATE: 2007-05-22
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+[[http://www.greatfirewallofchina.org/test/][這個網站]]是在[[http://blog.roodo.com/gamy543][這裡]]不小心看到的，好奇心的趨使下，輸入自己的部落格網址來查詢 --- 我的網站被中國封鎖??? 我的站台內容有什麼值得被封鎖的嗎？真另人感到不解..
+
+[[file:../images/blocked-by-china.png]]

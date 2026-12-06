@@ -1,0 +1,18 @@
+#+TITLE: Linux下的木馬檢查
+#+DATE: 2008-11-12
+#+CATEGORY: Linux
+#+FILETAGS: :security:
+
+1. rkhunter
+
+   #+begin_example
+   yum -y install rkhunter
+   /usr/bin/rkhunter --update
+   /usr/bin/rknunter
+   #+end_example
+
+2. chkrootkit
+
+   #+begin_example
+      yum -y install chkrootkit
+   #+end_example

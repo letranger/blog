@@ -1,0 +1,18 @@
+#+TITLE: 我的Bluebooth USB Dongle終於到了
+#+DATE: 2003-06-17
+#+CATEGORY: Technology
+#+FILETAGS: :Mac:bluetooth:
+
+#+caption: isync
+[[file:../images/isync.jpg]]
+
+--------------
+
+[[file:../images/dongle.jpg]]\\
+終於等到了,雖然附的光碟是for Windows的，但是我的PISMO還是很順利地找到這個接收器、並與T68完成*配對*，唯一有些奇怪的是....那隻T68在iSync上出現的名稱竟然叫什麼“T68一個的士“，這是哪一國人搞的啊??
+
+在以iSync同步後，我的行事曆、通訊錄都很快地轉進T68中，呵呵...，值回票價，起碼不用在手機上用注音來編電話簿了。
+
+下一步：用T68來控制Powerpoint的播放，從[[http://www.frostyplace.com][FrostyPlace]]看來的，只要再去Download Arboreal Software 的 [[http://irowan.com/Romeo.dmg][Romeo]]，就可以透過藍芽來控制 iTunes 、 DVD Player 、 Keynote 和 PowerPoint。
+
+呵呵呵...手超癢的...

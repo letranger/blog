@@ -1,0 +1,5 @@
+#+TITLE: 啟動rails
+#+DATE: 2009-01-31
+#+CATEGORY: Coding
+
+mongrel_rails start -d -p 3600

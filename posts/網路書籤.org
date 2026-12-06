@@ -1,0 +1,6 @@
+#+TITLE: 網路書籤
+#+DATE: 2005-05-15
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+[[http://del.icio.us/letranger]]

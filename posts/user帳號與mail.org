@@ -1,0 +1,26 @@
+#+TITLE: user帳號與mail
+#+DATE: 2010-04-10
+#+CATEGORY: Linux
+#+FILETAGS: :Linux:
+
+寄信給某一user(xxx)後，被退信，理由如下：
+
+#+begin_quote
+can't create user output file. Command output: procmail: Renaming bogus mailbox “/var/mail/library” info “/var/mail/BOGUS.xxx.-AYgD” procmail: Couldn't create “/var/mail/xxx”
+#+end_quote
+
+先以下列方式解決：
+
+#+begin_quote
+cd /var/spool/mail\\
+touch xxx\\
+chown xxx.mail xxx\\
+chmod 660 xxx
+#+end_quote
+
+以useradd一個使用者(xxx)後，並不會在/var/spool/mail產生使用者帳號\\
+需手動：\\
+cd /var/spool/mail\\
+touch xxx\\
+chown xxx.mail xxx\\
+chmod 660 xxx

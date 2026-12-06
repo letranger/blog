@@ -1,0 +1,10 @@
+#+TITLE: Why do we need so many different video players?
+#+DATE: 2007-11-09
+#+CATEGORY: Technology
+#+FILETAGS: :videos:
+
+在google player for rmvb時，找到一篇名為”[[http://www.animemusicvideos.org/guides/playback/playosx.html#Why_do_we_need_so][Playing Those Damn Videos on a Mac - OS X]]“的文章，裡面提到為什麼會有這麼多各式各樣連你都叫不出名字的播放器，
+
+#+begin_quote
+In the world of distributable video there are many people who want to make money from their format. To try and maximise this they make their video format proprietary so that they can try and create monopolies by having a world leading distribution format and a dedicated player to go with it. This is of no use to you, the player of videos, as all you want to do is open up the player of your choice and watch the video you have downloaded. Although it may be frustrating it can actually make life easier for the end user. You see, you know that if you have a mov you will play it in Quicktime and if you have a WMV you will play it in Windows Media Player. However, this creates a false understanding of the actual nature of video codecs - the only reason one would associate a particular format with a particular player is because that is what the creators of the format and player want.
+#+end_quote

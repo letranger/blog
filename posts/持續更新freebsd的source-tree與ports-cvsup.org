@@ -1,0 +1,40 @@
+#+TITLE: 持續更新FreeBSD的Source tree與ports -[CVSup]
+#+DATE: 2003-08-27
+#+CATEGORY: Linux
+#+FILETAGS: :FreeBSD:
+
+1.先安裝CVSup:\\
+
+#+begin_export html
+  <pre><code>
+  cd /usr/ports/net/cvsup-without-gui
+  make
+  make install
+  reboot
+  </code></pre>
+#+end_export
+
+2.進入root 方式，拷貝/usr/share/examples/cvsup/ports-supfile 到一個新的目錄\\
+
+#+begin_export html
+  <pre><code>
+  cp /usr/share/examples/cvsup/ports-supfile /root
+  </code></pre>
+#+end_export
+
+3.修改CHANGE_THIS.FreeBSD.org 為離你比較近的一個CVSup\\
+
+#+begin_export html
+  <pre><code>
+  ee /root/ports-supfile
+  </code></pre>
+#+end_export
+
+將CHANGE_THIS改為 cvsup.tw.FreeBSD.org\\
+4.執行更新\\
+
+#+begin_export html
+  <pre><code>
+  cvsup -g -L 2 /root/ports-supfile
+  </code></pre>
+#+end_export

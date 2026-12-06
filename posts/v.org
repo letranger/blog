@@ -1,0 +1,18 @@
+#+TITLE: resources about css menu
+#+DATE: 2007-04-25
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+- [[//www.webcredible.co.uk/user-friendly-resources/css/css-navigation-menu.shtml][http://www.webcredible.co.uk]]
+- [[http://www.howtocreate.co.uk/tutorials/testMenu.html][http://www.howtocreate.co.uk]]
+- [[http://www.alvit.de/css-showcase/css-navigation-techniques-showcase.php][http://www.alvit.de]]
+- [[http://www.xs4all.nl/~peterned/examples/cssmenu.html][http://www.xs4all.nl]]
+- [[http://www.13styles.com/]]
+- [[http://www.webmaster-toolkit.com/css-menu-generator.shtml][http://www.webmaster-toolkit.com]]
+- [[http://dob.tnc.edu.tw/themes/old/showPage.php?s=3390&t=2][http://dob.tnc.edu.tw]]
+- [[http://www.cssplay.co.uk/index.html]]
+- [[http://www.alvit.de/css-showcase/]]
+- [[http://www.javascriptkit.com/script/script2/coolcssmenu.shtml][http://www.javascriptkit.com]]
+- [[http://solardreamstudios.com/_img/learn/css/cssmenus/index-horiz.html][http://solardreamstudios.com]]
+- [[http://webdeveloper.econsultant.com/css-menus-navigation-tabs/][http://webdeveloper.econsultant.com/]]
+- [[http://letranger.org/wordpress/#%20http://www.xiji.org/article.asp?id=325][http://www.xiji.org]]

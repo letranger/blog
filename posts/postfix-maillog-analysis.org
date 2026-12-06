@@ -1,0 +1,29 @@
+#+TITLE: Postfix Maillog Analysis
+#+DATE: 2008-10-29
+#+CATEGORY: Linux
+#+FILETAGS: :postfix:
+
+- [[http://jimsun.linxnet.com/postfix_contrib.html][pflogsumm]]
+  - 安裝(CentOS):\\
+
+    #+begin_export html
+      <pre><code>
+      yum -y install postfix-pflogsumm
+      </code></pre>
+    #+end_export
+
+  - 分析：\\
+
+    #+begin_export html
+      <pre><code> 
+      pflogsumm -d today /var/log/maillog  
+      pflogsumm -d today /var/log/maillog 
+      pflogsumm -d today /var/log/maillog /var/log/maillog.1 
+      pflogsumm -d today /var/log/maillog mail -s 'topic' user@where 
+      pflogsumm -d today /var/log/maillog > /var/www/html/result.txt
+      </code></pre>
+    #+end_export
+
+- [[http://www.sawmill.net.tw/][Sawmill]]
+  - 安裝：下載、解壓縮、執行sawmill
+  - 打開http://xxx:8987進行設定

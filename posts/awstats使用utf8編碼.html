@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AWStats使用utf8編碼</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">AWStats使用utf8編碼</h1>
+<p class="post-meta"><span class="date">2008 年 3 月 14 日 週五</span> · <a href="../categories.html#cat-Linux">Linux</a> · <a href="../tags.html#tag-web">#web</a> · <a href="../tags.html#tag-AWStats">#AWStats</a> · <a href="../tags.html#tag-utf8">#utf8</a></p>
+
+<ol class="org-ol">
+<li>piconv -f big5 -t utf-8 awstats-tw.txt &gt; awstats-tw-utf8.txt</li>
+<li>把 awstats-tw-utf8.txt 的第一行的 PageCode 改成 utf-8</li>
+<li>把 awstats.conf 的 Lang=“auto” 改成 Lang=“tw-utf8”</li>
+<li>#LoadPlugin=“decodeutfkeys” //把#拿掉</li>
+</ol>
+
+<nav class="post-nav"><a class="newer" href="刪除大量檔案的方式.html">← 刪除大量檔案的方式</a><a class="older" href="把拔其實很少看到james.html">把拔其實很少看到James →</a></nav>
+</div>
+</body>
+</html>

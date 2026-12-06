@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Channel Bonding</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">Channel Bonding</h1>
+<p class="post-meta"><span class="date">2005 年 5 月 19 日 週四</span> · <a href="../categories.html#cat-Technology">Technology</a> · <a href="../tags.html#tag-internet">#internet</a></p>
+
+<blockquote>
+<p>
+本文節錄自以下網址<br />
+<a href="http://pccluster.nchc.gov.tw/indexForumData.php?FID=3&amp;DETAILTHREAD=1&amp;POSTID=1#1-1">http://pccluster.nchc.gov.tw/indexForumData.php?FID=3&amp;DETAILTHREAD=1&amp;POSTID=1#1-1</a>
+</p>
+</blockquote>
+
+<p>
+這是我在裝Channel Bonding時候的心得，Post出來跟大家分享一下。^_^
+</p>
+
+<p>
+所謂的Channel Bonding簡單的說就是把多張網路卡串起來，使得原來的BandWidth增加，理論上加幾張網路卡，<br />
+Bandwidth就會增加幾倍，實際上可能還有其他因素，例如Switch可能要有support的能力等等的。
+</p>
+
+<p>
+我在Linux(Redhat6.2, kernel version 2.2.16-3)下面可以安裝成央C
+</p>
+
+<p>
+1.基本上確定make kernel時候 Network Setting下有Channel Bonding這個選項，然後將它做成Modules，
+</p>
+
+<p>
+2.在/etc/conf.modules 這個檔案加入<br />
+alias bond0 bonding 這一行
+</p>
+
+<p>
+3.切換到 /etc/sysconfig/network-scripts 下，改變ifcfg-bond0和ifcfg-eth?(?依序為0、1、、)
+</p>
+
+<p>
+ifcfg-bond0內容為：
+</p>
+
+<p>
+DEVICE=bond0<br />
+USERCTL=no<br />
+ONBOOT=yes<br />
+BOOTPROTO=none<br />
+BROADCAST=XXX.XXX.XXX.255 （你ip前面三個8bit的碼）<br />
+NETWORK=XXX.XXX.XXX.0 （你ip前面三個8bit的碼）<br />
+NETMASK=255.255.255.0<br />
+IPADDR=XXX.XXX.XXX.XXX （你的ip）
+</p>
+
+<p>
+ifcfg-eth?內容如下：
+</p>
+
+<p>
+DEVICE=eth?<br />
+USERCTL=no<br />
+ONBOOT=yes<br />
+MASTER=bond0<br />
+SLAVE=yes<br />
+BOOTPROTO=none
+</p>
+
+<p>
+reboot之後執行ifconfig若看到如下的內容表示你成功啦，恭喜！
+</p>
+
+<p>
+bond0 Link encap:Ethernet HWaddr 00:10:5A:5C:54:61<br />
+inet addr:140.110.30.13 Bcast:140.110.30.255 Mask:255.255.255.0<br />
+UP BROADCAST RUNNING MASTER MULTICAST MTU:1500 Metric:1<br />
+RX packets:6714536 errors:6 dropped:0 overruns:0 frame:6<br />
+TX packets:6239841 errors:0 dropped:0 overruns:0 carrier:0<br />
+collisions:0 txqueuelen:0
+</p>
+
+<p>
+eth0 Link encap:Ethernet HWaddr 00:10:5A:5C:54:61<br />
+inet addr:140.110.30.13 Bcast:140.110.30.255 Mask:255.255.255.0<br />
+UP BROADCAST RUNNING SLAVE MULTICAST MTU:1500 Metric:1<br />
+RX packets:3349405 errors:4 dropped:0 overruns:0 frame:4<br />
+TX packets:3119921 errors:0 dropped:0 overruns:0 carrier:0<br />
+collisions:0 txqueuelen:100<br />
+Interrupt:18 Base address:0xe400
+</p>
+
+<p>
+eth1 Link encap:Ethernet HWaddr 00:10:5A:5C:54:61<br />
+inet addr:140.110.30.13 Bcast:140.110.30.255 Mask:255.255.255.0<br />
+UP BROADCAST RUNNING SLAVE MULTICAST MTU:1500 Metric:1<br />
+RX packets:3365131 errors:2 dropped:0 overruns:0 frame:2<br />
+TX packets:3119920 errors:0 dropped:0 overruns:0 carrier:0<br />
+collisions:0 txqueuelen:100<br />
+Interrupt:19 Base address:0xe800
+</p>
+
+<p>
+lo Link encap:Local Loopback<br />
+inet addr:127.0.0.1 Mask:255.0.0.0<br />
+UP LOOPBACK RUNNING MTU:3924 Metric:1<br />
+RX packets:283 errors:0 dropped:0 overruns:0 frame:0<br />
+TX packets:283 errors:0 dropped:0 overruns:0 carrier:0<br />
+collisions:0 txqueuelen:0
+</p>
+
+<p>
+或釵釣オa方可能要大家討論討論，若有其他經驗<br />
+之談，也可以提出來大家交流交流。^_^<br />
+</p>
+
+<nav class="post-nav"><a class="newer" href="樣本描述法.html">← 樣本描述法</a><a class="older" href="伺服器負載太重怎麼辦.html">伺服器負載太重怎麼辦? →</a></nav>
+</div>
+</body>
+</html>

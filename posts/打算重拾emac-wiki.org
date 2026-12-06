@@ -1,0 +1,12 @@
+#+TITLE: 打算重拾emac-wiki
+#+DATE: 2004-10-06
+#+CATEGORY: Technology
+#+FILETAGS: :Emacs:wiki:
+
+最近和一個朋友在準備一份研習講義\\
+發現自己又重複在做一些沒有效率的事：寫成word檔印手冊，然後摘要重點編投影片
+
+忽然回想起前一陣子在玩的[[http://homepage.mac.com/yenlung/WebWiki/WelcomePage.html][emacs-wiki]]\\
+好像可以把這些瑣事一次搞定，而且藉由outline2html產生還不錯看的html式投影片([[http://jedi.org/p4/slide/20040217_FJU/root-0.html][像這樣]])
+
+為了徹底解決這種問題...我想還是花點時間把這兩個東西K熟好了...

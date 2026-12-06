@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>追查寄發廣告信元凶-升級Openwebmail</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">追查寄發廣告信元凶-升級Openwebmail</h1>
+<p class="post-meta"><span class="date">2008 年 11 月 20 日 週四</span> · <a href="../categories.html#cat-Life">Life</a> · <a href="../tags.html#tag-SPAM">#SPAM</a> · <a href="../tags.html#tag-TNFSH">#TNFSH</a> · <a href="../tags.html#tag-Linux">#Linux</a></p>
+
+<p>
+花了許多寶貴時間在處理學校mail server被拿來寄廣告信一事，後來看到這篇<a href="http://blog.teatime.com.tw/1/post/128">小心你的網頁被用來發廣告信!</a>，並去信和作者Tommy討論，發現除了open relay、木馬之外，還有可能是透過某個web service來要求postfix發信，最近透過web的access log與maillog交叉比對，捉到一位努力寄廣告信的凶手(校內的mail account)，而那個肇事的web service竟然是openwebmail。從它幾乎是每30秒一封的速度來看(難怪教育部電算中心一直來信警告)，應該是寫程式來要openwebmail替牠寄廣告信，不知道這算不算是openwebmail的系統漏洞&hellip;
+</p>
+
+
+<div id="orgb2066f5" class="figure">
+<p><img src="../images/spamer.jpg" alt="spamer.jpg" />
+</p>
+<p><span class="figure-number">Figure 1: </span>spam-1</p>
+</div>
+
+<p>
+廣告信的直接受益者是這間缺德公司<a href="http://www.lotterygoodcauses.org.uk">http://www.lotterygoodcauses.org.uk</a><br />
+<img src="../images/spamer-1.jpg" alt="spamer-1.jpg" />
+</p>
+
+<p>
+寄信要求多半是由41.211.X.X, 41.220.X.X, 41.204.X.X等IP連上openwebmail<br />
+<img src="../images/spamer-2.jpg" alt="spamer-2.jpg" />
+</p>
+
+<p>
+對照一下<a href="http://www.ip-adress.com，這傢伙竟不遠千里從奈及利亞來叫我的mail">http://www.ip-adress.com，這傢伙竟不遠千里從奈及利亞來叫我的mail</a> server寄信
+</p>
+
+
+<div id="org7d5b12d" class="figure">
+<p><img src="../images/spamer-3.jpg" alt="spamer-3.jpg" />
+</p>
+<p><span class="figure-number">Figure 2: </span>spam-4</p>
+</div>
+
+<p>
+奈及利亞？搞什麼啊？
+</p>
+
+<p>
+為安全起見，先將那個被盗用的帳號砍掉，將整個41.X.X.X擋在校外(不知道這樣會不會太過份)，再到openwebmail的官網check一下，升級到2.53，希望這樣可以平靜一陣子&hellip;
+</p>
+
+<nav class="post-nav"><a class="newer" href="啟動rails.html">← 啟動rails</a><a class="older" href="postfix-logwatch.html">postfix-logwatch →</a></nav>
+</div>
+</body>
+</html>

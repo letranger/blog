@@ -1,0 +1,24 @@
+#+TITLE: 追查寄發廣告信元凶-升級Openwebmail
+#+DATE: 2008-11-20
+#+CATEGORY: Life
+#+FILETAGS: :SPAM:TNFSH:Linux:
+
+花了許多寶貴時間在處理學校mail server被拿來寄廣告信一事，後來看到這篇[[http://blog.teatime.com.tw/1/post/128][小心你的網頁被用來發廣告信!]]，並去信和作者Tommy討論，發現除了open relay、木馬之外，還有可能是透過某個web service來要求postfix發信，最近透過web的access log與maillog交叉比對，捉到一位努力寄廣告信的凶手(校內的mail account)，而那個肇事的web service竟然是openwebmail。從它幾乎是每30秒一封的速度來看(難怪教育部電算中心一直來信警告)，應該是寫程式來要openwebmail替牠寄廣告信，不知道這算不算是openwebmail的系統漏洞...
+
+#+caption: spam-1
+[[file:../images/spamer.jpg]]
+
+廣告信的直接受益者是這間缺德公司http://www.lotterygoodcauses.org.uk\\
+[[file:../images/spamer-1.jpg]]
+
+寄信要求多半是由41.211.X.X, 41.220.X.X, 41.204.X.X等IP連上openwebmail\\
+[[file:../images/spamer-2.jpg]]
+
+對照一下http://www.ip-adress.com，這傢伙竟不遠千里從奈及利亞來叫我的mail server寄信
+
+#+caption: spam-4
+[[file:../images/spamer-3.jpg]]
+
+奈及利亞？搞什麼啊？
+
+為安全起見，先將那個被盗用的帳號砍掉，將整個41.X.X.X擋在校外(不知道這樣會不會太過份)，再到openwebmail的官網check一下，升級到2.53，希望這樣可以平靜一陣子...

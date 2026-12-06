@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>exec and fork</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">exec and fork</h1>
+<p class="post-meta"><span class="date">2003 年 10 月 10 日 週五</span> · <a href="../categories.html#cat-Linux">Linux</a> · <a href="../tags.html#tag-OS">#OS</a> · <a href="../tags.html#tag-NTNU">#NTNU</a></p>
+
+<p>
+校長要考OS了&hellip;<br />
+要我幫他比較這兩個東東<br />
+----------------------------------<br />
+<a href="http://www-h.eng.cam.ac.uk/help/tpl/unix/fork.html">http://www-h.eng.cam.ac.uk/help/tpl/unix/fork.html</a><br />
+<a href="http://nmc.nchu.edu.tw/linux/process.htm">http://nmc.nchu.edu.tw/linux/process.htm</a><br />
+參考以上兩個網站所得的暫時結論：<br />
+fork 所建的新子process會繼承其父process的許多變數(包括環境變數,檔案描述等),在fork呼叫後會有兩份(父,子)一樣的程式(orignial code)在執行。在父process中,進行fork呼叫後傳回的數值為其子process的process ID;而在新建立的子process中,fork的傳回值為0(因為兩個process使用同一份程式碼，故需以此來區分何者為父，何者為子)。<br />
+而exec則是一個程式去呼叫另一個程式，例如我們在linux的interperter環境(即所謂的”shell”)下輸入”date”,則接受到命令的shell會fork出一個子process(另一個shell)，但這個shell的程式碼會被exec system call以”date”的程式碼來取代。<br />
+從這個地方看來，拿fork和exec來做比較好像有點不太對勁，如第二個網站所說的，fork-and-exec是UNIX中所有process運作的模式，要執行exec，一定是由一個被fork出來的子process來呼叫。兩者為先後關係。<br />
+真的要比，其差異應為：<br />
+fork：父process複製一個和自己一模一樣的子process，只有兩點不同：process ID和fork的傳回值。<br />
+exec：父process利用exec執行另一程式後，本身會被該程式完全取代。
+</p>
+
+<nav class="post-nav"><a class="newer" href="wordpress相關網站.html">← WordPress相關網站</a><a class="older" href="freebsd-ipfw2dummynet-traffic-shaping.html">FreeBSD ipfw2/dummynet traffic shaping →</a></nav>
+</div>
+</body>
+</html>

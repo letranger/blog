@@ -1,0 +1,17 @@
+#+TITLE: windows client所需ports
+#+DATE: 2006-04-11
+#+CATEGORY: Technology
+#+FILETAGS: :Windows:
+
+http://www.mekey.net/phpbb2/viewtopic.php?t=1300\\
+20,21: FTP\\
+23: telnet\\
+25: SMTP\\
+42: WINS Replication\\
+53: Domain Name Server（DNS）\\
+67,80,113,\\
+135,137,138,139,445,\\
+513\\
+1646,1813\\
+1688,1689,1690: 碁優多媒體廣播系統\\
+5631,5632

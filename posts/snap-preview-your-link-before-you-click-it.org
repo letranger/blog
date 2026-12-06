@@ -1,0 +1,6 @@
+#+TITLE: snap - preview your link before you click it
+#+DATE: 2007-02-01
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+先是在[[http://ltapodcast.blogspot.com/2006/06/3-iced-mobile-learning-games.html][這裡]]不小心看到這個有趣的小功能，然後來[[http://carol.bluecircus.net/archives/008804.html][這裡]]找到安裝簡介，是由[[http://www.snap.com/][snap]]提供的服務...

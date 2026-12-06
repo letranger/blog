@@ -1,0 +1,6 @@
+#+TITLE: uninstall norton
+#+DATE: 2006-10-30
+#+CATEGORY: Technology
+#+FILETAGS: :Windows:
+
+[[http://letranger.org/wordpress/?attachment_id=230][NoNav2.45.exe]]

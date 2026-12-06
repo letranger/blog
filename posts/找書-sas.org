@@ -1,0 +1,9 @@
+#+TITLE: 找書-SAS
+#+DATE: 2006-03-23
+#+CATEGORY: Academic
+#+FILETAGS: :book:
+
+SAS-PC使用入門與應用統計實務(初等統計篇、高等統計篇)\\
+李金香編著\\
+松崗電腦圖書公司出版\\
+ISBM: 9572208136

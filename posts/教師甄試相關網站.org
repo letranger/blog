@@ -1,0 +1,11 @@
+#+TITLE: 教師甄試相關網站
+#+DATE: 2003-06-07
+#+CATEGORY: Life
+#+FILETAGS: :教甄:
+
+[[http://www.ntnu.edu.tw/csd/dops/edunews.htm][教師甄選機會(缺額)查詢[師大​]]]\\
+[[http://www.ncue.edu.tw/~student/select.htm][教師甄選機會[彰師大​]]]\\
+[[http://tart.ntua.edu.tw/new_tc/select/select.htm][教師學程中心]]\\
+[[http://140.111.1.189/down/board.asp][全國教師會選聘服務網公佈欄]]\\
+[[http://staff.tp.edu.tw/edsystem/centerselectbulletin.asp][教師甄選服務網]]\\
+[[http://www.teachers.idv.tw/xoops/modules/news/][教師人力銀行]]

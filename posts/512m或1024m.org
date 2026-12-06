@@ -1,0 +1,15 @@
+#+TITLE: 512M或1024M
+#+DATE: 2006-04-14
+#+CATEGORY: Technology
+#+FILETAGS: :Mac:
+
+忍受內建512M好長一段時間了，終於在兩個月前託請友人(Paul)在美國幫忙買一支1G的RAM於四月帶回台灣。\\
+事情到最後演變的結果是：Paul說要拿他的512M送我，請我讓出原先幫我買的1G，\\
+這....當然是太好了！
+
+所以，原先我的Powerbook執行狀態是像這樣：\\
+[[http://letranger.org/wordpress/wp-content/uploads/2006/04/FreeMem-1.jpg]]\\
+就在昨天下午到Paul家拿RAM順便請他幫忙安裝後，我旳狀態就變成：\\
+[[http://letranger.org/wordpress/wp-content/uploads/2006/04/FreeMem-2.jpg]]
+
+1G的RAM對用來寫PAPER的我應該是綽綽有餘了吧....

@@ -1,0 +1,11 @@
+#+TITLE: maillog刪除、新增
+#+DATE: 2008-11-13
+#+CATEGORY: Linux
+#+FILETAGS: :mail:
+
+清除： true > /var/log/maillog
+
+新增：
+
+1. touch /var/log/maillog
+2. service syslog restart

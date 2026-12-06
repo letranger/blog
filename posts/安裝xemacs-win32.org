@@ -1,0 +1,10 @@
+#+TITLE: 安裝XEmacs-Win32
+#+DATE: 2004-05-09
+#+CATEGORY: Emacs
+#+FILETAGS: :Emacs:Windows:
+
+參考:http://alumni.ice.ntnu.edu.tw/~u85353/cgi-bin/diary/diary.cgi
+
+1. 先執行http://letranger.org/xemacs/xemacs-21.4.6.exe
+2. 將http://letranger.org/xemacs/china-util.el置於lisp目錄下
+3. 解開http://letranger.org/xemacs/xemacs-i586-pc-win32-21.4.13-mule.tar.gz, 將bin目錄中檔案全部覆蓋過去

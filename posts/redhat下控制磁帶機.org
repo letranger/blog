@@ -1,0 +1,27 @@
+#+TITLE: Redhat下控制磁帶機
+#+DATE: 2007-04-10
+#+CATEGORY: Linux
+#+FILETAGS: :Redhat:tape:
+
+1. 備份： tar cvf /dev/st0 /path-to-backup
+2. 察看備份： tar tvf /dev/st0\\
+   --------------------------------------------------------------\\
+   mt [-v] [--version] [-h] [ -f device ] command [ count ]\\
+   主要選項：\\
+   --version：顯示mt－st軟體版本。\\
+   －v：顯示mt－st軟體版本。\\
+   －f ：使用taper設備。\\
+   device：指明磁帶設備。\\
+   －h：顯示Command：子命令列表。\\
+   count：前進或後退記錄數目。\\
+   command：常用子命令主要包括：\\
+   rewind:它可以使磁帶快倒至磁帶頭。\\
+   fsf：它可以使磁帶快速前進若干段記錄。\\
+   bsf：它可以使磁帶快速後退幹段記錄。\\
+   offline：使磁帶脫機, 即使磁帶快倒至磁帶頭並彈出磁帶機。\\
+   status： 報告設備狀態。\\
+   -------------------------------------------------------------\\
+   應用實例：\\
+   將其www和home目錄備份成兩個tar文檔，使用命令：\\
+   ​#mt -f /dev/nst0 rewind\\
+   ​#tar cvf /dev/nst0 www；tar cvf /dev/ nst0 home

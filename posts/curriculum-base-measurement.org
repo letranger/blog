@@ -1,0 +1,7 @@
+#+TITLE: Curriculum-Base Measurement
+#+DATE: 2004-03-16
+#+CATEGORY: Academic
+#+FILETAGS: :research:paper:IRT:
+
+一篇有關課程本位評量,多點計分的手冊\\
+[[http://letranger.org/upload/CBM_Manual.pdf][]]CBM

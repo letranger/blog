@@ -1,0 +1,9 @@
+#+TITLE: AWStats使用utf8編碼
+#+DATE: 2008-03-14
+#+CATEGORY: Linux
+#+FILETAGS: :web:AWStats:utf8:
+
+1. piconv -f big5 -t utf-8 awstats-tw.txt > awstats-tw-utf8.txt
+2. 把 awstats-tw-utf8.txt 的第一行的 PageCode 改成 utf-8
+3. 把 awstats.conf 的 Lang=“auto” 改成 Lang=“tw-utf8”
+4. #LoadPlugin=“decodeutfkeys” //把#拿掉

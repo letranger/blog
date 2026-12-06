@@ -1,0 +1,78 @@
+#+TITLE: Channel Bonding
+#+DATE: 2005-05-19
+#+CATEGORY: Technology
+#+FILETAGS: :internet:
+
+#+begin_quote
+本文節錄自以下網址\\
+http://pccluster.nchc.gov.tw/indexForumData.php?FID=3&DETAILTHREAD=1&POSTID=1#1-1
+#+end_quote
+
+這是我在裝Channel Bonding時候的心得，Post出來跟大家分享一下。^_^
+
+所謂的Channel Bonding簡單的說就是把多張網路卡串起來，使得原來的BandWidth增加，理論上加幾張網路卡，\\
+Bandwidth就會增加幾倍，實際上可能還有其他因素，例如Switch可能要有support的能力等等的。
+
+我在Linux(Redhat6.2, kernel version 2.2.16-3)下面可以安裝成央C
+
+1.基本上確定make kernel時候 Network Setting下有Channel Bonding這個選項，然後將它做成Modules，
+
+2.在/etc/conf.modules 這個檔案加入\\
+alias bond0 bonding 這一行
+
+3.切換到 /etc/sysconfig/network-scripts 下，改變ifcfg-bond0和ifcfg-eth?(?依序為0、1、、)
+
+ifcfg-bond0內容為：
+
+DEVICE=bond0\\
+USERCTL=no\\
+ONBOOT=yes\\
+BOOTPROTO=none\\
+BROADCAST=XXX.XXX.XXX.255 （你ip前面三個8bit的碼）\\
+NETWORK=XXX.XXX.XXX.0 （你ip前面三個8bit的碼）\\
+NETMASK=255.255.255.0\\
+IPADDR=XXX.XXX.XXX.XXX （你的ip）
+
+ifcfg-eth?內容如下：
+
+DEVICE=eth?\\
+USERCTL=no\\
+ONBOOT=yes\\
+MASTER=bond0\\
+SLAVE=yes\\
+BOOTPROTO=none
+
+reboot之後執行ifconfig若看到如下的內容表示你成功啦，恭喜！
+
+bond0 Link encap:Ethernet HWaddr 00:10:5A:5C:54:61\\
+inet addr:140.110.30.13 Bcast:140.110.30.255 Mask:255.255.255.0\\
+UP BROADCAST RUNNING MASTER MULTICAST MTU:1500 Metric:1\\
+RX packets:6714536 errors:6 dropped:0 overruns:0 frame:6\\
+TX packets:6239841 errors:0 dropped:0 overruns:0 carrier:0\\
+collisions:0 txqueuelen:0
+
+eth0 Link encap:Ethernet HWaddr 00:10:5A:5C:54:61\\
+inet addr:140.110.30.13 Bcast:140.110.30.255 Mask:255.255.255.0\\
+UP BROADCAST RUNNING SLAVE MULTICAST MTU:1500 Metric:1\\
+RX packets:3349405 errors:4 dropped:0 overruns:0 frame:4\\
+TX packets:3119921 errors:0 dropped:0 overruns:0 carrier:0\\
+collisions:0 txqueuelen:100\\
+Interrupt:18 Base address:0xe400
+
+eth1 Link encap:Ethernet HWaddr 00:10:5A:5C:54:61\\
+inet addr:140.110.30.13 Bcast:140.110.30.255 Mask:255.255.255.0\\
+UP BROADCAST RUNNING SLAVE MULTICAST MTU:1500 Metric:1\\
+RX packets:3365131 errors:2 dropped:0 overruns:0 frame:2\\
+TX packets:3119920 errors:0 dropped:0 overruns:0 carrier:0\\
+collisions:0 txqueuelen:100\\
+Interrupt:19 Base address:0xe800
+
+lo Link encap:Local Loopback\\
+inet addr:127.0.0.1 Mask:255.0.0.0\\
+UP LOOPBACK RUNNING MTU:3924 Metric:1\\
+RX packets:283 errors:0 dropped:0 overruns:0 frame:0\\
+TX packets:283 errors:0 dropped:0 overruns:0 carrier:0\\
+collisions:0 txqueuelen:0
+
+或釵釣オa方可能要大家討論討論，若有其他經驗\\
+之談，也可以提出來大家交流交流。^_^\\

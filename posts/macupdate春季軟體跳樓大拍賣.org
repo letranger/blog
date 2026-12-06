@@ -1,0 +1,7 @@
+#+TITLE: MacUpdate春季軟體跳樓大拍賣
+#+DATE: 2010-03-23
+#+CATEGORY: Technology
+#+FILETAGS: :Mac:
+
+11套軟體賣50美元\\
+[[file:../images/macupdate.jpg]]

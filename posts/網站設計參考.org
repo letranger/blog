@@ -1,0 +1,6 @@
+#+TITLE: 網站設計參考
+#+DATE: 2004-03-14
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+[[http://taiwan.cnet.com/builder/authoring/story/0,2000020511,20009862,00.htm][網站設計的宗派]]

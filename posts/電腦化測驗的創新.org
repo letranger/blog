@@ -1,0 +1,7 @@
+#+TITLE: 電腦化測驗的創新
+#+DATE: 2003-07-03
+#+CATEGORY: Academic
+#+FILETAGS: :book:
+
+[[http://www.assess.com/Books/b-28761.htm][Book: Innovations in Computerized Assessment]]\\
+一本介紹電腦化測驗創新歷程的書

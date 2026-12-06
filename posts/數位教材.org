@@ -1,0 +1,10 @@
+#+TITLE: 數位教材
+#+DATE: 2004-06-26
+#+CATEGORY: Material
+#+FILETAGS: :algorithm:
+
+[[http://homepage1.nifty.com/dangan/en/Content/Program/Java/SortDemoApplet.html][以動畫來DEMO各種排序法]]\\
+[[http://www.cs.bu.edu/teaching/alg/sort/demo/][排序法的效率比較]]\\
+-------\\
+[[http://letranger.org/upload/6.演算法與資料結構.ppt][6.演算法與資料結構]]\\
+[[http://letranger.org/upload/5.程式語言.ppt][5.程式語言]]

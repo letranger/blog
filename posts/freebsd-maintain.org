@@ -1,0 +1,10 @@
+#+TITLE: FreeBSD Maintain
+#+DATE: 2006-03-30
+#+CATEGORY: Linux
+#+FILETAGS: :FreeBSD:
+
+更新Ports Tree
+
+#+begin_example
+cvsup -g -L 2 -h cvsup.tw.freebsd.org /usr/share/examples/cvsup/ports-supfile
+#+end_example

@@ -1,0 +1,7 @@
+#+TITLE: SNDB
+#+DATE: 2004-08-11
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+[[http://www.sndb.net/images/SNDB_Search.gif]] [[http://www.sndb.net/][這]]\\
+像是在開玩笑嗎?以往類似網站都得偷偷摸摸藏在枱面下,現在.....

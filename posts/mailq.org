@@ -1,0 +1,11 @@
+#+TITLE: mailq
+#+DATE: 2008-11-13
+#+CATEGORY: Linux
+#+FILETAGS: :postfix:
+
+- 查看待寄信件: mailq
+- 看看該待寄信件詳情: postcat /var/spool/postfix/diferred/1/1CF2CE20FD7
+- 刪除該待寄信件: postsuper -d  1CF2CE20FD7
+- 刪除所有queue中信件: postsuper -d ALL
+- 檢查修復postfix信件檔: postsuper -sv 
+- 手動寄出mail queue中的信件： postqueue -f

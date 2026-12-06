@@ -1,0 +1,14 @@
+#+TITLE: Conference資訊
+#+DATE: 2006-03-17
+#+CATEGORY: Academic
+#+FILETAGS: :conference:paper:journal:
+
+資訊教育領域相關Conference
+
+1. [ED-MEDIA](http://www.aace.org/conf/edmedia/call.htm ” ED-MEDIA”): Educational Multimedia, Hypermedia & Telecommunications
+2. [[http://www.iasted.org/conferences/2006/peru/c528.htm][CATE]]: Computers and Advanced Technology in Education
+3. [[http://www.icce-2006.org/][ICCE]]: International Conference on Computers in education (ICCE2006)
+4. [[http://www.aace.org/conf/eLearn/default.htm][E-Learn]]: World Conference on E-Learning in Corporate, Government, Healthcare, & Higher Education
+5. [[http://www.aect.org/events/][AECT]]: Association for Educational Communications and Technology
+6. [[http://www.ask.iti.gr/icalt/2006/others/][ICALT]]: The 6th IEEE International Conference on Advanced Learning Technologies
+7. [[http://www.icte.org/future.HTM][ICTE]]: International Conference on Technology and Educataion

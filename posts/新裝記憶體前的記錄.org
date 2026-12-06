@@ -1,0 +1,7 @@
+#+TITLE: 新裝記憶體前的記錄
+#+DATE: 2006-04-06
+#+CATEGORY: Life
+#+FILETAGS: :Mac:
+
+[[file:../images/memory.jpg]]\\
+再過一個星期應該就可以為PowerBook裝上另一支512的RAM了，希望可以不要再看到這樣可憐的統計數字...

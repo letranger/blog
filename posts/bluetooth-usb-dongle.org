@@ -1,0 +1,15 @@
+#+TITLE: Bluetooth USB Dongle
+#+DATE: 2003-06-13
+#+CATEGORY: Technology
+#+FILETAGS: :bluetooth:
+
+[[file:../images/bluecomm.jpg]]\\
+原本想買[DWB-120M]\\
+[[file:../images/dwb-120m.gif]]\\
+在逛遍整個高雄市電腦公司後終於放棄。
+
+剛剛看到另一個也不錯，[[http://www.bluecomm.com.tw/product/usb.asp][bluecomm]]出的，但是更便宜的，在[[http://tw.page.bid.yahoo.com/tw/auction/1114624668][KIMO]]上只賣950...心動.....
+
+--------------
+
+補充:剛剛一間電腦公司打電話來報價:D-Link的[[http://support.dlink.com/products/view.asp?productid=DWB-120M][DWB-120M]]要價2.4K....哇勒...我還是買Bluecomm好了...

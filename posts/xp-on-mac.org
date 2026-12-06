@@ -1,0 +1,11 @@
+#+TITLE: XP on MAC
+#+DATE: 2006-04-07
+#+CATEGORY: Technology
+#+FILETAGS: :Windows:Mac:
+
+#+caption: xp in mac
+[[http://mac.sillydog.org/archives/pic/parallels_workstation.jpg]]
+
+套句OIKOS上一位網友的話：這真是歷史性的畫面，windows的使用者再也不必因為”用不慣mac系統”而失去使用mac機器的機；mac的使用者也不必再為了跑某套windows軟體而忍受vpc或是換機器。
+
+廣大的windows user們，快來體驗mac優雅的硬體設計吧.....

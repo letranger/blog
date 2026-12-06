@@ -1,0 +1,17 @@
+#+TITLE: 求Gamma相關值及檢定
+#+DATE: 2006-04-02
+#+CATEGORY: Academic
+#+FILETAGS: :SAS:research:
+
+#+begin_export html
+  <pre><code>
+  proc freq ;
+  tables ptheta * si / measures noprint;
+  test gamma ;
+  run;
+  </code></pre>
+#+end_export
+
+其中si與ptheta為兩相關變數
+
+短短幾行程式,費了我不少功失...最後是在一個朋友寄來的書上翻到

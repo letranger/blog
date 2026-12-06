@@ -1,0 +1,7 @@
+#+TITLE: UNIX下的文字遊戲
+#+DATE: 2004-01-20
+#+CATEGORY: Linux
+#+FILETAGS: :egrep:
+
+在某一目錄(如DIR)下找所有檔案內的某一段字串(如ABC)\\
+做法: egrep -r ABC DIR

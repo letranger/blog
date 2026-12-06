@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>於FreeBSD下建置Apache+PHP+MySQL+modssl+FastCGI+IMAP</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">於FreeBSD下建置Apache+PHP+MySQL+modssl+FastCGI+IMAP</h1>
+<p class="post-meta"><span class="date">2003 年 8 月 28 日 週四</span> · <a href="../categories.html#cat-Linux">Linux</a> · <a href="../tags.html#tag-FreeBSD">#FreeBSD</a> · <a href="../tags.html#tag-Apache">#Apache</a> · <a href="../tags.html#tag-PHP">#PHP</a> · <a href="../tags.html#tag-MySQL">#MySQL</a></p>
+
+<p>
+1.解壓縮apache<br />
+---------------------------------------<br />
+tar zxvf apache_1.3.27.tar.gz
+</p>
+
+<p>
+2.安裝openssl<br />
+---------------------------------------<br />
+tar zxvf openssl-0.9.7b.tar.gz<br />
+cd openssl-0.9.7b<br />
+./config<br />
+make<br />
+make test<br />
+make install
+</p>
+
+<p>
+3.安裝imap<br />
+---------------------------------------<br />
+fetch <a href="ftp://ftp.center.kl.edu.tw/pub1/src/imap-4.7c2.tar.Z">ftp://ftp.center.kl.edu.tw/pub1/src/imap-4.7c2.tar.Z</a><br />
+tar -zxvf imap-4.7c2.tar.Z<br />
+cd imap-4.7c<br />
+make bsf<br />
+將imapd、ipop2d、ipop3d複製到/usr/local/libexec<br />
+cp imapd/imapd <i>usr/local/libexec<br />
+cp ipopd/ipop2d /usr/local/libexec<br />
+cp ipopd/ipop3d /usr/local/libexec<br />
+在/usr/local/include下做imap的目錄<br />
+mkdir /usr/local/include/imap<br />
+在/usr/local/include/imap下做目錄include、lib<br />
+mkdir /usr/local/include/imap/include<br />
+mkdir /usr/local/include/imap/lib<br />
+將c-client目錄下的</i>.h的檔案複製到/usr/local/include/imap/include<br />
+cp c-client//.h /usr/local/include/imap/include<br />
+將c-client目錄下的c-client.a的檔案複製到/usr/local/include/imap/lib<br />
+cp c-client/c-client.a /usr/local/include/imap/lib<br />
+修改inetd.conf 檔案更改pop3那行為<br />
+ee /etc/inetd.conf<br />
+​#pop3 stream tcp nowait root /usr/local/libexec/popper popper<br />
+找到上面這行改成底下這行<br />
+pop3 stream tcp nowait root /usr/local/libexec/ipop3d ipop3d<br />
+再找到底下這行去掉#號<br />
+​#imap4 stream tcp nowait root /usr/local/libexec/imapd imapd<br />
+重新啟動inetd killall -HUP ineted
+</p>
+
+<p>
+4.編譯mod-ssl<br />
+---------------------------------------<br />
+tar zxvf mod_ssl-2.8.6-1.3.27.tar.gz<br />
+cd mod_22l-2.8.6-1.3.27<br />
+./configure &ndash;with-apache=../apache_1.3.27
+</p>
+
+<p>
+5.組態apache<br />
+---------------------------------------<br />
+cd apache_1.3.27<br />
+./configure &ndash;prefix=/usr/local/apache<br />
+cd ..
+</p>
+
+<p>
+6.下載fastcgi<br />
+---------------------------------------<br />
+fetch <a href="ftp://ftp.nsysu.edu.tw/FreeBSD/ports/distfiles/mod_fastcgi_2.2.10.tar.gz">ftp://ftp.nsysu.edu.tw/FreeBSD/ports/distfiles/mod_fastcgi_2.2.10.tar.gz</a><br />
+添加FastCGI模塊:<br />
+mv mod_fastcgi_2.2.10 apache_1.3.27/src/modules/fastcgi
+</p>
+
+<p>
+7.安裝zlib<br />
+----------------------------------------<br />
+fetch <a href="ftp://ftp.nsysu.edu.tw/TeX/tools/zip/info-zip/zlib/zlib-1.1.4.tar.gz">ftp://ftp.nsysu.edu.tw/TeX/tools/zip/info-zip/zlib/zlib-1.1.4.tar.gz</a><br />
+tar zxvf zlib-1.1.4.tar.gz<br />
+cd zlib-1.1.4<br />
+make all install<br />
+cd ..
+</p>
+
+<p>
+8.安裝gd<br />
+---------------------------------------<br />
+fetch <a href="ftp://ftp.nsysu.edu.tw/Linux/Gentoo/distfiles/gd-1.8.4.tar.gz">ftp://ftp.nsysu.edu.tw/Linux/Gentoo/distfiles/gd-1.8.4.tar.gz</a><br />
+tar zxvf gd-1.8.4.tar.gz<br />
+cd gd-1.8.4<br />
+make install<br />
+cd ..
+</p>
+
+<p>
+9.以pkg_add方式安裝以下port<br />
+---------------------------------------<br />
+freetype2-2.1.4_1<br />
+jpeg-6b_1<br />
+png-1.2.5_2<br />
+t1lib
+</p>
+
+<p>
+A.安裝PHP<br />
+---------------------------------------<br />
+tar zxvf php-4.3.3.tar.gz<br />
+cd php-4.3.3<br />
+./configure<br />
+<br />
+&ndash;prefix=/usr/local/php<br />
+<br />
+&ndash;with-config-file-path=/usr/local/etc<br />
+<br />
+&ndash;with-apache=../apache_1.3.27<br />
+<br />
+&ndash;with-imap=../imap-4.7c<br />
+<br />
+&ndash;with-gd=../gd-1.8.4<br />
+<br />
+&ndash;enable-gd-native-ttf<br />
+<br />
+&ndash;with-jpeg-dir=/usr/local<br />
+<br />
+&ndash;with-png-dir=/usr/local<br />
+<br />
+&ndash;with-freetype-dir=/usr/local<br />
+<br />
+&ndash;with-zlib-dir=/usr/local<br />
+<br />
+&ndash;with-gettext=/usr/local<br />
+<br />
+&ndash;with-iconv=/usr/local<br />
+<br />
+&ndash;with-openssl=/usr<br />
+<br />
+&ndash;enable-ftp<br />
+<br />
+&ndash;enable-track-vars<br />
+<br />
+&ndash;enable-trans-sid<br />
+<br />
+gmake<br />
+gmake install<br />
+　　#cp php.ini-dist /usr/local/lib/php.ini<br />
+　　#cd ..
+</p>
+
+<p>
+B.安裝Apache:<br />
+---------------------------------------<br />
+設定openssl位置<br />
+cd apache_1.3.27<br />
+setenv SSL_BASE “../openssl-0.9.7b<br />
+​#export SSL_BASE “../openssl-0.9.7b<br />
+./configure<br />
+<br />
+&ndash;prefix=/usr/local/apache<br />
+<br />
+&ndash;activate-module=src/modules/php4/libphp4.a<br />
+<br />
+&ndash;activate-module=src/modules/fastcgi/libfastcgi.a<br />
+<br />
+&ndash;enable-module=ssl<br />
+<br />
+&ndash;enable-suexec<br />
+<br />
+&ndash;suexec-caller=www<br />
+<br />
+&ndash;suexec-docroot=/home/www<br />
+<br />
+&ndash;suexec-userdir=www<br />
+<br />
+&ndash;suexec-logfile=/usr/local/apache/logs/suexec_log<br />
+<br />
+&ndash;enable-module=most<br />
+<br />
+&ndash;enable-shared=max<br />
+<br />
+&ndash;enable-suexec<br />
+make<br />
+make certificate TYPE=custom<br />
+make install<br />
+修改 /etc/rc.d/rc.local 加入 /usr/local/apache/bin/apachectl start 來開機時<br />
+自動啟動 Apache<br />
+ee /usr/local/apache/conf/httpd.conf<br />
+將DirectoryIndex index.html後加上index.htm index.shtml index.cgi index.php index.ph3<br />
+DirectoryIndex index.html index.htm index.shtml index.cgi index.php index.php3<br />
+將下面兩行前的#字號去掉<br />
+​#AddType application/x-httpd-php .php .php3<br />
+​#AddType application/x-httpd-php-source .phps
+</p>
+
+<p>
+C.安裝Private key<br />
+------------------------------------------------------<br />
+先找到 openssl 程式的路徑<br />
+which openssl<br />
+/usr/bin/openssl<br />
+切換到 /usr/local/apache/conf/ssl.key 目錄下<br />
+cd /usr/local/apache/conf/ssl.key<br />
+/usr/bin/openssl genrsa -des3 1024 &gt; server.key<br />
+chmod 400 server.key
+</p>
+
+<p>
+D.產生認證請求(CSR)<br />
+------------------------------------------<br />
+切換到 /usr/local/apache/conf/ssl.csr 目錄下<br />
+cd /usr/local/apache/conf/ssl.csr<br />
+/usr/bin/openssl req -new -key ../ssl.key/server.key -out server.csr
+</p>
+
+<p>
+E.產生暫時認證書<br />
+------------------------------------------<br />
+切換到 /usr/local/apache/conf/ssl.crt 目錄下<br />
+cd /usr/local/apache/conf/ssl.crt<br />
+/usr/bin/openssl req -x509 -key ../ssl.key/server.key -in ../ssl.csr/server.csr -out server.crt
+</p>
+
+<p>
+F.啟動ssl web server<br />
+</p>
+<hr />
+
+<p>
+參考網站:<br />
+<a href="http://lin.center.kl.edu.tw/freebsd-ssl.htm">http://lin.center.kl.edu.tw/freebsd-ssl.htm</a>
+</p>
+
+<nav class="post-nav"><a class="newer" href="安裝imap-uw.html">← 安裝IMAP-UW</a><a class="older" href="安裝mysql-for-freebsd.html">安裝Mysql - for FreeBSD →</a></nav>
+</div>
+</body>
+</html>

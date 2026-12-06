@@ -1,0 +1,16 @@
+#+TITLE: 把Blog"搬回家"
+#+DATE: 2006-05-16
+#+CATEGORY: Life
+#+FILETAGS: :web:
+
+把網站的[[http://www.feedmap.net/BlogMap/][BlogMap]]由鳳山搬回澎湖, 那...letranger還成立嗎??\\
+[[file:../images/blogmap.png]]\\
+遊子在他家、部落格在故鄉\\
+在重新查老家經緯度時，發現原本可以由地址查經緯度的[[http://mmap.no-ip.info/][網站]]已經停止服務，還好由[[http://blog.yam.com/chhuang][奇幻水瓶]]另外找到[[http://blog.yam.com/chhuang/archives/1388482.html][這篇]]資訊，裡頭有提及如何經由「[[http://202.39.225.126/hemap/Qaddr/map_addr.asp][hiPage 中華黃頁]]」達到相同的目的，茲節錄如下...
+
+#+begin_quote
+...\\
+該如何查詢經緯度呢？可以到「hiPage 中華黃頁」輸入你家的地址，送出搜尋。\\
+搜尋結果完成後，在網頁點擊右鍵，察看原始碼。在原始碼中搜尋「< input TYPE="hidden" NAME="posLon"」可以得到 「Longitude 經度」；搜尋「< input TYPE="hidden" NAME="posLat"」可以得到「Latitude 緯度」。\\
+....
+#+end_quote

@@ -1,0 +1,6 @@
+#+TITLE: 安裝IMAP-UW
+#+DATE: 2003-08-28
+#+CATEGORY: Technology
+#+FILETAGS: :IMAP:
+
+http://www.ascc.net/nl/90/1714/04.txt

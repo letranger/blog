@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenWebmail 2.53</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">OpenWebmail 2.53</h1>
+<p class="post-meta"><span class="date">2010 年 3 月 31 日 週三</span> · <a href="../categories.html#cat-Linux">Linux</a> · <a href="../tags.html#tag-openwebmail_yum">#openwebmail_yum</a></p>
+
+<p>
+自從將openwebmail升級到2.53後，系統在做yum update時就一直出現dependency問題
+</p>
+
+<blockquote>
+<p>
+[letranger@mail letranger]# yum update | more<br />
+Loaded plugins: fastestmirror<br />
+Loading mirror speeds from cached hostfile<br />
+​* addons: ftp.twaren.net<br />
+​* base: ftp.twaren.net<br />
+​* extras: ftp.twaren.net<br />
+​* updates: ftp.twaren.net<br />
+Setting up Update Process<br />
+Resolving Dependencies<br />
+&ndash;&gt; Running transaction check<br />
+&mdash;&gt; Package mysql.i386 0:5.0.77-4.el5_4.2 set to be updated<br />
+&mdash;&gt; Package mysql-server.i386 0:5.0.77-4.el5_4.2 set to be updated<br />
+&mdash;&gt; Package perl-Archive-Tar.noarch 0:1.56-1.el5.rf set to be updated<br />
+&ndash;&gt; Processing Dependency: perl-Compress-Zlib for package: openwebmail<br />
+&mdash;&gt; Package perl-IO-Compress.noarch 0:2.024-1.el5.rf set to be updated<br />
+&ndash;&gt; Finished Dependency Resolution<br />
+openwebmail-2.53-3.i386 from installed has depsolving problems<br />
+&ndash;&gt; Missing Dependency: perl-Compress-Zlib is needed by package openwebmail-2.53-3.i386<br />
+(installed)<br />
+Error: Missing Dependency: perl-Compress-Zlib is needed by package openwebmail-2.53-3.i386 (installed)<br />
+You could try using &ndash;skip-broken to work around the problem<br />
+You could try running: package-cleanup &ndash;problems<br />
+package-cleanup &ndash;dupes<br />
+rpm -Va &ndash;nofiles &ndash;nodigest
+</p>
+</blockquote>
+
+<p>
+查了一下perl-IO-Compress.noarch這個套件，發現有更新版&hellip;.
+</p>
+
+<blockquote>
+<p>
+wget <a href="ftp://fr.rpmfind.net/linux/dag/redhat/el5/en/x86_64/dag/RPMS/perl-IO-Compress-2.024-1.el5.rf.noarch.rpm">ftp://fr.rpmfind.net/linux/dag/redhat/el5/en/x86_64/dag/RPMS/perl-IO-Compress-2.024-1.el5.rf.noarch.rpm</a>
+</p>
+</blockquote>
+
+<p>
+打算用RPM來更新，結果&hellip;.
+</p>
+
+<blockquote>
+<p>
+rpm -Uvh perl-IO-Compress-2.024-1.el5.rf.noarch.rpm<br />
+error: Failed dependencies:<br />
+perl-Compress-Zlib is needed by (installed) openwebmail-2.53-3.i386<br />
+[letranger@mail letranger]# rpm -ivh perl-IO-Compress-2.024-1.el5.rf.noarch.rpm<br />
+Preparing&hellip; ########################################### <code>[100%]</code><br />
+file /usr/lib/perl5/vendor_perl/5.8.8/IO/Compress/Base.pm from install of perl-IO-Compress-2.024-1.el5.rf.noarch conflicts with file from package perl-IO-Compress-Base-2.015-1.el5.rf.noarch<br />
+file /usr/lib/perl5/vendor_perl/5.8.8/IO/Compress/Base/Common.pm from install of perl-IO-Compress-2.024-1.el5.rf.noarch conflicts with file from package perl-IO-Compress-Base-2.015-1.el5.rf.noarch
+</p>
+</blockquote>
+
+<p>
+有點令人火大，啊就upgrade還這樣煩，就把dependency check關掉了
+</p>
+
+<blockquote>
+<p>
+rpm -Uvh &ndash;nodeps perl-IO-Compress-2.024-1.el5.rf.noarch.rpm<br />
+Preparing&hellip; ########################################### <code>[100%]</code><br />
+1:perl-IO-Compress ########################################### <code>[100%]</code><br />
+[letranger@mail letranger]# yum update<br />
+Loaded plugins: fastestmirror<br />
+Loading mirror speeds from cached hostfile<br />
+​* addons: ftp.twaren.net<br />
+​* base: ftp.twaren.net<br />
+​* extras: ftp.twaren.net<br />
+​* updates: ftp.twaren.net<br />
+Setting up Update Process<br />
+Resolving Dependencies<br />
+&ndash;&gt; Running transaction check<br />
+&mdash;&gt; Package mysql.i386 0:5.0.77-4.el5_4.2 set to be updated<br />
+&mdash;&gt; Package mysql-server.i386 0:5.0.77-4.el5_4.2 set to be updated<br />
+&mdash;&gt; Package perl-Archive-Tar.noarch 0:1.56-1.el5.rf set to be updated<br />
+&ndash;&gt; Finished Dependency Resolution
+</p>
+
+<p>
+Dependencies Resolved
+</p>
+
+<p>
+<code>=======================================================================================</code><br />
+Package Arch Version Repository Size<br />
+<code>=======================================================================================</code><br />
+Updating:<br />
+mysql i386 5.0.77-4.el5_4.2 updates 4.8 M<br />
+mysql-server i386 5.0.77-4.el5_4.2 updates 9.8 M<br />
+perl-Archive-Tar noarch 1.56-1.el5.rf dag 63 k
+</p>
+
+<p>
+Transaction Summary<br />
+<code>=======================================================================================</code><br />
+Install 0 Package(s)<br />
+Update 3 Package(s)<br />
+Remove 0 Package(s)
+</p>
+
+<p>
+Total download size: 15 M<br />
+Is this ok [y/N]: n<br />
+Exiting on user Command<br />
+Complete!
+</p>
+</blockquote>
+
+<p>
+然後就搞定了，openwebmail的反應也變快了，呵呵&hellip;.希望不是錯覺&hellip;.
+</p>
+
+<nav class="post-nav"><a class="newer" href="user帳號與mail.html">← user帳號與mail</a><a class="older" href="創意-搶錢-官商勾結.html">創意?搶錢?官商勾結 →</a></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+#+TITLE: Windows版的WeBlog News Reader
+#+DATE: 2003-07-30
+#+CATEGORY: Technology
+#+FILETAGS: :blog:Windows:
+
+[[http://letranger.org/wordpress/wp-content/images/fr30small.png]] 一套WeBlog的News Reader，目前發展到2.53.0版，同時提供[[http://prdownloads.sourceforge.net/feedreader/FeedReader25B610Setup.exe?use_mirror=aleron][Binary]]與[[http://prdownloads.sourceforge.net/feedreader/FeedReader25B610_Source.zip?download][SourceCode]]下載，用Delphi寫的吧，好像。

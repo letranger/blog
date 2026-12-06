@@ -1,0 +1,29 @@
+#+TITLE: 變更mysql密碼
+#+DATE: 2005-01-24
+#+CATEGORY: Life
+#+FILETAGS: :MySQL:
+
+root 密碼錯了，可按照下列方式更正:
+
+1.先停掉mysql
+
+​# /etc/rc.d/init.d/mysql stop
+
+2.以--skip-grant-table 的參數啟動mysql
+
+​# safe_mysql --skip-grant-table&
+
+3. 更改root 密碼\\
+​# mysql mysql\\
+mysql> UPDATE user SET password=password('newpassword')\\
+WHERE user='root';\\
+mysql> FLUSH PRIVILEGES;\\
+mysql> exit
+
+4.停掉mysql再重跑\\
+​# mysqladmin -uroot -p shutdown\\
+Enter password: //輸入新設定的密碼
+
+​# /etc/rc.d/init.d/mysql start
+
+資料來源:http://cgi.educities.edu.tw/clive007/cgi-bin/board/bbsboard.pl?board_id=12&type=show_post&post=48

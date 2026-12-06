@@ -1,0 +1,9 @@
+#+TITLE: 幽默感很重要
+#+DATE: 2007-03-29
+#+CATEGORY: Technology
+#+FILETAGS: :Google:
+
+[[file:../images/google.png]]\\
+最近Google在推它的線上文件編輯服務，身為網路狂熱用戶，理所當然要搶先試用，可是...\\
+[[file:../images/google-safari.png]]\\
+這是什麼鬼啊？還違反銀河系法律....

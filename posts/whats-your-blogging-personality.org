@@ -1,0 +1,13 @@
+#+TITLE: What's Your Blogging Personality?
+#+DATE: 2006-05-13
+#+CATEGORY: Technology
+#+FILETAGS: :blog:
+
+從我的[[http://www.feedmap.net/blogmap/neighblogs.aspx?feed=http://letranger.org/wordpress/?feed=rss2][11個BlogMap?居]]中的[[http://jienew.blogspot.com/][jieNew & anew's LA LA LA]]那裡看到了這個東西,說什麼是在測量個人Blog特質的,
+
+以下是我的BLog人格
+
+#+caption: blog personality
+[[file:../images/2021-06-16_22-27-33.jpg]]
+
+[[http://www.blogthings.com/whatsyourbloggingpersonalityquiz/][What's Your Blogging Personality?]]

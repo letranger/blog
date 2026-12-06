@@ -1,0 +1,13 @@
+#+TITLE: 無線網路認證
+#+DATE: 2008-10-23
+#+CATEGORY: Technology
+#+FILETAGS: :TNFSH:wifi:m0n0:
+
+被論文逼瘋了
+
+先來研究校園無線網路認證系統
+
+m0n0
+
+1. [[http://www.myfaq.com.cn/2005September/2005-09-13/202484.html][关于m0n0wall的安装及配置]]
+2. [[http://blog.csdn.net/zhoujunyi/archive/2008/03/07/2155985.aspx][無線網路管理]]

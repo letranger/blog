@@ -1,0 +1,18 @@
+#+TITLE: James' drawing
+#+DATE: 2005-01-22
+#+CATEGORY: Life
+#+FILETAGS: :James:
+
+James作品集
+
+[[file:../images/james-07.jpg]]
+
+[[file:../images/james-06.jpg]]
+
+[[file:../images/james-05.jpg]]
+
+[[file:../images/james-03.jpg]]
+
+[[file:../images/james-01.jpg]]
+
+[[file:../images/james-04.jpg]]

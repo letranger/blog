@@ -1,0 +1,7 @@
+#+TITLE: ecto測試
+#+DATE: 2006-01-13
+#+CATEGORY: Technology
+#+FILETAGS: :blog:
+
+由[[http://applewoods.blogspot.com/][applewoods]]看到一套介紹blog的client軟體：[[http://ecto.kung-foo.tv/archives/000990.php][ecto]]，就裝來試試看\\
+感覺很方便，編輯介面也豐富多了 [[http://letranger.org/wordpress/wp-content/ecto-tm.jpg]]

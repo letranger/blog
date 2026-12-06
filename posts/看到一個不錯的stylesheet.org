@@ -1,0 +1,63 @@
+#+TITLE: 看到一個不錯的stylesheet
+#+DATE: 2007-02-23
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+#+caption: cite style
+[[file:../images/citestyle1.png]]
+
+HTML:
+
+**** Cite this Site
+:PROPERTIES:
+:CUSTOM_ID: cite-this-site
+:END:
+*Justine Brown*, /“Mobile Assessment: Working Smarter, Not Harder,”/ T.H.E. Journal, 8/1/2006, http://www.thejournal.com/articles/19000
+
+copy text (above) for proper citation
+
+StyleSheet:\\
+
+#+begin_export html
+  <pre><code>
+  /* Changes (07/24/06) */ 
+  .cite { 
+    margin: 1.5em 0; 
+    padding: .5em .5em 1em; 
+    line-height: 1.5; 
+    border: 1px solid; 
+    background: #eee; 
+  } 
+
+  .cite h4 { 
+    margin: -1em 0 .25em; 
+    padding: .1em .25em; 
+    width: 90px; 
+    float: left; 
+    background: white; 
+    border: 1px solid; 
+    text-align: center; 
+    text-transform: none; 
+    font-size: 1em; 
+  } 
+  .cite.hover, .cite:hover { 
+    background: #ffc; 
+  } 
+  .cite em { 
+    border-bottom: 1px solid; 
+  } 
+  .cite p { 
+    margin-top: .5em; 
+    padding: .1em .5em; 
+    background: white; 
+    float: right; 
+    font-size: .9em; 
+    border: 1px solid; 
+  } 
+  .cite div { 
+   clear: both; 
+   } 
+  </code></pre>
+#+end_export
+
+以上是由(http://thejournal.com/articles/19000_5)看到的

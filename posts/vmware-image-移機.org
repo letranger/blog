@@ -1,0 +1,10 @@
+#+TITLE: VMWARE image 移機
+#+DATE: 2010-02-26
+#+CATEGORY: Linux
+#+FILETAGS: :Linux:vmware:
+
+1. stop virtual machine
+2. /etc/init.d/iptables stop
+3. upload vm images to ftp server
+4. setup ip address
+5. cd  /etc/sysconfig/network-scripts, remove unused network card

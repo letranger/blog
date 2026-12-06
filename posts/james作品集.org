@@ -1,0 +1,9 @@
+#+TITLE: James作品集
+#+DATE: 2004-12-19
+#+CATEGORY: Life
+#+FILETAGS: :James:
+
+題目:恐龍\\
+日期:12/XX/2004\\
+[[file:../images/dinasour.jpg]]\\
+左上角那個甲骨文是他的簽名

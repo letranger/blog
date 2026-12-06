@@ -1,0 +1,16 @@
+#+TITLE: emacs on win32
+#+DATE: 2004-11-16
+#+CATEGORY: Emacs
+#+FILETAGS: :Windows:Emacs:
+
+1. 下載：http://ftp.gnu.org/gnu/windows/emacs/emacs-21.3-fullbin-i386.tar.gz\\
+2. 中文化\\
+　for mac: http://homepage.mac.com/yenlung/WebWiki/EmacsMac.html\\
+　for win32: http://netlab.cse.yzu.edu.tw/~statue/freebsd/zh-tut/emacs.html\\
+3. 套件\\
+　emacswiki: http://mwolson.org/projects/EmacsWiki.html\\
+　emacnotes:\\
+4. emacswiki說明\\
+　http://www.emacswiki.org/cgi-bin/wiki/EmacsWikiMode\\
+　http://repose.cx/emacs/wiki/\\
+　http://amrl.ev.ntu.edu.tw/daneel/archives/000018.php

@@ -1,0 +1,29 @@
+#+TITLE: 安裝Mysql - for FreeBSD
+#+DATE: 2003-08-27
+#+CATEGORY: Technology
+#+FILETAGS: :FreeBSD:MySQL:
+
+#+begin_export html
+  <pre><code>
+  cd /usr/local/src
+  fetch http://192.168.0.2/mysql-4.0.14.tar.gz
+  tar zxvf mysql-4.0.14.tar.gz
+  cd mysql-4.0.14
+  ./configure --
+  </code></pre>
+#+end_export
+
+#+begin_export html
+  <pre><code>
+  prefix=/usr/local/mysql --localstatedir=/usr/local/mysql/var
+  make
+  make install
+  scripts/mysql\_install\_db
+  adduser mysql
+  chown -R mysql:mysql /usr/local/mysql
+  cd /usr/local/mysql/bin
+  ./mysql\_install
+  ./mysqld\_safe --user=mysql &
+  ./mysq.admin -u root password 'abc'
+  </code></pre>
+#+end_export

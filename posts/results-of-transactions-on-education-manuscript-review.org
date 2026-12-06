@@ -1,0 +1,101 @@
+#+TITLE: Results of Transactions on Education Manuscript Review
+#+DATE: 2004-02-16
+#+CATEGORY: Academic
+#+FILETAGS: :paper:research:
+
+From: d.conner@ieee.org\\
+To: hrg@cc.ntnu.edu.tw
+
+The review of your manuscript t\\
+itled “Design and Evaluation of an XML-Based Platform-Independent Computerized Adaptive Testing System”, TE-2003-000260, has been completed. The Editorial Review Board, while feeling that your manuscript is worthy of publication, feels that the manuscript requires minor revision before it can be published in the Transactions on Education.
+
+When reviewing the manuscript, each reviewer was asked to complete two questionnaires: one that directed comments to the Editorial Board and one that directed comments to the author(s) of the manuscript. You will find attached reviewer comments directed to you.
+
+In preparing the next revision of your manuscript, you should attempt to address all reviewer comments, but it is mandatory that you shorten the manuscript to focus more on CAT and the use of PDA versus PC.
+
+IMPORTANT NOTES\\
+1. The next revision of your manuscript should be double-spaced and typed in 12-point type. DO NOT single-space! DO NOT use a two-column, journal-style format! The revision format MUST adhere to all formatting guidelines described at http://www.ewh.ieee.org/soc/es/ToE-manuscript.html.\\
+2. Make sure that all bibliographical references for books and published papers follow the IEEE format described at\\
+http://standards.ieee.org/guides/style/section7.html#992.\\
+3. Make sure that all bibliographical references to specific information on a web site include the last date the site was viewed. Web sites change and specific content is often removed. A reader requiring specific, referenced content that\\
+has been removed will need a date on which the information appeared when requesting that information from the Web Master's archive.\\
+4. Number each page.
+
+When you have completed revising your manuscript, you have two functions to perform. First, you should E-Mail a copy of your manuscript to Dr. Susan Mengel, the Associated Editor that handled the reviews on your manuscript. Her E-Mail address is as follows. susan.mengel@ttu.edu Dr. Mengel will check your manuscript to ensure that your revision is sound and read for final editing. Second, you should mail a copy of your manuscript via air mail to the Transactions' Editorial Administrator, Jerry Ann Conner at the following address.\\
+Jerry Ann Conner\\
+IEEE Transactions on Education\\
+Center for Telecommunications\\
+University of Alabama at Birmingham\\
+1530 Third Avenue, South, BEC 256\\
+Birmingham, AL 35294-4461\\
+BE SURE TO INCLUDE YOUR MANUSCRIPT NUMBER IN YOUR COVER LETTER when you transmit your manuscript to Mrs. Conner.
+
+When Mrs. Conner receives your revised manuscript, she will hold editorial review until she hears from Dr. Mengel that your manuscript is ready for editorial review. When that authorization is received, she will review your revision for English grammar, punctuation, spelling, and correct word usage. When this review has been completed, the Transactions' Editorial Administrator will mail you two items: (1) a copy of your manuscript that has been edited for grammar, punctuation, spelling, and correct word usage and (2) a check list of required items that must be submitted for your manuscript to be published. Your final manuscript should include all corrections noted by the Editorial Administrator. When all items are ready for submission, they should be mailed to the address indicated on the check list.
+
+Thank you for your interest in publishing in the Transactions.\\
+We look forward to seeing your manuscript in print.
+
+Sincerely,\\
+David A. Conner, Ph.D., P.E.\\
+Editor-in-Chief\\
+IEEE Transactions on Education
+
+Reviewer 1 Comments:
+
+1. Describe the type of course(s) to which this manuscript applies, the level of interest that this manuscript will generate in the faculty teaching this/these course(s), and the contributions that this manuscript makes to the education of engineers.\\
+   I believe that, before publishing this manuscript, you should compare these results with other experiments, after implementing this tool on other domains like mathematics, or computer science
+
+2. Discuss the technical accuracy of the manuscript.\\
+   The results of the surveys are difficult to interpret for those that we don't understand of statistic
+
+3. Discuss the clarity of the manuscript. Is it easy to read? Do ideas flow clearly? Will a reader in a different engineering discipline be able to follow the presentation in the manuscript?\\
+   Yes, the manuscript is easy-to-read.
+
+4. Discuss the relationship of the manuscript to related literature (text books, reference books, archival journals, and conference papers). Are the proper references cited? Are the cited references adequate?\\
+   Yes, the mentioned references are adequate.
+
+5. Other Comments to the Author(s)\\
+   NO ADDITIONAL REFERENCES PROVIDED
+
+Reviewer 2 Comments:
+
+1. Describe the type of course(s) to which this manuscript applies, the level of interest that this manuscript will generate in the faculty teaching this/these course(s), and the contributions that this manuscript makes to the education of engineers.\\
+   This manuscript is a general article about testing students. It is not specific to any discipline that is taught. It is about general methodology of testing, with some (partial) technical details about possible implementation of a testing system.
+
+2. Discuss the technical accuracy of the manuscript.\\
+   The manuscript is technically-accurate.
+
+3. Discuss the clarity of the manuscript. Is it easy to read? Do ideas flow clearly? Will a reader in a different engineering discipline be able to follow the presentation in the manuscript?\\
+   This manuscript is centered on two ideas:
+
+1. comparison of use of PDA versus PC in testing students and
+2. use of XML for platform-independent visualization of the tests.\\
+   Theme a is very interesting and worth publishing in our transactions. However, it should be separated from b. Theme b and technical issues should be eliminated. The manuscript should be shortened to the letter format. In fact, Theme b is almost trivial. Even if it is not trivial for some readers, then the manuscript is incomplete and focuses too much on XML for visualization. In reality, XML in this application is merely generalized HTML that has been used for dynamic Web page creation for years now. I suspect that XML is used as a ?buzz word? and that the article should be shortened and focused on the overall description of adaptive testing.
+
+4. [@4] Discuss the relationship of the manuscript to related literature (text books, reference books, archival journals, and conference papers). Are the proper references cited? Are the cited references adequate?\\
+   The references seem good enough. However, I did not check them very thoroughly as I decided that the manuscript requires complete reworking and major revision.
+
+5. Other Comments to the Author(s)\\
+   In either version, the article should be rewritten. I would suggest focusing on Theme a and shortening it to the letter format with reevaluation after this major revision.
+
+Reviewer 3 Comments:
+
+1. Describe the type of course(s) to which this manuscript applies, the level of interest that this manuscript will generate in the faculty teaching this/these course(s), and the contributions that this manuscript makes to the education of engineers.
+
+1. This document applies to courses relating to Computer Assisted Assessment and Learning. It is a useful introduction to Computerized Adaptive Testing (CAT) systems and could be a useful case study about the application of XML in a learning environment.
+2. the manuscript will be of interest to teaching staff in general.
+
+2. [@2] Discuss the technical accuracy of the manuscript.
+
+1. 47.96% of a sample of 50 people doesn't make sense.
+2. I think some more explanation of way in which the standard error of measurement is calculated might be useful. The process of calibrating the IRT parameters for the test items is also not clear, but this point is part of the difficulty of the different aspects of the manuscript -- see below.
+3. Item response theory could also do with more explanation.
+
+3. [@3] Discuss the clarity of the manuscript. Is it easy to read? Do ideas flow clearly? Will a reader in a different engineering discipline be able to follow the presentation in the manuscript?\\
+   Generally, the manuscript is very clear and well-written apart from a couple of typing errors.
+
+4. Discuss the relationship of the manuscript to related literature (text books, reference books, archival journals, and conference papers). Are the proper references cited? Are the cited references adequate?\\
+   The referencing is appropriate for the aims of the article.
+
+5. Other Comments to the Author(s)\\
+   While I think the manuscript does work, it seems to be doing three things. It is an introduction to CAT for people who are not familiar with it, an introduction to the opportunities presented by XML in the area of computer assisted assessment, and a specific study of the comparison between PDA and PC as tolls for assessment. There is inevitably some compromise involved in that, and the manuscript could be criticized as not meeting any of those objectives in trying to cover all three. However I recommend publication because it is an interesting introduction to all three. It will be of interest to teachers across a range of areas and to students in particular areas.

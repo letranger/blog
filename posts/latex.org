@@ -1,0 +1,6 @@
+#+TITLE: LaTex
+#+DATE: 2005-05-17
+#+CATEGORY: Technology
+#+FILETAGS: :Latex:
+
+[[http://edt1023.sayya.org/tex/latex123/latex123.html][大家來學LaTex]]

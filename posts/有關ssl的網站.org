@@ -1,0 +1,8 @@
+#+TITLE: 有關SSL的網站
+#+DATE: 2003-08-29
+#+CATEGORY: Technology
+#+FILETAGS: :web:
+
+[[http://www.imacat.idv.tw/tech/sslcerts.html][SSL X.509 憑證教學]]\\
+[[http://www.fanqiang.com/a6/b8/20010722/1305001004_b.html][Apache安裝MOD_SSL的補充--手工簽署証書的方法]]\\
+[[http://netlab.kh.edu.tw/document/Apache+MySQL+PHP+imap.htm][Apache+MySQL+PHP+imap]]

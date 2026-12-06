@@ -1,0 +1,18 @@
+#+TITLE: 允許特定目錄內容條列於網頁上
+#+DATE: 2004-03-19
+#+CATEGORY: Linux
+#+FILETAGS: :Apache:
+
+#+begin_quote
+#+end_quote
+
+#+begin_quote
+Options Indexes Includes FollowSymLinks\\
+AllowOverride All\\
+order allow,deny\\
+allow from all
+#+end_quote
+
+沒有預設 index.html (在 srm.conf 中設定) 的時候﹐會將目錄內容顯示在流覽器上﹔而‘FollowSymLinks'呢﹐則允許透過 Symbolic Link 方式連接到此目錄外的位置。 同時﹐在這個目錄下﹐我也允許 AllowOverride All 的設定﹐這個我將在 srm.conf 裡面再解釋。
+
+引自http://www.study-area.net/linux/servers/linux_www.htm

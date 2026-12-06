@@ -1,0 +1,13 @@
+#+TITLE: svn in Centos
+#+DATE: 2008-05-23
+#+CATEGORY: Technology
+#+FILETAGS: :CentOS:
+
+#+begin_export html
+  <pre><code>
+  update packate X cd X mkdir svn
+  cd svn
+  svn co [http://svn.automattic.com/X/trunk/](http://svn.automattic.com/wordpress/trunk/) ./
+  cp -R ./\* ../ –force  cd - rm -r ./svn
+  </code></pre>
+#+end_export

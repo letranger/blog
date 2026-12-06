@@ -1,0 +1,12 @@
+#+TITLE: D8轉DVD
+#+DATE: 2005-07-21
+#+CATEGORY: Technology
+#+FILETAGS: :DVD:D8:
+
+[[file:../images/27363756_caaf42d6ed_o.jpg]]\\
+試過在兩種系統(PC/P3-800及Mac/G3-400)上以FireWire連接SONY D8，將之前拍的帶子轉成DVD。\\
+結果PC轉出來的超慘，畫面和聲音都出現嚴重的停頓問題，\\
+倒是慢慢爬的PISMO G3-400加上Toast轉的十分順暢，\\
+雖然一個小時的編碼耗時兩天兩夜....
+
+聽說用iMovie轉效果更好，下次再來試試...

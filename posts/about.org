@@ -1,0 +1,8 @@
+#+TITLE: About Letranger
+#+DATE: 2004-10-26
+#+CATEGORY: Life
+#+FILETAGS: :Letranger:
+
+#+begin_quote
+*Young-Chin Yen*, received the B.A. degree from[[http://www.ntntc.edu.tw/][NTTC]] in 1992, the M.A.T. in information and computer education from [[http://www.ntnu.edu.tw/][NTNU]] in 2002. Now he is pursuing the Ph.D. degree in [[http://www.ice.ntnu.edu.tw][ICE]]. [[http://letranger.org/tavi/index.php?page=YYC][More information about YYC]].
+#+end_quote

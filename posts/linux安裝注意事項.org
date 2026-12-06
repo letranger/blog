@@ -1,0 +1,18 @@
+#+TITLE: Linux安裝注意事項
+#+DATE: 2003-09-12
+#+CATEGORY: Linux
+#+FILETAGS: :server:
+
+1. 拿來當server時,系統語系不要選中文
+2. 依預設並無法自遠端telnet進主機,需修改以下檔案\\
+   /etc/xinetd.d/telnet\\
+   {\\
+   disable = yes <==就是改這裡，將 yes 改成 no 即可！\\
+   flags = REUSE\\
+   socket_type = stream\\
+   wait = no\\
+   user = root\\
+   server = /usr/sbin/in.telnetd\\
+   log_on_failure += USERID\\
+   }\\
+   然後重新啟動xinetd

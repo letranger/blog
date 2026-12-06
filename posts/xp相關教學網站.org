@@ -1,0 +1,18 @@
+#+TITLE: 讓xp允許兩個使用者登入
+#+DATE: 2006-04-17
+#+CATEGORY: Technology
+#+FILETAGS: :Windows:SAS:
+
+為了跑[[http://www.sas.com/][SAS]]這套該死的軟體，忍痛將家用電腦從2000 server沉淪至xp，卻同時也失去了一些2000下我最常用的功能：軟體mirror和多人同時登入(遠端桌面連線時非常有用)。
+
+目前軟體mirror看來是無解，不過同時登入倒是找到了解決方案：\\
+1. 下載[[http://letranger.org/wordpress/wp-content/uploads/2006/04/termsrv.exe][這個]]，解開。\\
+2. 將遠端桌面連線關閉。\\
+3. 合併裡面的reg檔，或手動修改登錄檔: HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Terminal Server\Licensing Core 新增一DWORD值 EnableConcurrentSessions 數值改為 1。\\
+4. 替換DLL檔: 以安全模式重開機，登入administrator，進入C:\Windows\system32 刪除termsrv.dll，換掉成新的termsrv.dll，重新正常啟動。\\
+5. 重新啟動遠端桌面連線功能。
+
+參考網站：
+
+1. [[http://home.pchome.com.tw/web/remotexp/]]
+2. [[http://www.pcdvd.com.tw/showthread.php?t=505672&goto=nextoldest]]

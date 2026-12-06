@@ -1,0 +1,5 @@
+#+TITLE: Embedded Media HTML Generator
+#+DATE: 2007-09-13
+#+CATEGORY: Technology
+
+[[http://cit.ucsf.edu/embedmedia/step1.php]]

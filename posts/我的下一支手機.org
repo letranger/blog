@@ -1,0 +1,7 @@
+#+TITLE: 我的下一支手機
+#+DATE: 2007-01-10
+#+CATEGORY: Life
+#+FILETAGS: :Transaction:
+
+#+caption: Apple iPhone
+[[file:../images/iphone.jpg]]

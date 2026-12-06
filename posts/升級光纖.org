@@ -1,0 +1,18 @@
+#+TITLE: 升級光纖
+#+DATE: 2007-06-02
+#+CATEGORY: Technology
+#+FILETAGS: :internet:
+
+兩星期前接到中華電信的電話 ,問我要不要將目前的ADSL升級成光纖.
+
+光纖到府...我腦中浮出一條光纖軟線連到書房的光景,加上價格不變...當然OK囉
+
+昨天回家後才發現：只是換了一台數據機,\\
+光纖呢???我想頂多只接到大樓電信箱吧,
+
+更扯的是：聽[[https://www.google.com][Google]]說這台合勤的數據機(P-872H)[[https://www.coolaler.com/threads/_-p-872h-vdsl-modem.211730/][竟然沒CPU]],無法以瀏覽器進入設定畫面,於是只好把被冰起來的舊NETGERA再拿出來用...
+
+#+caption: VDSL+AP
+[[file:../images/vdsl.png]]
+
+P.S. 照完這張相片才真正見識到何謂”桶狀變形”

@@ -1,0 +1,9 @@
+#+TITLE: SSCI Links
+#+DATE: 2006-03-27
+#+CATEGORY: Academic
+#+FILETAGS: :SSCI:journal:
+
+*SSCI*
+
+1. [[http://www.thomsonscientific.com/cgi-bin/jrnlst/jloptions.cgi?PC=J][SOCIAL SCIENCES CITATION INDEX]]
+2. [[http://portal.isiknowledge.com/portal.cgi?DestApp=JCR&Func=Frame][ISI Web of Knowledge]]

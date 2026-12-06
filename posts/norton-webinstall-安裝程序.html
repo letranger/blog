@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Norton Webinstall 安裝程序</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">Norton Webinstall 安裝程序</h1>
+<p class="post-meta"><span class="date">2006 年 10 月 21 日 週六</span> · <a href="../categories.html#cat-Technology">Technology</a> · <a href="../tags.html#tag-web">#web</a> · <a href="../tags.html#tag-norton">#norton</a></p>
+
+<ol class="org-ol">
+<li>將C:\Program Files\SAV\CLT-INST\下的幾個檔案複製到C:\Program Files\SAV\CLT-INST\WEBINST\webinst下
+
+<ul class="org-ul">
+<li>Grc.dat</li>
+<li>Setup.exe</li>
+<li>Setup.ini</li>
+<li>instmsiw.exe</li>
+<li>Data1.cat</li>
+<li>Symantec AntVirus.msi</li>
+<li>VDefHub.zip</li>
+</ul></li>
+
+<li><p>
+編輯C:\Program Files\SAV\CLT-INST\WEBINST\start.htm
+</p>
+
+<p>
+<br />
+<br />
+<br />
+</p></li>
+
+<li><p>
+新增C:\Program Files\SAV\CLT-INST\WEBINST\webinst\setup.bat
+</p>
+
+<p>
+?? (????) OFF<br />
+setup.exe /s /v”/qn”<br />
+regsvr32 /u /s “%WINDIR%\Downloaded Program Files\webinst.dll”
+</p></li>
+
+<li><p>
+修改C:\Program Files\SAV\CLT-INST\WEBINST\webinst\files.ini
+</p>
+
+<p>
+FileCount=9<br />
+LaunchApplication=setup.bat<br />
+File1=Grc.dat<br />
+File2=Setup.exe<br />
+File3=Setup.ini<br />
+File4=Symantec AntiVirus.msi<br />
+File5=0x0404.ini<br />
+FIle6=Data1.cab<br />
+File7=VdefHub.zip<br />
+File8=instmsiw.exe<br />
+File9=Setup.bat
+</p></li>
+
+<li>變更 C:\Program Files\SAV\CLT-INST\WEBINST目錄權限，新增ISUR權限 至IIS新增一虛擬目錄av
+
+<ul class="org-ul">
+<li>本機路徑： C:\Program Files\SAV\CLT-INST\WEBINST</li>
+<li>僅勾選讀取</li>
+<li>使用權限：無</li>
+<li>新增MIME對應：dat, ini, msi, exe</li>
+</ul></li>
+</ol>
+
+<nav class="post-nav"><a class="newer" href="uninstall-norton.html">← uninstall norton</a><a class="older" href="ntswitch.html">NTSwitch →</a></nav>
+</div>
+</body>
+</html>

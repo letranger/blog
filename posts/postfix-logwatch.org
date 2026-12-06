@@ -1,0 +1,6 @@
+#+TITLE: postfix-logwatch
+#+DATE: 2008-11-14
+#+CATEGORY: Linux
+#+FILETAGS: :postfix:
+
+很難想像要在postfix原有的log裡找出是哪些人在寄信有這麼難，在工程師配合下，找到這支程式:postfix-logwatch(http://www.mikecappella.com/logwatch/)，配合crontab將分析結果導向網頁方便查看，現在就等捉凶手了....

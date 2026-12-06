@@ -1,0 +1,6 @@
+#+TITLE: key finder and key generator
+#+DATE: 2006-08-18
+#+CATEGORY: Technology
+
+序號查詢更新：[[http://my2babies.files.wordpress.com/2006/08/sparqnet1.pngwp-content/uploads/2006/08/keyfinder.exe][key finder]]\\
+序號產生器：[[http://my2babies.files.wordpress.com/2006/08/sparqnet1.png?attachment_id=190][key generator]]

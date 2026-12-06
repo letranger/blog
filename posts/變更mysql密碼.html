@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>變更mysql密碼</title>
+<meta name="generator" content="Org Mode" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="../css/blog.css" />
+<script>document.documentElement.className='kind-post';</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="rail" aria-label="異鄉人">
+<a href="../index.html" title="時間軸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>時間軸</span></a>
+<a href="../archive.html" title="月曆"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4M16 4v4"/></svg><span>月曆</span></a>
+<a href="../categories.html" title="分類"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>分類</span></a>
+<a href="../tags.html" title="標籤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="9.5" r="1.2"/></svg><span>標籤</span></a>
+</nav>
+</div>
+<div id="content" class="content">
+<h1 class="title">變更mysql密碼</h1>
+<p class="post-meta"><span class="date">2005 年 1 月 24 日 週一</span> · <a href="../categories.html#cat-Life">Life</a> · <a href="../tags.html#tag-MySQL">#MySQL</a></p>
+
+<p>
+root 密碼錯了，可按照下列方式更正:
+</p>
+
+<p>
+1.先停掉mysql
+</p>
+
+<p>
+​# /etc/rc.d/init.d/mysql stop
+</p>
+
+<p>
+2.以&ndash;skip-grant-table 的參數啟動mysql
+</p>
+
+<p>
+​# safe_mysql &ndash;skip-grant-table&amp;
+</p>
+
+<ol class="org-ol">
+<li>更改root 密碼<br /></li>
+</ol>
+<p>
+​# mysql mysql<br />
+mysql&gt; UPDATE user SET password=password('newpassword')<br />
+WHERE user='root';<br />
+mysql&gt; FLUSH PRIVILEGES;<br />
+mysql&gt; exit
+</p>
+
+<p>
+4.停掉mysql再重跑<br />
+​# mysqladmin -uroot -p shutdown<br />
+Enter password: //輸入新設定的密碼
+</p>
+
+<p>
+​# /etc/rc.d/init.d/mysql start
+</p>
+
+<p>
+資料來源:<a href="http://cgi.educities.edu.tw/clive007/cgi-bin/board/bbsboard.pl?board_id=12&amp;type=show_post&amp;post=48">http://cgi.educities.edu.tw/clive007/cgi-bin/board/bbsboard.pl?board_id=12&amp;type=show_post&amp;post=48</a>
+</p>
+
+<nav class="post-nav"><a class="newer" href="james的妹妹要叫什麼？.html">← James的妹妹要叫什麼？</a><a class="older" href="james-drawing.html">James' drawing →</a></nav>
+</div>
+</body>
+</html>

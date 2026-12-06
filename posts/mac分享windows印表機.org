@@ -1,0 +1,22 @@
+#+TITLE: MAC分享Windows印表機
+#+DATE: 2004-06-19
+#+CATEGORY: Technology
+#+FILETAGS: :Mac:Windows:
+
+花了太久的時間在搞這玩意\\
+到後來才發現問題出在之前將Windows的Guest帳戶停掉了...:-(
+
+--------------------------
+
+: [root@kiwiftp etc]# smbclient -L p3-1g\\
+: added interface ip=192.168.2.241 bcast=192.168.2.255 nmask=255.255.255.0\\
+: Password:\\
+: Anonymous login successful\\
+: Domain=[KIWI] OS=[Windows 5.1] Server=[Windows 2000 LAN Manager]\\
+: Sharename Type Comment\\
+: --------- ---- -------\\
+: Error returning browse list: NT_STATUS_ACCESS_DENIED
+
+這很正常, 因為你的 Guest 帳號沒開。
+
+話說回來, samba 2.2.x 現在還不能拒給匿名看 share :~~~

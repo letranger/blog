@@ -1,0 +1,7 @@
+# 改版與修復前的備份，不必上線
+_old-layout/
+_before-linebreak-fix/
+
+.DS_Store
+*~
+*.elc

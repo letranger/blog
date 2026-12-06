@@ -1,0 +1,6 @@
+#+TITLE: 手動下載病毒碼
+#+DATE: 2004-03-04
+#+CATEGORY: Technology
+#+FILETAGS: :virus:
+
+[[http://www.symantec.com.tw/avcenter/download/pages/US-SAVCE.html][Click]]

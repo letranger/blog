@@ -1,0 +1,200 @@
+#+TITLE: 於FreeBSD下建置Apache+PHP+MySQL+modssl+FastCGI+IMAP
+#+DATE: 2003-08-28
+#+CATEGORY: Linux
+#+FILETAGS: :FreeBSD:Apache:PHP:MySQL:
+
+1.解壓縮apache\\
+---------------------------------------\\
+tar zxvf apache_1.3.27.tar.gz
+
+2.安裝openssl\\
+---------------------------------------\\
+tar zxvf openssl-0.9.7b.tar.gz\\
+cd openssl-0.9.7b\\
+./config\\
+make\\
+make test\\
+make install
+
+3.安裝imap\\
+---------------------------------------\\
+fetch ftp://ftp.center.kl.edu.tw/pub1/src/imap-4.7c2.tar.Z\\
+tar -zxvf imap-4.7c2.tar.Z\\
+cd imap-4.7c\\
+make bsf\\
+將imapd、ipop2d、ipop3d複製到/usr/local/libexec\\
+cp imapd/imapd /usr/local/libexec\\
+cp ipopd/ipop2d /usr/local/libexec\\
+cp ipopd/ipop3d /usr/local/libexec\\
+在/usr/local/include下做imap的目錄\\
+mkdir /usr/local/include/imap\\
+在/usr/local/include/imap下做目錄include、lib\\
+mkdir /usr/local/include/imap/include\\
+mkdir /usr/local/include/imap/lib\\
+將c-client目錄下的/.h的檔案複製到/usr/local/include/imap/include\\
+cp c-client//.h /usr/local/include/imap/include\\
+將c-client目錄下的c-client.a的檔案複製到/usr/local/include/imap/lib\\
+cp c-client/c-client.a /usr/local/include/imap/lib\\
+修改inetd.conf 檔案更改pop3那行為\\
+ee /etc/inetd.conf\\
+​#pop3 stream tcp nowait root /usr/local/libexec/popper popper\\
+找到上面這行改成底下這行\\
+pop3 stream tcp nowait root /usr/local/libexec/ipop3d ipop3d\\
+再找到底下這行去掉#號\\
+​#imap4 stream tcp nowait root /usr/local/libexec/imapd imapd\\
+重新啟動inetd killall -HUP ineted
+
+4.編譯mod-ssl\\
+---------------------------------------\\
+tar zxvf mod_ssl-2.8.6-1.3.27.tar.gz\\
+cd mod_22l-2.8.6-1.3.27\\
+./configure --with-apache=../apache_1.3.27
+
+5.組態apache\\
+---------------------------------------\\
+cd apache_1.3.27\\
+./configure --prefix=/usr/local/apache\\
+cd ..
+
+6.下載fastcgi\\
+---------------------------------------\\
+fetch ftp://ftp.nsysu.edu.tw/FreeBSD/ports/distfiles/mod_fastcgi_2.2.10.tar.gz\\
+添加FastCGI模塊:\\
+mv mod_fastcgi_2.2.10 apache_1.3.27/src/modules/fastcgi
+
+7.安裝zlib\\
+----------------------------------------\\
+fetch ftp://ftp.nsysu.edu.tw/TeX/tools/zip/info-zip/zlib/zlib-1.1.4.tar.gz\\
+tar zxvf zlib-1.1.4.tar.gz\\
+cd zlib-1.1.4\\
+make all install\\
+cd ..
+
+8.安裝gd\\
+---------------------------------------\\
+fetch ftp://ftp.nsysu.edu.tw/Linux/Gentoo/distfiles/gd-1.8.4.tar.gz\\
+tar zxvf gd-1.8.4.tar.gz\\
+cd gd-1.8.4\\
+make install\\
+cd ..
+
+9.以pkg_add方式安裝以下port\\
+---------------------------------------\\
+freetype2-2.1.4_1\\
+jpeg-6b_1\\
+png-1.2.5_2\\
+t1lib
+
+A.安裝PHP\\
+---------------------------------------\\
+tar zxvf php-4.3.3.tar.gz\\
+cd php-4.3.3\\
+./configure\\
+\\
+--prefix=/usr/local/php\\
+\\
+--with-config-file-path=/usr/local/etc\\
+\\
+--with-apache=../apache_1.3.27\\
+\\
+--with-imap=../imap-4.7c\\
+\\
+--with-gd=../gd-1.8.4\\
+\\
+--enable-gd-native-ttf\\
+\\
+--with-jpeg-dir=/usr/local\\
+\\
+--with-png-dir=/usr/local\\
+\\
+--with-freetype-dir=/usr/local\\
+\\
+--with-zlib-dir=/usr/local\\
+\\
+--with-gettext=/usr/local\\
+\\
+--with-iconv=/usr/local\\
+\\
+--with-openssl=/usr\\
+\\
+--enable-ftp\\
+\\
+--enable-track-vars\\
+\\
+--enable-trans-sid\\
+\\
+gmake\\
+gmake install\\
+　　#cp php.ini-dist /usr/local/lib/php.ini\\
+　　#cd ..
+
+B.安裝Apache:\\
+---------------------------------------\\
+設定openssl位置\\
+cd apache_1.3.27\\
+setenv SSL_BASE “../openssl-0.9.7b\\
+​#export SSL_BASE “../openssl-0.9.7b\\
+./configure\\
+\\
+--prefix=/usr/local/apache\\
+\\
+--activate-module=src/modules/php4/libphp4.a\\
+\\
+--activate-module=src/modules/fastcgi/libfastcgi.a\\
+\\
+--enable-module=ssl\\
+\\
+--enable-suexec\\
+\\
+--suexec-caller=www\\
+\\
+--suexec-docroot=/home/www\\
+\\
+--suexec-userdir=www\\
+\\
+--suexec-logfile=/usr/local/apache/logs/suexec_log\\
+\\
+--enable-module=most\\
+\\
+--enable-shared=max\\
+\\
+--enable-suexec\\
+make\\
+make certificate TYPE=custom\\
+make install\\
+修改 /etc/rc.d/rc.local 加入 /usr/local/apache/bin/apachectl start 來開機時\\
+自動啟動 Apache\\
+ee /usr/local/apache/conf/httpd.conf\\
+將DirectoryIndex index.html後加上index.htm index.shtml index.cgi index.php index.ph3\\
+DirectoryIndex index.html index.htm index.shtml index.cgi index.php index.php3\\
+將下面兩行前的#字號去掉\\
+​#AddType application/x-httpd-php .php .php3\\
+​#AddType application/x-httpd-php-source .phps
+
+C.安裝Private key\\
+------------------------------------------------------\\
+先找到 openssl 程式的路徑\\
+which openssl\\
+/usr/bin/openssl\\
+切換到 /usr/local/apache/conf/ssl.key 目錄下\\
+cd /usr/local/apache/conf/ssl.key\\
+/usr/bin/openssl genrsa -des3 1024 > server.key\\
+chmod 400 server.key
+
+D.產生認證請求(CSR)\\
+------------------------------------------\\
+切換到 /usr/local/apache/conf/ssl.csr 目錄下\\
+cd /usr/local/apache/conf/ssl.csr\\
+/usr/bin/openssl req -new -key ../ssl.key/server.key -out server.csr
+
+E.產生暫時認證書\\
+------------------------------------------\\
+切換到 /usr/local/apache/conf/ssl.crt 目錄下\\
+cd /usr/local/apache/conf/ssl.crt\\
+/usr/bin/openssl req -x509 -key ../ssl.key/server.key -in ../ssl.csr/server.csr -out server.crt
+
+F.啟動ssl web server\\
+------------------------------------------
+
+參考網站:\\
+http://lin.center.kl.edu.tw/freebsd-ssl.htm

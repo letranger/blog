@@ -1,0 +1,13 @@
+#+TITLE: Bluetooth + notebook + Mobile phone + GPRS
+#+DATE: 2004-03-20
+#+CATEGORY: Technology
+#+FILETAGS: :bluetooth:GPRS:
+
+上網的幾種途徑：網路線、電話網、Wireless\\
+最近重拾之前買的藍芽連接器，申請了GPRS，參考了以下文件： http://www.tat.com.tw/service/wirless/pda7.asp
+
+終於.....\\
+筆記型-->藍芽-->手機-->GPRS-->internet\\
+[[http://letranger.org/upload/GPRS_CONNECT.jpg]]
+
+以後就連坐在ALOHA的車上都可以上網了....:-P

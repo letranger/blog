@@ -1,0 +1,11 @@
+#+TITLE: FreeBSD無法Telnet
+#+DATE: 2005-12-20
+#+CATEGORY: Linux
+#+FILETAGS: :FreeBSD:
+
+1. /etc/inetd.conf 中的telnet項目前面的”#“去掉
+2. 修改/etc/defaults/rc.conf中的inetd_enable=“YES”
+3. 執行inetd -wW(以root身分)
+4. netstat -a檢查telnet為 LISTENING\\
+   OR\\
+   修改/etc/rc.conf加入sshd_enable=“YES”用SSH

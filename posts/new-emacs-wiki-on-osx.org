@@ -1,0 +1,13 @@
+#+TITLE: new emacs-wiki on osx
+#+DATE: 2005-04-19
+#+CATEGORY: Emacs
+#+FILETAGS: :Mac:
+
+- http://home.att.ne.jp/alpha/z123/emacs-mac-e.html ﹣來自東洋的emacs
+- http://www.emacswiki.org/cgi-bin/emacs-en/CarbonEmacsPackage CarbonEmacsPackage
+- http://repose.cx/emacs/wiki/#sec5 EmacsWiki
+- http://phi.sinica.edu.tw/aspac/reports/94/94016/ Emacs 使 用 手 冊
+- http://www.newzilla.org/software/2005/03/15/emacs_wiki2/ Emacs Wiki 後一章 -- 專案、遠端連線與註腳模式
+- http://liyu2000.nease.net/webpage/EmacsWikiZhFAQ.html EmacsWiki中文FAQ
+- http://blog.tcchou.org/space/2003-07-12/view?searchterm=emacs Wiki on Emacs
+- http://osxchat.blogspot.com/2005/02/carbon-xemacs.html Carbon XEmacs

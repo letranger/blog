@@ -1,0 +1,11 @@
+#+TITLE: 製作email貼紙
+#+DATE: 2006-05-15
+#+CATEGORY: Technology
+#+FILETAGS: :email:
+
+很久以前就想自已訂製一個mail的貼紙了，覺得放在blog的sidebar應該會很美觀...\\
+以下兩個是由[[http://my2babies.files.wordpress.com/2006/05/ice1.gifgmail.zip][這個檔案]]用photoshop自己改的，\\
+[[file:../images/ice1.gif]]\\
+[[file:../images/gmail1.gif]] 當然，如果嫌麻煩又不怕mail可能外流，也可以考慮到以下的網站去線上訂製\\
+[[http://email.liquism.com/gmail/]]\\
+[[http://services.nexodyne.com/email/]]

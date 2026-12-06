@@ -1,0 +1,9 @@
+#+TITLE: Emacs
+#+DATE: 2004-11-08
+#+CATEGORY: Emacs
+#+FILETAGS: :web:
+
+- [[http://www.ice.ntnu.edu.tw/~scorpio/]]
+- *[[http://www.emacswiki.org/cgi-bin/wiki/EmacsWikiMode]]
+- *[[http://repose.cx/emacs/wiki/]]
+- *[[http://homepage.mac.com/yenlung/WebWiki/EmacsWiki.html]]

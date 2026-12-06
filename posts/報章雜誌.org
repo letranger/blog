@@ -1,0 +1,7 @@
+#+TITLE: 報章雜誌
+#+DATE: 2004-04-30
+#+CATEGORY: Academic
+#+FILETAGS: :paper:research:
+
+1. 資訊與「健康與體育」教學, 2000/7/2, 原文分上(89年8月16日)、下(89年8月23日)兩篇載於國語日報13版教育廣場. [[http://letranger.org/images/icon-pdf.gif]]
+2. 資訊科技融入健康與體育領域教學, 2001/04/24, 原文刊於教師天地112期pp71-75. [[http://letranger.org/images/icon-pdf.gif]]

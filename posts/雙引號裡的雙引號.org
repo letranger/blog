@@ -1,0 +1,23 @@
+#+TITLE: 雙引號裡的雙引號
+#+DATE: 2006-09-22
+#+CATEGORY: Coding
+#+FILETAGS: :C#:
+
+為了在C#寫一個含有雙引號的字串，找了老半天，記得以前可以用單引號來替代的說..:-(\\
+anyway,這個問題在我浪費許多try&error的時間後，[[http://www.microsoft.com/taiwan/msdn/library/2002/Jul-2002/article/drguinet5_update.htm][在MSDN找到答案]]\\
+....\\
+逸出序列 說明\\
+\t 定位字元 (Unicode 0x0009)。\\
+\r 換行字元 (0x000d)。\\
+\n 新行字元 (換行符號) (0x000a)。\\
+\v 垂直索引標籤 (0x000b)。\\
+\a 警告 (0x0007)。\\
+\b 退格鍵 (0x0008)。\\
+\f 換頁字元 (0x000c)。\\
+Null (0x0000)。\\
+\\ 反斜線 (0x005c)。\\
+\' 單引號 (0x0027)。\\
+\" 雙引號 (0x0022)。\\
+\xD 含可變位數的十六進位字元碼。\\
+\uABCD Unicode 字元 0xABCD (u 或 U 都可以，其中 A、B、C 和 D 是有效的十六進位數字 0-9、a-f、A-F)。\\
+....
