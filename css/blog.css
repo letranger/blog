@@ -91,18 +91,20 @@ a:hover { color: var(--c-pink); }
   border-right: 1px solid #e2e2e2;
 }
 
-/* 列表頁的標題列：淡灰、拉開字距，像視窗標題列上的字樣 */
+/* 列表頁（歸檔、分類、標籤）的標題：和首頁刊頭同一套宋體大字 */
 h1.title {
   margin: 0 -44px 28px;
-  padding: 22px 44px 18px;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 40px 44px 30px;
+  font-family: "Songti TC", "Noto Serif TC", "Source Han Serif TC", "PMingLiU", serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.2;
   letter-spacing: .5em;
   text-indent: .5em;
   text-align: center;
-  color: #a9a9a9;
-  background: linear-gradient(#fafafa, #f0f0f0);
-  border-bottom: 1px solid #dcdcdc;
+  color: #1f1f1f;
+  background: #fff;
+  border-bottom: 1px solid var(--c-line);
 }
 .subtitle {
   margin: -8px 0 30px;
@@ -112,10 +114,83 @@ h1.title {
   color: var(--c-light);
 }
 
+/* ---------- 首頁刊頭：異鄉人 / L’Étranger ----------
+   宋體大字配上義大利體的法文，像一本舊版小說的書名頁。
+   載入時三個字從強光般的模糊裡一個一個對焦，接著細線拉開、法文與引句浮現。 */
+.kind-home h1.title { display: none; }
+.masthead {
+  margin: 0 -44px;
+  padding: 64px 44px 46px;
+  text-align: center;
+  background: #fff;
+  border-bottom: 1px solid var(--c-line);
+}
+.mast-zh {
+  font-family: "Songti TC", "Noto Serif TC", "Source Han Serif TC", "PMingLiU", serif;
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: .55em;
+  margin-right: -.55em;          /* 抵銷最後一個字後面的字距，才會真的置中 */
+  color: #1f1f1f;
+}
+.mast-zh span {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(6px) scale(1.12);
+  animation: mast-focus 1.6s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+.mast-zh span:nth-child(2) { animation-delay: .35s; }
+.mast-zh span:nth-child(3) { animation-delay: .7s; }
+.mast-zh span:nth-child(n+4) { animation-delay: 1.05s; }
+.mast-rule {
+  width: 0;
+  height: 1px;
+  margin: 22px auto 16px;
+  background: #1f1f1f;
+  animation: mast-rule 1s ease-out 1.5s forwards;
+}
+.mast-latin {
+  font-family: Didot, "Bodoni 72", "Bodoni MT", Baskerville, "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  font-size: 23px;
+  letter-spacing: .14em;
+  color: #444;
+  opacity: 0;
+  animation: mast-rise 1.2s ease-out 1.9s forwards;
+}
+#content .mast-quote {
+  margin: 18px 0 0;
+  font-family: Baskerville, "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: .02em;
+  color: var(--c-light);
+  opacity: 0;
+  animation: mast-rise 1.2s ease-out 2.5s forwards;
+}
+@keyframes mast-focus {
+  0%   { opacity: 0; filter: blur(14px); transform: translateY(6px) scale(1.12); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes mast-rule { to { width: 64px; } }
+@keyframes mast-rise {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: none; }
+}
+/* 系統設定「減少動態效果」的人直接看到完成的樣子 */
+@media (prefers-reduced-motion: reduce) {
+  .mast-zh span, .mast-latin, #content .mast-quote { opacity: 1; filter: none; transform: none; animation: none; }
+  .mast-rule { width: 64px; animation: none; }
+}
+
 /* 文章頁：標題就是文章標題 */
 .kind-post h1.title {
   margin: 0;
   padding: 44px 0 4px;
+  font-family: var(--font);
   font-size: 1.6em;
   font-weight: 600;
   letter-spacing: 0;
@@ -450,8 +525,11 @@ a.pop-r .pop::before { left: auto; right: 13px; margin-left: 0; }
   .rail a { flex: 1; padding: 9px 0 8px; border-top: 0; }
   .rail svg { width: 22px; height: 22px; }
   #content { padding: 0 20px 48px; border: 0; }
-  h1.title { margin: 0 -20px 22px; padding: 16px 20px 13px; }
+  h1.title { margin: 0 -20px 22px; padding: 28px 20px 22px; font-size: 30px; }
   .timeline { margin: 0 -20px; }
+  .masthead { margin: 0 -20px; padding: 44px 20px 34px; }
+  .mast-zh { font-size: 44px; }
+  .mast-latin { font-size: 20px; }
   .tl-month { padding: 6px 20px; }
   .tl-entry { padding: 16px 20px; gap: 14px; }
   #content img.tl-thumb { flex-basis: 60px; width: 60px; height: 60px; }

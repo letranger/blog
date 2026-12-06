@@ -3,12 +3,13 @@
 ;; 用法（在這個資料夾裡執行）：
 ;;   emacs -Q --batch -l build.el
 ;;
-;; 會做四件事：
+;; 會做五件事：
 ;;   1. 讀 posts/ 裡每篇文章的 #+TITLE、#+DATE、#+CATEGORY、#+FILETAGS
 ;;   2. 產生 index.org（時間軸）、archive.org（月曆）、categories.org、tags.org
 ;;      （自動產生，不要手改）
 ;;   3. 把所有 org 匯出成 HTML，每一頁都嵌入同一條左側圖示導覽列
-;;   4. 刪掉 posts/ 裡已經沒有對應 .org 的舊 .html
+;;   4. 替每篇文章的第一張圖產生小尺寸縮圖（images/thumbs/），列表頁用它
+;;   5. 刪掉 posts/ 裡已經沒有對應 .org 的舊 .html、以及沒用到的縮圖
 ;;      （所以要刪文章，只要刪掉 posts/ 裡那篇 .org 再重建就好）
 ;;
 ;; 版面參考 Day One Classic：樣式在 css/blog.css。
@@ -22,8 +23,10 @@
 ;;; ---------- 網站設定 ----------
 (defvar blog/title "異鄉人")
 (defvar blog/subtitle "Man is the only creature who refuses to be what he is.")
+(defvar blog/title-latin "L’Étranger" "首頁刊頭上，站名底下那行法文。")
 (defvar blog/author "Letranger")
 (defvar blog/excerpt-length 80 "時間軸與月曆預覽的摘要字數。")
+(defvar blog/thumb-size 400 "縮圖的長邊像素。卡片約 160px 寬，留兩倍給高解析度螢幕。")
 
 (defvar blog/root (file-name-directory (or load-file-name buffer-file-name)))
 (defvar blog/current nil "正在匯出的文章資料。")
@@ -82,6 +85,27 @@
           ;; 檔案不在的圖不拿來當縮圖，免得列表上出現破圖
           (and (file-exists-p (expand-file-name img blog/root)) img))))))
 
+(defun blog/thumb (img)
+  "替 IMG（相對於網站根目錄的圖片路徑）準備縮圖，回傳縮圖的路徑。
+縮圖放在 images/thumbs/，已經有而且比原圖新就不重做。
+用 macOS 內建的 sips 縮小。沒有 sips（不是在 Mac 上）就直接用原圖；
+有 sips 卻做不出來，表示圖檔本身壞了，回傳 nil，列表上就當這篇沒有圖。"
+  (let* ((src (expand-file-name img blog/root))
+         (rel (concat "images/thumbs/" (file-name-nondirectory img) ".jpg"))
+         (dst (expand-file-name rel blog/root)))
+    (make-directory (file-name-directory dst) t)
+    (when (or (not (file-exists-p dst)) (file-newer-than-file-p src dst))
+      (ignore-errors
+        (call-process "sips" nil nil nil
+                      "-Z" (number-to-string blog/thumb-size)
+                      "-s" "format" "jpeg" "-s" "formatOptions" "70"
+                      src "--out" dst)))
+    (cond ((and (file-exists-p dst)
+                (> (file-attribute-size (file-attributes dst)) 0))
+           rel)
+          ((executable-find "sips") nil)
+          (t img))))
+
 (defun blog/read-post (file)
   (with-temp-buffer
     (insert-file-contents file)
@@ -91,7 +115,9 @@
           :category (or (blog/keyword "CATEGORY") "未分類")
           :tags (split-string (or (blog/keyword "FILETAGS") "") ":" t)
           :excerpt (blog/excerpt)
-          :image (blog/first-image))))
+          ;; :image 是文章第一張圖（原圖），:thumb 是列表頁用的小圖
+          :image (blog/first-image)
+          :thumb (let ((img (blog/first-image))) (and img (blog/thumb img))))))
 
 (defun blog/ymd (p)
   "文章日期拆成 (年 月 日) 三個數字；日期格式不對就回傳 nil。"
@@ -165,9 +191,9 @@
      "<span class=\"tl-meta\">" (blog/esc (plist-get p :category))
      (mapconcat (lambda (tag) (concat " · #" (blog/esc tag))) (plist-get p :tags) "")
      "</span></span>"
-     (if (plist-get p :image)
+     (if (plist-get p :thumb)
          (format "<img class=\"tl-thumb\" src=\"%s\" alt=\"\" loading=\"lazy\" />"
-                 (blog/url (plist-get p :image)))
+                 (blog/url (plist-get p :thumb)))
        "")
      "</a>\n")))
 
@@ -235,9 +261,9 @@
 (defun blog/card (p)
   (concat
    "<a class=\"card\" href=\"" (blog/post-url p) "\">"
-   (if (plist-get p :image)
+   (if (plist-get p :thumb)
        (format "<span class=\"card-img\"><img src=\"%s\" alt=\"\" loading=\"lazy\" /></span>"
-               (blog/url (plist-get p :image)))
+               (blog/url (plist-get p :thumb)))
      (concat "<span class=\"card-text\">" (blog/esc (plist-get p :excerpt)) "</span>"))
    "<span class=\"card-title\">" (blog/esc (plist-get p :title)) "</span>"
    "<span class=\"card-date\">" (blog/esc (plist-get p :date)) "</span>"
@@ -294,10 +320,22 @@
                           (mapconcat #'blog/card (cdr g) "")))
                 groups "\n"))))
 
+;; 首頁刊頭：站名一個字一個字包起來，樣式表才能讓它們依序浮現
+(defun blog/masthead ()
+  (concat
+   "#+BEGIN_EXPORT html\n<header class=\"masthead\">\n"
+   "<div class=\"mast-zh\" aria-label=\"" (blog/esc blog/title) "\">"
+   (mapconcat (lambda (ch) (format "<span aria-hidden=\"true\">%s</span>" (blog/esc (string ch))))
+              blog/title "")
+   "</div>\n"
+   "<div class=\"mast-rule\"></div>\n"
+   "<div class=\"mast-latin\">" (blog/esc blog/title-latin) "</div>\n"
+   "<p class=\"mast-quote\">" (blog/esc blog/subtitle) "</p>\n"
+   "</header>\n#+END_EXPORT\n"))
+
 (defun blog/write-pages (posts)
   (blog/write-page "index.org" blog/title
-                   (concat "#+HTML: <p class=\"subtitle\">" blog/subtitle "</p>\n\n"
-                           (blog/timeline posts)))
+                   (concat (blog/masthead) "\n" (blog/timeline posts)))
   (blog/write-page "archive.org" "歸檔" (blog/archive posts))
   (blog/write-page "categories.org" "分類" (blog/category-grid posts))
   (blog/write-page "tags.org" "標籤" (blog/tag-grid posts)))
@@ -365,6 +403,16 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
     (message "OK %s" (file-relative-name file blog/root))))
 
 ;;; ---------- 清掉沒有原稿的舊網頁 ----------
+(defun blog/clean-stale-thumbs (posts)
+  "刪掉 images/thumbs/ 裡已經沒有文章在用的縮圖。"
+  (let ((used (delq nil (mapcar (lambda (p) (plist-get p :thumb)) posts)))
+        (dir (expand-file-name "images/thumbs" blog/root)))
+    (when (file-directory-p dir)
+      (dolist (f (directory-files dir t "\\.jpg\\'"))
+        (unless (member (file-relative-name f blog/root) used)
+          (delete-file f)
+          (message "清掉沒用到的縮圖 %s" (file-relative-name f blog/root)))))))
+
 (defun blog/clean-stale-html ()
   "刪掉 posts/ 裡已經沒有同名 .org 的 .html（文章被刪掉後留下的舊頁面）。
 只看 posts/ 這一層，不碰其他資料夾。"
@@ -389,4 +437,5 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
       (blog/export (expand-file-name (plist-get p :file) (expand-file-name "posts" blog/root)) "../" "post" nil))
     (setq i (1+ i)))
   (blog/clean-stale-html)
+  (blog/clean-stale-thumbs posts)
   (message "完成：%d 篇文章" (length posts)))
