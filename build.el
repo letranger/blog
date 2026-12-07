@@ -6,7 +6,8 @@
 ;; 會做五件事：
 ;;   1. 讀 posts/ 裡每篇文章的 #+TITLE、#+DATE、#+CATEGORY、#+FILETAGS
 ;;   2. 產生 index.org（時間軸）、browse.org（瀏覽：時間堆疊、縮圖牆、關鍵字篩選、搜尋）、
-;;      categories.org（自動產生，不要手改），以及搜尋用的 js/search-index.js
+;;      categories.org（分類：同一面縮圖牆加上分類按鈕）（自動產生，不要手改），
+;;      以及搜尋用的 js/search-index.js
 ;;   3. 把所有 org 匯出成 HTML，每一頁都嵌入同一條左側圖示導覽列
 ;;   4. 替每篇文章的第一張圖產生小尺寸縮圖（images/thumbs/），列表頁用它
 ;;   5. 刪掉 posts/ 裡已經沒有對應 .org 的舊 .html、以及沒用到的縮圖
@@ -166,22 +167,10 @@
   (sort groups (lambda (a b) (> (length (cdr a)) (length (cdr b))))))
 
 ;;; ---------- 自動產生的頁面 ----------
-(defun blog/item (p)
-  ;; 標題裡的 ] 後面補一個零寬空白，免得和連結結尾的 ]] 黏在一起
-  (format "- %s　[[file:posts/%s][%s]]\n" (plist-get p :date) (plist-get p :file)
-          (replace-regexp-in-string "\\]" "]\u200b" (plist-get p :title))))
-
 (defun blog/write-page (name title body)
   (with-temp-file (expand-file-name name blog/root)
     (insert "# 這個檔案由 build.el 自動產生，請不要手動修改\n"
             "#+TITLE: " title "\n#+OPTIONS: toc:nil\n\n" body)))
-
-(defun blog/sections (groups prefix)
-  (mapconcat (lambda (g)
-               (format "* %s（%d）\n:PROPERTIES:\n:CUSTOM_ID: %s%s\n:END:\n%s"
-                       (car g) (length (cdr g)) prefix (car g)
-                       (mapconcat #'blog/item (cdr g) "")))
-             groups "\n"))
 
 ;; 首頁：按月分段、每篇左邊是星期與日期的大數字（Day One 的時間軸）
 (defun blog/timeline-entry (p)
@@ -237,9 +226,23 @@
    (blog/esc (plist-get p :date)) "</i></span>"
    "</a>\n"))
 
-(defun blog/browse (posts)
+(defun blog/browse (posts &optional cat-mode)
+  "瀏覽頁的框架與卡片。CAT-MODE 非 nil 時是分類頁：同一面縮圖牆，
+上面多一排分類按鈕，搜尋框、排列切換與側欄都不顯示（css 藏起來）。"
   (concat
-   "#+BEGIN_EXPORT html\n<div class=\"br\" id=\"br\">\n"
+   "#+BEGIN_EXPORT html\n<div class=\"br" (if cat-mode " br-cat" "") "\" id=\"br\""
+   (if cat-mode " data-mode=\"cat\"" "") ">\n"
+   (if cat-mode
+       (concat
+        "<nav class=\"cat-nav\" id=\"br-cats\">\n"
+        (format "<a href=\"#\" data-c=\"\" class=\"on\">全部 <span>%d</span></a>\n" (length posts))
+        (mapconcat (lambda (g)
+                     (format "<a href=\"#cat=%s\" data-c=\"%s\">%s <span>%d</span></a>"
+                             (url-hexify-string (car g)) (blog/attr (car g))
+                             (blog/esc (car g)) (length (cdr g))))
+                   (blog/by-count (blog/group posts :category)) "\n")
+        "\n</nav>\n")
+     "")
    "<div class=\"br-bar\">"
    "<input id=\"br-q\" type=\"search\" placeholder=\"搜尋標題與內文…\" aria-label=\"搜尋文章\" autocomplete=\"off\" />"
    "<div class=\"br-views\" role=\"group\" aria-label=\"排列方式\">"
@@ -253,7 +256,7 @@
    "</div>\n</div>\n"
    "<div class=\"br-pop\" id=\"br-pop\" hidden></div>\n"
    "</div>\n"
-   "<script src=\"js/search-index.js\" defer></script>\n"
+   (if cat-mode "" "<script src=\"js/search-index.js\" defer></script>\n")
    "<script src=\"js/browse.js\" defer></script>\n"
    "#+END_EXPORT\n"))
 
@@ -264,34 +267,6 @@
     (insert "// 由 build.el 自動產生，請不要手動修改\nwindow.BLOG_TEXT="
             (json-encode (vconcat (mapcar (lambda (p) (plist-get p :text)) posts)))
             ";\n")))
-
-;; 分類：每個分類一片卡片格，有圖的文章放縮圖，沒圖的放摘要
-(defun blog/card (p)
-  (concat
-   "<a class=\"card\" href=\"" (blog/post-url p) "\">"
-   (if (plist-get p :thumb)
-       (format "<span class=\"card-img\"><img src=\"%s\" alt=\"\" loading=\"lazy\" /></span>"
-               (blog/url (plist-get p :thumb)))
-     (concat "<span class=\"card-text\">" (blog/esc (plist-get p :excerpt)) "</span>"))
-   "<span class=\"card-title\">" (blog/esc (plist-get p :title)) "</span>"
-   "<span class=\"card-date\">" (blog/esc (plist-get p :date)) "</span>"
-   "</a>\n"))
-
-(defun blog/category-grid (posts)
-  (let ((groups (blog/by-count (blog/group posts :category))))
-    (concat
-     ;; 頁首的分類捷徑
-     "#+BEGIN_EXPORT html\n<nav class=\"cat-nav\">\n"
-     (mapconcat (lambda (g)
-                  (format "<a href=\"#cat-%s\">%s <span>%d</span></a>"
-                          (blog/esc (car g)) (blog/esc (car g)) (length (cdr g))))
-                groups "\n")
-     "\n</nav>\n#+END_EXPORT\n\n"
-     (mapconcat (lambda (g)
-                  (format "* %s（%d）\n:PROPERTIES:\n:CUSTOM_ID: cat-%s\n:END:\n#+BEGIN_EXPORT html\n<div class=\"grid\">\n%s</div>\n#+END_EXPORT\n"
-                          (car g) (length (cdr g)) (car g)
-                          (mapconcat #'blog/card (cdr g) "")))
-                groups "\n"))))
 
 ;; 首頁刊頭：站名一個字一個字包起來，樣式表才能讓它們依序浮現
 (defun blog/masthead ()
@@ -311,7 +286,7 @@
                    (concat (blog/masthead) "\n" (blog/timeline posts)))
   (blog/write-page "browse.org" "瀏覽" (blog/browse posts))
   (blog/write-search-index posts)
-  (blog/write-page "categories.org" "分類" (blog/category-grid posts)))
+  (blog/write-page "categories.org" "分類" (blog/browse posts t)))
 
 ;;; ---------- 左側導覽列與版面 ----------
 (defvar blog/nav
@@ -352,7 +327,7 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
                 (if ymd (format "%d 年 %d 月 %d 日 %s" (nth 0 ymd) (nth 1 ymd) (nth 2 ymd)
                                 (apply #'blog/weekday ymd))
                   (plist-get p :date)))
-              "</span> · <a href=\"../categories.html#cat-" (plist-get p :category) "\">" (plist-get p :category) "</a>"
+              "</span> · <a href=\"../categories.html#cat=" (url-hexify-string (plist-get p :category)) "\">" (plist-get p :category) "</a>"
               (mapconcat (lambda (tag) (format " · <a href=\"../browse.html#tag=%s\">#%s</a>" (url-hexify-string tag) tag))
                          (plist-get p :tags) "")
               "</p>\n")
@@ -403,7 +378,7 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
   (dolist (page '("index.org" "browse.org" "categories.org"))
     (blog/export (expand-file-name page blog/root) ""
                  (cond ((equal page "index.org") "home")
-                       ((equal page "browse.org") "list kind-browse")
+                       ((member page '("browse.org" "categories.org")) "list kind-browse")
                        (t "list"))
                  (concat (file-name-base page) ".html")))
   (dolist (p posts)

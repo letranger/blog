@@ -2,7 +2,8 @@
    — 堆疊：時間軸由上往下，一年（或一個月）一列，那段時間的文章疊成一排；點左邊的標籤就走進那一疊
    — 攤平：全部變成一面縮圖牆；剩下的篇數少時卡片自動變大
    — 左邊的分類與關鍵字會跟著目前看到的文章變動，點了就是篩選；上面可以搜尋
-   卡片本身由 build.el 產生，這裡只負責排列與篩選。 */
+   卡片本身由 build.el 產生，這裡只負責排列與篩選。
+   分類頁（categories.html）也用這支程式：固定攤平，點分類按鈕時不符合的卡片褪色消失、留下的重新排列並變大。 */
 (function () {
   'use strict';
   var stage = document.getElementById('br-stage');
@@ -14,6 +15,11 @@
   var viewButtons = document.querySelectorAll('.br-views button');
   var narrow = window.matchMedia('(max-width: 820px)');
   var canHover = window.matchMedia('(hover: hover)').matches;
+  // 分類頁（categories.html）用同一套卡片與程式，只是固定攤平、上面一排分類按鈕
+  var catMode = document.getElementById('br').dataset.mode === 'cat';
+  var pills = document.querySelectorAll('#br-cats a');
+  var canAnimate = !!stage.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var renderToken = 0;
 
   var TAG_LIMIT = 22;      // 關鍵字先列這麼多個，其餘按「更多」才展開
   var FEW = 40, SOME = 130; // 攤平時：40 篇以下用大卡片，130 篇以下用中卡片
@@ -97,7 +103,47 @@
     var ws = words();
     var list = cards.filter(function (c) { return matches(c, ws); });
     // 走進某個月、或剩下沒幾篇時，堆疊沒有意義，直接攤平
-    var view = (narrow.matches || state.view === 'wall' || state.m || list.length <= 12) ? 'wall' : 'stacks';
+    var view = (catMode || narrow.matches || state.view === 'wall' || state.m || list.length <= 12) ? 'wall' : 'stacks';
+    var token = ++renderToken;
+
+    pills.forEach(function (a) { a.classList.toggle('on', (a.dataset.c || '') === state.cat); });
+    viewButtons.forEach(function (b) {
+      b.classList.toggle('on', b.dataset.v === view);
+      b.setAttribute('aria-pressed', b.dataset.v === view ? 'true' : 'false');
+    });
+    writeHash();
+
+    // 攤平 → 攤平：先讓不符合的卡片褪色、縮小、消失，留下的再滑到新位置並變大
+    var flip = canAnimate && view === 'wall' && list.length > 0 && stage.classList.contains('wall') &&
+               stage.classList.contains('ready');
+    if (flip) {
+      var keep = list.map(function (c) { return c.el; });
+      var leaving = Array.prototype.filter.call(stage.querySelectorAll('.pc'), function (a) {
+        return keep.indexOf(a) < 0;
+      });
+      if (leaving.length) {
+        leaving.forEach(function (a) {
+          a.animate([{ opacity: 1, transform: 'scale(1)', filter: 'saturate(1)' },
+                     { opacity: .35, transform: 'scale(.92)', filter: 'saturate(0)', offset: .45 },
+                     { opacity: 0, transform: 'scale(.5)', filter: 'saturate(0)' }],
+                    { duration: 420, easing: 'ease-in', fill: 'forwards' });
+        });
+        setTimeout(function () { if (token === renderToken) commit(list, view, true); }, 420);
+        return;
+      }
+    }
+    commit(list, view, flip);
+  }
+
+  function commit(list, view, flip) {
+    var first = null;
+    if (flip) {
+      first = new Map();
+      stage.querySelectorAll('.pc').forEach(function (a) { first.set(a, a.getBoundingClientRect()); });
+    }
+    cards.forEach(function (c) {
+      if (c.el.getAnimations) c.el.getAnimations().forEach(function (an) { an.cancel(); });
+    });
 
     stage.textContent = '';
     stage.style.removeProperty('--cw');
@@ -107,16 +153,29 @@
     } else if (view === 'stacks') {
       renderStacks(list);
     } else {
-      stage.className = 'br-stage wall ' + (list.length <= FEW ? 'few' : list.length <= SOME ? 'some' : 'many');
+      var size = list.length <= FEW ? 'few' : list.length <= SOME ? 'some' : 'many';
+      if (catMode && state.cat && size === 'many') size = 'some';   // 分類頁：選了分類，縮圖一定變大
+      stage.className = 'br-stage wall ready ' + size;
       list.forEach(function (c) { c.el.style.removeProperty('--i'); stage.appendChild(c.el); });
     }
-    viewButtons.forEach(function (b) {
-      b.classList.toggle('on', b.dataset.v === view);
-      b.setAttribute('aria-pressed', b.dataset.v === view ? 'true' : 'false');
-    });
     renderSide(list);
     renderCrumbs(list);
-    writeHash();
+
+    if (flip) {
+      var vh = window.innerHeight;
+      list.forEach(function (c) {
+        var r1 = c.el.getBoundingClientRect(), r0 = first.get(c.el);
+        if (r1.top > vh + 200 && (!r0 || r0.top > vh + 200)) return;   // 畫面外的不必動
+        if (r0) {
+          c.el.animate([{ transformOrigin: '0 0', transform: 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px) scale(' + (r0.width / r1.width) + ')' },
+                        { transformOrigin: '0 0', transform: 'none' }],
+                       { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        } else {
+          c.el.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }],
+                       { duration: 420, easing: 'ease-out' });
+        }
+      });
+    }
   }
 
   function renderStacks(list) {
@@ -128,7 +187,7 @@
       groups[k].push(c);
     });
     keys.sort().reverse();                         // 時間軸是直的：由上到下，新 → 舊
-    var cw = 104, labelW = 78;                     // 卡片寬、左邊時間標籤那一欄的寬（和 blog.css 對應）
+    var cw = 88, labelW = 78;                     // 卡片寬、左邊時間標籤那一欄的寬（和 blog.css 對應）
     var room = (stage.clientWidth || 900) - labelW - cw;
     stage.className = 'br-stage stacks';
     stage.style.setProperty('--cw', cw + 'px');
@@ -374,6 +433,14 @@
     b.addEventListener('click', function () {
       state.view = b.dataset.v;
       if (state.view === 'stacks' && state.m) state.m = '';   // 從某個月退回那一年的堆疊
+      render();
+    });
+  });
+  pills.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var c = a.dataset.c || '';
+      state.cat = state.cat === c ? '' : c;      // 再點一次同一個分類就回到全部
       render();
     });
   });

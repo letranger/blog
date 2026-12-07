@@ -381,7 +381,7 @@ th { background: #f7f7f7; color: var(--c-strong); }
   border-bottom: 1px solid #f3f3f3;
 }
 
-/* ---------- 分類頁：卡片格 ---------- */
+/* ---------- 分類頁：頁首的分類按鈕 ---------- */
 .cat-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
 .cat-nav a {
   padding: 4px 13px;
@@ -395,50 +395,6 @@ th { background: #f7f7f7; color: var(--c-strong); }
 .cat-nav a:hover { color: #fff; background: var(--c-blue); border-color: var(--c-blue); }
 .cat-nav a:hover span { color: #fff; }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-  gap: 14px;
-  margin: 14px 0 10px;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  color: var(--c-text);
-  background: #fff;
-  border: 1px solid var(--c-line);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.card:hover { color: var(--c-text); border-color: var(--c-blue); box-shadow: 0 2px 10px rgba(51, 155, 203, .22); }
-.card-img, .card-text { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
-#content .card-img img { width: 100%; height: 100%; padding: 0; object-fit: cover; }
-.card-text {
-  padding: 10px 12px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: #888;
-  background: #f7f7f7;
-  overflow-wrap: anywhere;
-  /* 文字太長時讓底部淡出，不要硬生生切掉半行 */
-  -webkit-mask-image: linear-gradient(#000 68%, transparent 96%);
-  mask-image: linear-gradient(#000 68%, transparent 96%);
-}
-.card-title {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin: 9px 11px 0;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--c-strong);
-  overflow-wrap: anywhere;
-}
-.card:hover .card-title { color: var(--c-blue); }
-.card-date { display: block; margin: 3px 11px 10px; font-size: 11px; color: var(--c-light); }
 
 /* ---------- 瀏覽頁：時間堆疊／縮圖牆／關鍵字篩選／搜尋 ----------
    卡片由 build.el 產生，排列與篩選由 js/browse.js 負責。 */
@@ -525,6 +481,12 @@ th { background: #f7f7f7; color: var(--c-strong); }
 .br-stage { flex: 1; min-width: 0; }
 #content .br-none { margin: 60px 0; text-align: center; color: var(--c-light); }
 
+/* 分類頁：同一面縮圖牆，只留上面一排分類按鈕 */
+.br-cat .br-bar, .br-cat .br-crumbs, .br-cat .br-side, .br-js .br-cat .br-side { display: none; }
+.br-cat .cat-nav { margin-bottom: 22px; }
+.cat-nav a.on { color: #fff; background: var(--c-blue); border-color: var(--c-blue); }
+.cat-nav a.on span { color: #fff; }
+
 /* 卡片：有圖放縮圖，沒圖放標題 */
 .pc {
   display: block;
@@ -586,13 +548,13 @@ th { background: #f7f7f7; color: var(--c-strong); }
   top: 6px; bottom: 6px; left: 31px;
   border-left: 2px solid #e6e6e6;
 }
-.stack { position: relative; display: flex; align-items: center; margin-bottom: 16px; }
-.stack-cards { position: relative; flex: 1; min-width: 0; height: calc(var(--cw, 104px) * .75 + 4px); }
+.stack { position: relative; display: flex; align-items: center; margin-bottom: 34px; }
+.stack-cards { position: relative; flex: 1; min-width: 0; height: calc(var(--cw, 88px) * .75 + 4px); }
 .br-stage.stacks .pc {
   position: absolute;
   top: 0;
   left: calc(var(--i, 0) * var(--dx, 20px));
-  width: var(--cw, 104px);
+  width: var(--cw, 88px);
   height: 100%;
   z-index: calc(400 - var(--i, 0));
   box-shadow: 0 0 0 1px #d9d9d9, -3px 1px 6px rgba(0, 0, 0, .16);
@@ -674,7 +636,6 @@ th { background: #f7f7f7; color: var(--c-strong); }
   .tl-entry { padding: 16px 20px; gap: 14px; }
   #content img.tl-thumb { flex-basis: 60px; width: 60px; height: 60px; }
   .kind-post h1.title { padding-top: 28px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
   /* 瀏覽頁：手機上只有縮圖牆，分類與關鍵字變成一排可以左右滑的按鈕 */
   .br-views, .br-js .br-views { display: none; }
   .br-main { display: block; }
