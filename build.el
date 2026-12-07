@@ -5,8 +5,8 @@
 ;;
 ;; 會做五件事：
 ;;   1. 讀 posts/ 裡每篇文章的 #+TITLE、#+DATE、#+CATEGORY、#+FILETAGS
-;;   2. 產生 index.org（時間軸）、archive.org（月曆）、categories.org、tags.org
-;;      （自動產生，不要手改）
+;;   2. 產生 index.org（時間軸）、browse.org（瀏覽：時間堆疊、縮圖牆、關鍵字篩選、搜尋）、
+;;      categories.org（自動產生，不要手改），以及搜尋用的 js/search-index.js
 ;;   3. 把所有 org 匯出成 HTML，每一頁都嵌入同一條左側圖示導覽列
 ;;   4. 替每篇文章的第一張圖產生小尺寸縮圖（images/thumbs/），列表頁用它
 ;;   5. 刪掉 posts/ 裡已經沒有對應 .org 的舊 .html、以及沒用到的縮圖
@@ -18,14 +18,14 @@
                      (expand-file-name (concat "~/.emacs.d/.local/straight/build-" emacs-version)) t)))))
   (when b (dolist (p '("org" "htmlize")) (add-to-list 'load-path (expand-file-name p b)))))
 (require 'org) (require 'ox-html) (require 'htmlize nil t)
-(require 'calendar) (require 'seq) (require 'subr-x) (require 'url-util)
+(require 'calendar) (require 'seq) (require 'subr-x) (require 'url-util) (require 'json)
 
 ;;; ---------- 網站設定 ----------
 (defvar blog/title "異鄉人")
 (defvar blog/subtitle "Man is the only creature who refuses to be what he is.")
 (defvar blog/title-latin "L’Étranger" "首頁刊頭上，站名底下那行法文。")
 (defvar blog/author "Letranger")
-(defvar blog/excerpt-length 80 "時間軸與月曆預覽的摘要字數。")
+(defvar blog/excerpt-length 80 "時間軸與瀏覽頁預覽的摘要字數。")
 (defvar blog/thumb-size 400 "縮圖的長邊像素。卡片約 160px 寬，留兩倍給高解析度螢幕。")
 
 (defvar blog/root (file-name-directory (or load-file-name buffer-file-name)))
@@ -57,8 +57,8 @@
       (when (re-search-forward (format "^#\\+%s:[ \t]*\\(.*\\)$" name) nil t)
         (string-trim (match-string-no-properties 1))))))
 
-(defun blog/excerpt ()
-  "目前 buffer 內文開頭的純文字摘要。"
+(defun blog/plain-text ()
+  "目前 buffer 內文的純文字（去掉檔頭、連結語法、內嵌 HTML），摘要與搜尋都用它。"
   (let ((s (buffer-string)))
     (dolist (r '(("^[ \t]*#\\+begin_export\\(?:.\\|\n\\)*?#\\+end_export" . "") ; 內嵌的 HTML 區塊
                  ("@@[a-z]+:[^@]*@@" . "")                      ; 行內的 HTML
@@ -69,10 +69,13 @@
                  ("\\\\\\\\" . "")                            ; 行尾的強制換行
                  ("[ \t\n\r]+" . " ")))
       (setq s (replace-regexp-in-string (car r) (cdr r) s)))
-    (setq s (string-trim s))
-    (if (> (length s) blog/excerpt-length)
-        (concat (substring s 0 blog/excerpt-length) "…")
-      s)))
+    (string-trim s)))
+
+(defun blog/excerpt (text)
+  "TEXT（文章的純文字）開頭的摘要。"
+  (if (> (length text) blog/excerpt-length)
+      (concat (substring text 0 blog/excerpt-length) "…")
+    text))
 
 (defun blog/first-image ()
   "目前 buffer 第一張圖片相對於網站根目錄的路徑，沒有就回傳 nil。"
@@ -114,7 +117,8 @@
           :date (or (blog/keyword "DATE") "")
           :category (or (blog/keyword "CATEGORY") "未分類")
           :tags (split-string (or (blog/keyword "FILETAGS") "") ":" t)
-          :excerpt (blog/excerpt)
+          :text (blog/plain-text)
+          :excerpt (blog/excerpt (blog/plain-text))
           ;; :image 是文章第一張圖（原圖），:thumb 是列表頁用的小圖
           :image (blog/first-image)
           :thumb (let ((img (blog/first-image))) (and img (blog/thumb img))))))
@@ -129,6 +133,10 @@
   (concat "週" (nth (calendar-day-of-week (list m d y)) '("日" "一" "二" "三" "四" "五" "六"))))
 
 (defun blog/esc (s) (org-html-encode-plain-text (or s "")))
+
+(defun blog/attr (s)
+  "放進 HTML 屬性（雙引號裡）用的跳脫。"
+  (replace-regexp-in-string "\"" "&quot;" (blog/esc s)))
 
 (defun blog/url (path)
   "把檔案路徑變成可以放進 href/src 的網址（保留斜線）。"
@@ -212,50 +220,50 @@
       posts "")
      "</div>\n#+END_EXPORT\n")))
 
-;; 月曆（archive.html）：每一年一張整年月曆，有文章的日子是藍色圓點，滑過會跳出預覽
-(defun blog/calendar-month (y m posts)
-  (let* ((first (calendar-day-of-week (list m 1 y)))
-         (cells (make-list first "<span></span>"))
-         (any nil))
-    (dotimes (i (calendar-last-day-of-month m y))
-      (let* ((d (1+ i))
-             (date (format "%04d-%02d-%02d" y m d))
-             (hits (seq-filter (lambda (p) (string-prefix-p date (plist-get p :date))) posts))
-             (col (% (+ first i) 7)))
-        (when hits (setq any t))
-        (setq cells
-              (append cells
-                      (list (if hits
-                                (format "<a class=\"has%s\" href=\"%s\">%d<span class=\"pop\">%s</span></a>"
-                                        (cond ((< col 2) " pop-l") ((> col 4) " pop-r") (t ""))
-                                        (blog/post-url (car hits)) d
-                                        (mapconcat (lambda (p)
-                                                     (format "<b>%s</b><span>%s</span>"
-                                                             (blog/esc (plist-get p :title))
-                                                             (blog/esc (plist-get p :excerpt))))
-                                                   hits ""))
-                              (format "<span>%d</span>" d)))))))
-    (format "<div class=\"cal-month%s\"><div class=\"cal-name\">%d 月</div><div class=\"cal-grid\">%s%s</div></div>\n"
-            (if any "" " empty") m
-            (mapconcat (lambda (w) (format "<span class=\"wd\">%s</span>" w))
-                       '("日" "一" "二" "三" "四" "五" "六") "")
-            (string-join cells ""))))
+;; 瀏覽（browse.html）：所有文章的小卡片。這裡只輸出卡片和空的框架，
+;; 堆疊／攤平、關鍵字篩選、搜尋都由 js/browse.js 在瀏覽器裡做；
+;; 沒有 JavaScript 時就是一整面依時間排列的縮圖牆。
+(defun blog/browse-card (p)
+  (concat
+   "<a class=\"pc\" href=\"" (blog/post-url p) "\""
+   " data-d=\"" (blog/attr (plist-get p :date)) "\""
+   " data-c=\"" (blog/attr (plist-get p :category)) "\""
+   " data-t=\"" (blog/attr (string-join (plist-get p :tags) "|")) "\""
+   " data-x=\"" (blog/attr (plist-get p :excerpt)) "\">"
+   (if (plist-get p :thumb)
+       (format "<img src=\"%s\" alt=\"\" loading=\"lazy\" />" (blog/url (plist-get p :thumb)))
+     (concat "<span class=\"pc-txt\">" (blog/esc (plist-get p :title)) "</span>"))
+   "<span class=\"pc-cap\"><b>" (blog/esc (plist-get p :title)) "</b><i>"
+   (blog/esc (plist-get p :date)) "</i></span>"
+   "</a>\n"))
 
-(defun blog/calendar-year (year posts)
-  (concat "#+BEGIN_EXPORT html\n<div class=\"cal-year\">\n"
-          (mapconcat (lambda (m) (blog/calendar-month year m posts)) (number-sequence 1 12) "")
-          "</div>\n#+END_EXPORT\n"))
+(defun blog/browse (posts)
+  (concat
+   "#+BEGIN_EXPORT html\n<div class=\"br\" id=\"br\">\n"
+   "<div class=\"br-bar\">"
+   "<input id=\"br-q\" type=\"search\" placeholder=\"搜尋標題與內文…\" aria-label=\"搜尋文章\" autocomplete=\"off\" />"
+   "<div class=\"br-views\" role=\"group\" aria-label=\"排列方式\">"
+   "<button type=\"button\" data-v=\"stacks\">堆疊</button>"
+   "<button type=\"button\" data-v=\"wall\">攤平</button></div>"
+   "</div>\n"
+   "<div class=\"br-crumbs\" id=\"br-crumbs\"></div>\n"
+   "<div class=\"br-main\">\n<aside class=\"br-side\" id=\"br-side\"></aside>\n"
+   "<div class=\"br-stage wall\" id=\"br-stage\">\n"
+   (mapconcat #'blog/browse-card posts "")
+   "</div>\n</div>\n"
+   "<div class=\"br-pop\" id=\"br-pop\" hidden></div>\n"
+   "</div>\n"
+   "<script src=\"js/search-index.js\" defer></script>\n"
+   "<script src=\"js/browse.js\" defer></script>\n"
+   "#+END_EXPORT\n"))
 
-(defun blog/archive (posts)
-  (mapconcat (lambda (g)
-               (format "* %s（%d）\n:PROPERTIES:\n:CUSTOM_ID: y%s\n:END:\n%s%s"
-                       (car g) (length (cdr g)) (car g)
-                       (if (string-match-p "\\`[0-9]\\{4\\}\\'" (car g))
-                           (blog/calendar-year (string-to-number (car g)) (cdr g))
-                         "")
-                       (mapconcat #'blog/item (cdr g) "")))
-             (blog/group posts (lambda (p) (if (blog/ymd p) (substring (plist-get p :date) 0 4) "日期不明")))
-             "\n"))
+(defun blog/write-search-index (posts)
+  "把每篇文章的純文字寫成 js/search-index.js，順序和瀏覽頁的卡片相同。"
+  (make-directory (expand-file-name "js" blog/root) t)
+  (with-temp-file (expand-file-name "js/search-index.js" blog/root)
+    (insert "// 由 build.el 自動產生，請不要手動修改\nwindow.BLOG_TEXT="
+            (json-encode (vconcat (mapcar (lambda (p) (plist-get p :text)) posts)))
+            ";\n")))
 
 ;; 分類：每個分類一片卡片格，有圖的文章放縮圖，沒圖的放摘要
 (defun blog/card (p)
@@ -285,41 +293,6 @@
                           (mapconcat #'blog/card (cdr g) "")))
                 groups "\n"))))
 
-;; 標籤：頁首一排依篇數排序的標籤，點了才顯示那個標籤的文章卡片
-(defvar blog/tag-min 3 "用過這麼多次以上的標籤才直接列在頁首，其餘收進「其他標籤」。")
-
-(defun blog/tag-chip (g)
-  (format "<a href=\"#tag-%s\">%s <span>%d</span></a>"
-          (blog/esc (car g)) (blog/esc (car g)) (length (cdr g))))
-
-(defun blog/tag-grid (posts)
-  (let* ((groups (blog/by-count (blog/group posts :tags)))
-         (main (seq-filter (lambda (g) (>= (length (cdr g)) blog/tag-min)) groups))
-         (rest (seq-remove (lambda (g) (>= (length (cdr g)) blog/tag-min)) groups)))
-    (concat
-     "#+BEGIN_EXPORT html\n<nav class=\"cat-nav tag-nav\">\n"
-     (mapconcat #'blog/tag-chip main "\n")
-     "\n</nav>\n"
-     (if rest
-         (concat (format "<details class=\"more-tags\"><summary>其他標籤（%d）</summary>\n<nav class=\"cat-nav tag-nav\">\n"
-                         (length rest))
-                 (mapconcat #'blog/tag-chip rest "\n")
-                 "\n</nav></details>\n")
-       "")
-     "<p class=\"tag-hint\">點一個標籤，看那個標籤的文章。</p>\n"
-     ;; 讓目前選到的標籤變藍；選到收在「其他標籤」裡的就自動展開
-     "<script>(function(){function mark(){var h=decodeURIComponent(location.hash);"
-     "document.querySelectorAll('.tag-nav a').forEach(function(a){"
-     "var on=decodeURIComponent(a.getAttribute('href'))===h;a.classList.toggle('on',on);"
-     "if(on){var d=a.closest('details');if(d)d.open=true;}});}"
-     "addEventListener('hashchange',mark);mark();})();</script>\n"
-     "#+END_EXPORT\n\n"
-     (mapconcat (lambda (g)
-                  (format "* %s（%d）\n:PROPERTIES:\n:CUSTOM_ID: tag-%s\n:END:\n#+BEGIN_EXPORT html\n<div class=\"grid\">\n%s</div>\n#+END_EXPORT\n"
-                          (car g) (length (cdr g)) (car g)
-                          (mapconcat #'blog/card (cdr g) "")))
-                groups "\n"))))
-
 ;; 首頁刊頭：站名一個字一個字包起來，樣式表才能讓它們依序浮現
 (defun blog/masthead ()
   (concat
@@ -336,16 +309,15 @@
 (defun blog/write-pages (posts)
   (blog/write-page "index.org" blog/title
                    (concat (blog/masthead) "\n" (blog/timeline posts)))
-  (blog/write-page "archive.org" "月曆" (blog/archive posts))
-  (blog/write-page "categories.org" "分類" (blog/category-grid posts))
-  (blog/write-page "tags.org" "標籤" (blog/tag-grid posts)))
+  (blog/write-page "browse.org" "瀏覽" (blog/browse posts))
+  (blog/write-search-index posts)
+  (blog/write-page "categories.org" "分類" (blog/category-grid posts)))
 
 ;;; ---------- 左側導覽列與版面 ----------
 (defvar blog/nav
   '(("index.html" "時間軸" "<path d=\"M5 7h14M5 12h14M5 17h14\"/>")
-    ("archive.html" "月曆" "<rect x=\"4\" y=\"6\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16M8 4v4M16 4v4\"/>")
-    ("categories.html" "分類" "<path d=\"M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/>")
-    ("tags.html" "標籤" "<path d=\"M4 5h7l9 9-7 7-9-9z\"/><circle cx=\"8.5\" cy=\"9.5\" r=\"1.2\"/>"))
+    ("browse.html" "瀏覽" "<rect x=\"4\" y=\"10\" width=\"13\" height=\"10\" rx=\"1.5\"/><path d=\"M7 7h13v10M10 4h13\"/>")
+    ("categories.html" "分類" "<path d=\"M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/>"))
   "導覽列項目：(頁面 名稱 圖示的 SVG 路徑)。")
 
 (defun blog/sidebar (up active)
@@ -362,7 +334,7 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
    "\n</nav>\n"))
 
 (defun blog/head (up kind)
-  "KIND 是頁面種類：home、list 或 post，會變成 <html> 上的 class 給 CSS 用。"
+  "KIND 是頁面種類：home、list、browse 或 post，會變成 <html> 上的 class 給 CSS 用。"
   (concat "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
           "<link rel=\"stylesheet\" type=\"text/css\" href=\"" up "css/blog.css\" />\n"
           "<script>document.documentElement.className='kind-" kind "';</script>\n"))
@@ -381,7 +353,7 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
                                 (apply #'blog/weekday ymd))
                   (plist-get p :date)))
               "</span> · <a href=\"../categories.html#cat-" (plist-get p :category) "\">" (plist-get p :category) "</a>"
-              (mapconcat (lambda (tag) (format " · <a href=\"../tags.html#tag-%s\">#%s</a>" tag tag))
+              (mapconcat (lambda (tag) (format " · <a href=\"../browse.html#tag=%s\">#%s</a>" (url-hexify-string tag) tag))
                          (plist-get p :tags) "")
               "</p>\n")
       (goto-char (point-max))
@@ -424,10 +396,14 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
 ;;; ---------- 執行 ----------
 (let ((posts (blog/posts)) (i 0))
   (blog/write-pages posts)
-  (dolist (page '("index.org" "archive.org" "categories.org" "tags.org"))
+  ;; 月曆和標籤兩頁已經併進「瀏覽」，舊檔清掉
+  (dolist (old '("archive.org" "archive.html" "tags.org" "tags.html"))
+    (let ((f (expand-file-name old blog/root)))
+      (when (file-exists-p f) (delete-file f))))
+  (dolist (page '("index.org" "browse.org" "categories.org"))
     (blog/export (expand-file-name page blog/root) ""
                  (cond ((equal page "index.org") "home")
-                       ((equal page "tags.org") "list kind-tags")
+                       ((equal page "browse.org") "list kind-browse")
                        (t "list"))
                  (concat (file-name-base page) ".html")))
   (dolist (p posts)
