@@ -571,7 +571,7 @@ th { background: #f7f7f7; color: var(--c-strong); }
 .pc-cap i { display: block; margin-top: 2px; font-size: 11px; font-style: normal; color: var(--c-light); }
 
 /* 堆疊：時間軸是直的，一段時間一列（上面新、下面舊）；
-   每列左邊是時間標籤，右邊是那段時間的文章疊成一排，最新的在最左、最上面 */
+   每列左邊是時間標籤，右邊是那段時間的文章，最新的在最前面，其餘往右後方退進畫面深處 */
 .br-stage.stacks { position: relative; display: block; }
 .br-stage.stacks::before {          /* 貫穿各列的時間軸線 */
   content: "";
@@ -579,20 +579,31 @@ th { background: #f7f7f7; color: var(--c-strong); }
   top: 6px; bottom: 6px; left: 31px;
   border-left: 2px solid #e6e6e6;
 }
-.stack { position: relative; display: flex; align-items: center; margin-bottom: 16px; }
-.stack-cards { position: relative; flex: 1; min-width: 0; height: calc(var(--cw, 104px) * .75 + 4px); }
+.stack { position: relative; display: flex; align-items: center; margin-bottom: 22px; }
+/* 每一列自己有一個消失點（右端偏上），卡片一張張往右後方退進去、越遠越小 */
+.stack-cards {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--cw, 132px) * .75 + 4px);
+  perspective: 800px;
+  perspective-origin: 100% 12%;
+}
 .br-stage.stacks .pc {
   position: absolute;
   top: 0;
-  left: calc(var(--i, 0) * var(--dx, 20px));
-  width: var(--cw, 104px);
+  left: 0;
+  width: var(--cw, 132px);
   height: 100%;
-  z-index: calc(400 - var(--i, 0));
-  box-shadow: 0 0 0 1px #d9d9d9, -3px 1px 6px rgba(0, 0, 0, .16);
+  transform: translateZ(calc(var(--i, 0) * var(--dz, 60px) * -1)) rotateY(14deg);
+  transform-origin: 0 50%;
+  box-shadow: 0 0 0 1px #d4d4d4, -6px 4px 12px rgba(0, 0, 0, .22);
+  transition: transform .18s ease-out;
 }
 .br-stage.stacks .pc:hover, .br-stage.stacks .pc:focus-visible {
-  z-index: 500;                     /* 滑到哪張，哪張就抽到最上面 */
-  box-shadow: 0 0 0 2px var(--c-blue), 0 4px 14px rgba(51, 155, 203, .4);
+  /* 滑到哪張，哪張就從那一疊裡站起來一點 */
+  transform: translateZ(calc(var(--i, 0) * var(--dz, 60px) * -1)) translateY(-10%) rotateY(0deg);
+  box-shadow: 0 0 0 2px var(--c-blue), 0 6px 18px rgba(51, 155, 203, .45);
 }
 .br-stage.stacks .pc-txt { height: 100%; aspect-ratio: auto; font-size: 11px; }
 #content .br-stage.stacks .pc > img { height: 100%; aspect-ratio: auto; }
@@ -664,4 +675,8 @@ th { background: #f7f7f7; color: var(--c-strong); }
   .br-side button { flex: none; width: auto; padding: 4px 11px; background: #f4f4f4; border: 1px solid #e2e2e2; border-radius: 999px; }
   .br-side button.more { margin-top: 0; }
   .br-stage.wall.few { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-stage.stacks .pc { transition: none; }
 }

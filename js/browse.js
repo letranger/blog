@@ -125,8 +125,7 @@
       groups[k].push(c);
     });
     keys.sort().reverse();                         // 時間軸是直的：由上到下，新 → 舊
-    var cw = 104, labelW = 78;                     // 卡片寬、左邊時間標籤那一欄的寬（和 blog.css 對應）
-    var room = (stage.clientWidth || 900) - labelW - cw;
+    var cw = 132;                                  // 最前面那張卡片的寬
     stage.className = 'br-stage stacks';
     stage.style.setProperty('--cw', cw + 'px');
     keys.forEach(function (k) {
@@ -145,9 +144,9 @@
         if (byMonth) state.m = k; else if (/^\d{4}$/.test(k)) state.y = k;
         render();
       });
-      // 一疊往右攤開：篇數少就鬆一點，多就疊緊一點，剛好排滿一列
+      // 一疊往右後方退進畫面深處：篇數少就排鬆一點，多就排緊一點，最深的那張大約縮到三成
       var n = groups[k].length;
-      pile.style.setProperty('--dx', (n > 1 ? Math.max(6, Math.min(cw * 0.58, room / (n - 1))) : 0) + 'px');
+      pile.style.setProperty('--dz', (n > 1 ? Math.min(170, 1900 / (n - 1)) : 0) + 'px');
       stack.appendChild(label);
       stack.appendChild(pile);
       stage.appendChild(stack);
