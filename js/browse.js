@@ -91,6 +91,9 @@
   /* ---------- 畫面 ---------- */
   function render() {
     hidePop();
+    magnified.forEach(function (e) { e.style.transform = ''; e.style.zIndex = ''; });
+    magnified = [];
+    centers = null;
     var ws = words();
     var list = cards.filter(function (c) { return matches(c, ws); });
     // 走進某個月、或剩下沒幾篇時，堆疊沒有意義，直接攤平
@@ -147,7 +150,9 @@
       });
       // 一疊往右攤開：篇數少就鬆一點，多就疊緊一點，剛好排滿一列
       var n = groups[k].length;
-      pile.style.setProperty('--dx', (n > 1 ? Math.max(6, Math.min(cw * 0.58, room / (n - 1))) : 0) + 'px');
+      pile._dx = n > 1 ? Math.max(6, Math.min(cw * 0.58, room / (n - 1))) : cw;
+      pile._cards = groups[k];
+      pile.style.setProperty('--dx', pile._dx + 'px');
       stack.appendChild(label);
       stack.appendChild(pile);
       stage.appendChild(stack);
@@ -237,24 +242,35 @@
     }
   }
 
-  /* ---------- 滑過卡片：放大預覽 ---------- */
-  function hidePop() { pop.hidden = true; }
-  function showPop(c) {
+  /* ---------- 滑過卡片：像 macOS Dock 那樣放大 ----------
+     游標所在的那張最大，兩旁的依距離遞減；堆疊裡被放大的卡片會把鄰居往兩邊推開。
+     堆疊時上方跳出一個小名牌（標題、日期），攤平時跳出含大圖與摘要的預覽。 */
+  var DOCK_MAX = 2.1, DOCK_R = 95;     // 堆疊：最大倍率、影響範圍（像素）
+  var WALL_R = 85;                     // 攤平：影響範圍
+  var active = null;                   // 目前名牌／預覽對應的卡片
+  var magnified = [];                  // 目前有被放大的卡片元素
+  var centers = null;                  // 攤平時每張卡片的中心（頁面座標），第一次移動時量
+
+  function hidePop() { pop.hidden = true; active = null; }
+  function fillPop(c, small) {
     pop.textContent = '';
+    pop.className = small ? 'br-pop label' : 'br-pop';
     var img = c.el.querySelector('img');
-    if (img) {
+    if (img && !small) {
       var big = el('img');
       big.src = img.currentSrc || img.src;
       big.alt = '';
       pop.appendChild(big);
     }
     pop.appendChild(el('b', null, c.title));
-    pop.appendChild(el('i', null, c.date + ' · ' + c.cat));
-    if (c.el.dataset.x) pop.appendChild(el('span', null, c.el.dataset.x));
+    pop.appendChild(el('i', null, small ? c.date : c.date + ' · ' + c.cat));
+    if (!small && c.el.dataset.x) pop.appendChild(el('span', null, c.el.dataset.x));
     pop.hidden = false;
+  }
+  function placePop(c) {
     var r = c.el.getBoundingClientRect();
     var pw = pop.offsetWidth, ph = pop.offsetHeight;
-    var x = Math.min(Math.max(r.left + r.width / 2 - pw / 2, 76), window.innerWidth - pw - 8);
+    var x = Math.min(Math.max(r.left + r.width / 2 - pw / 2, 8), window.innerWidth - pw - 8);
     var y = r.top - ph - 10;
     if (y < 8) y = Math.min(r.bottom + 10, window.innerHeight - ph - 8);
     pop.style.left = Math.max(8, x) + 'px';
@@ -266,36 +282,86 @@
     for (var i = 0; i < cards.length; i++) if (cards[i].el === a) return cards[i];
     return null;
   }
-  if (canHover) {
-    stage.addEventListener('mouseover', function (e) {
-      var c = cardOf(e.target);
-      if (c) showPop(c); else hidePop();
-    });
-    stage.addEventListener('mouseleave', hidePop);
-    window.addEventListener('scroll', hidePop, { passive: true });
+
+  function calm() {                    // 游標離開：全部縮回原狀
+    magnified.forEach(function (e) { e.style.transform = ''; e.style.zIndex = ''; });
+    magnified = [];
+    stage.classList.remove('dock');
   }
-  /* 單張卡片的立體效果：滑鼠在卡片上移動時，卡片浮起來並朝游標的方向傾斜 */
-  var tilted = null;
-  function untilt() {
-    if (tilted) { tilted.classList.remove('tilt'); tilted = null; }
+  function dockPile(pile, clientX) {
+    var cs = pile._cards, n = cs.length, dx = pile._dx || 1;
+    var x = clientX - pile.getBoundingClientRect().left;
+    var s = [], left = [0], i;
+    for (i = 0; i < n; i++) {          // 用每張露出來的那一條的位置算距離
+      var d = ((i + 0.5) * dx - x) / DOCK_R;
+      s[i] = 1 + (DOCK_MAX - 1) * Math.exp(-d * d);
+    }
+    // 鄰居被推開的距離只算一半倍率，整列才不會往兩邊衝出去太多
+    var w = function (k) { return dx * (1 + (s[k] - 1) * 0.5); };
+    for (i = 1; i < n; i++) left[i] = left[i - 1] + w(i - 1);
+    // 游標底下的那一點放大前後要對在同一個位置，卡片才不會從游標底下跑掉
+    var f = Math.max(0, Math.min(n - 1e-6, x / dx)), i0 = Math.floor(f);
+    var off = x - (left[i0] + (f - i0) * w(i0));
+    for (i = 0; i < n; i++) {
+      var e = cs[i].el;
+      e.style.transform = 'translateX(' + (left[i] + off - i * dx).toFixed(1) + 'px) scale(' + s[i].toFixed(3) + ')';
+      e.style.zIndex = 400 + Math.round(s[i] * 200);
+      magnified.push(e);
+    }
   }
-  if (canHover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    stage.addEventListener('mousemove', function (e) {
-      var a = e.target.closest ? e.target.closest('.pc') : null;
-      if (a !== tilted) { untilt(); tilted = a; if (a) a.classList.add('tilt'); }
-      if (!a) return;
-      var r = a.getBoundingClientRect();
-      var px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
-      var py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
-      a.style.setProperty('--ry', (px * 16).toFixed(1) + 'deg');
-      a.style.setProperty('--rx', (-py * 14).toFixed(1) + 'deg');
-      a.style.setProperty('--gx', ((px + 1) * 50).toFixed(0) + '%');   // 反光跟著游標走
-      a.style.setProperty('--gy', ((py + 1) * 50).toFixed(0) + '%');
+  function dockWall(e) {
+    if (!centers) {
+      centers = [];
+      stage.querySelectorAll('.pc').forEach(function (a) {
+        var r = a.getBoundingClientRect();
+        centers.push([a, r.left + r.width / 2 + window.scrollX, r.top + r.height / 2 + window.scrollY, r.width]);
+      });
+    }
+    var mx = e.clientX + window.scrollX, my = e.clientY + window.scrollY;
+    centers.forEach(function (c) {
+      // 卡片越大放得越少：小縮圖放到約兩倍，大卡片只微微浮起
+      var max = c[3] < 80 ? 2.1 : c[3] < 130 ? 1.6 : 1.12;
+      var dxp = (c[1] - mx) / WALL_R, dyp = (c[2] - my) / WALL_R;
+      var sc = 1 + (max - 1) * Math.exp(-(dxp * dxp + dyp * dyp));
+      if (sc > 1.02) {
+        c[0].style.transform = 'scale(' + sc.toFixed(3) + ')';
+        c[0].style.zIndex = Math.round(sc * 200);
+        magnified.push(c[0]);
+      }
     });
-    stage.addEventListener('mouseleave', untilt);
   }
 
-  stage.addEventListener('focusin', function (e) { var c = cardOf(e.target); if (c) showPop(c); });
+  if (canHover) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.addEventListener('mousemove', function (e) {
+      var inStacks = stage.classList.contains('stacks');
+      var pile = inStacks && e.target.closest ? e.target.closest('.stack-cards') : null;
+      var c = cardOf(e.target);
+      if (!still) {
+        var old = magnified;
+        magnified = [];
+        if (pile) dockPile(pile, e.clientX);
+        else if (!inStacks && stage.classList.contains('wall')) dockWall(e);
+        old.forEach(function (x) {        // 這次沒有再被放大的，縮回去
+          if (magnified.indexOf(x) < 0) { x.style.transform = ''; x.style.zIndex = ''; }
+        });
+        stage.classList.toggle('dock', magnified.length > 0);
+        // 放大後游標底下可能換了一張，以實際在游標底下的為準
+        var under = document.elementFromPoint(e.clientX, e.clientY);
+        c = cardOf(under) || c;
+      }
+      if (!c) { hidePop(); return; }
+      if (c !== active) { active = c; fillPop(c, inStacks); }
+      placePop(c);
+    });
+    stage.addEventListener('mouseleave', function () { hidePop(); calm(); });
+    window.addEventListener('scroll', function () { hidePop(); calm(); }, { passive: true });
+  }
+
+  stage.addEventListener('focusin', function (e) {
+    var c = cardOf(e.target);
+    if (c) { active = c; fillPop(c, stage.classList.contains('stacks')); placePop(c); }
+  });
   stage.addEventListener('focusout', hidePop);
 
   /* ---------- 事件 ---------- */
