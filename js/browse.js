@@ -20,6 +20,8 @@
   var pills = document.querySelectorAll('#br-cats a');
   var canAnimate = !!stage.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var renderToken = 0;
+  // 篩選動畫的長度（毫秒）：不符合的褪色消失、留下的滑到新位置並變大、回來的淡入
+  var OUT_MS = 800, MOVE_MS = 1000, IN_MS = 800;
 
   var TAG_LIMIT = 22;      // 關鍵字先列這麼多個，其餘按「更多」才展開
   var FEW = 40, SOME = 130; // 攤平時：40 篇以下用大卡片，130 篇以下用中卡片
@@ -126,9 +128,9 @@
           a.animate([{ opacity: 1, transform: 'scale(1)', filter: 'saturate(1)' },
                      { opacity: .35, transform: 'scale(.92)', filter: 'saturate(0)', offset: .45 },
                      { opacity: 0, transform: 'scale(.5)', filter: 'saturate(0)' }],
-                    { duration: 420, easing: 'ease-in', fill: 'forwards' });
+                    { duration: OUT_MS, easing: 'ease-in', fill: 'forwards' });
         });
-        setTimeout(function () { if (token === renderToken) commit(list, view, true); }, 420);
+        setTimeout(function () { if (token === renderToken) commit(list, view, true); }, OUT_MS);
         return;
       }
     }
@@ -169,10 +171,10 @@
         if (r0) {
           c.el.animate([{ transformOrigin: '0 0', transform: 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px) scale(' + (r0.width / r1.width) + ')' },
                         { transformOrigin: '0 0', transform: 'none' }],
-                       { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+                       { duration: MOVE_MS, easing: 'cubic-bezier(.3,.7,.2,1)' });
         } else {
           c.el.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }],
-                       { duration: 420, easing: 'ease-out' });
+                       { duration: IN_MS, easing: 'ease-out' });
         }
       });
     }
