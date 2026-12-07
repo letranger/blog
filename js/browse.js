@@ -1,5 +1,5 @@
 /* 瀏覽頁（browse.html）：同一批文章卡片的三種看法
-   — 堆疊：一年（或一個月）一疊，往畫面深處排過去；點疊下面的標籤就走進那一疊
+   — 堆疊：時間軸由上往下，一年（或一個月）一列，那段時間的文章疊成一排；點左邊的標籤就走進那一疊
    — 攤平：全部變成一面縮圖牆；剩下的篇數少時卡片自動變大
    — 左邊的分類與關鍵字會跟著目前看到的文章變動，點了就是篩選；上面可以搜尋
    卡片本身由 build.el 產生，這裡只負責排列與篩選。 */
@@ -98,7 +98,6 @@
 
     stage.textContent = '';
     stage.style.removeProperty('--cw');
-    stage.style.removeProperty('--dz');
     if (!list.length) {
       stage.className = 'br-stage empty';
       stage.appendChild(el('p', 'br-none', '沒有符合的文章。'));
@@ -125,14 +124,11 @@
       if (!groups[k]) { groups[k] = []; keys.push(k); }
       groups[k].push(c);
     });
-    keys.sort();                                   // 由左到右：舊 → 新
-    var max = 0;
-    keys.forEach(function (k) { max = Math.max(max, groups[k].length); });
-    var w = stage.clientWidth || 900;
-    var cw = Math.max(54, Math.min(132, Math.floor(w / keys.length) - 14));
+    keys.sort().reverse();                         // 時間軸是直的：由上到下，新 → 舊
+    var cw = 104, labelW = 78;                     // 卡片寬、左邊時間標籤那一欄的寬（和 blog.css 對應）
+    var room = (stage.clientWidth || 900) - labelW - cw;
     stage.className = 'br-stage stacks';
     stage.style.setProperty('--cw', cw + 'px');
-    stage.style.setProperty('--dz', Math.min(70, Math.round(2600 / max)) + 'px');
     keys.forEach(function (k) {
       var stack = el('div', 'stack');
       var pile = el('div', 'stack-cards');
@@ -149,8 +145,11 @@
         if (byMonth) state.m = k; else if (/^\d{4}$/.test(k)) state.y = k;
         render();
       });
-      stack.appendChild(pile);
+      // 一疊往右攤開：篇數少就鬆一點，多就疊緊一點，剛好排滿一列
+      var n = groups[k].length;
+      pile.style.setProperty('--dx', (n > 1 ? Math.max(6, Math.min(cw * 0.58, room / (n - 1))) : 0) + 'px');
       stack.appendChild(label);
+      stack.appendChild(pile);
       stage.appendChild(stack);
     });
   }
