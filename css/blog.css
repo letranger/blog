@@ -550,6 +550,22 @@ th { background: #f7f7f7; color: var(--c-strong); }
 }
 .pc-cap { display: none; }
 
+/* 單張卡片的立體效果：滑鼠移上去，卡片浮起、放大，並朝游標的方向傾斜（角度由 browse.js 算） */
+.pc { position: relative; transition: transform .16s ease-out, box-shadow .16s ease-out; }
+.pc.tilt, .br-stage.stacks .pc.tilt, .br-stage.stacks .pc.tilt:hover {
+  z-index: 500;
+  transform: perspective(520px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.22);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 18px 34px rgba(0, 0, 0, .34);
+}
+.pc.tilt::after {                  /* 卡片表面的反光 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .42), transparent 62%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .pc { transition: none; } }
+
 /* 攤平：一面縮圖牆，篇數越少卡片越大 */
 .br-stage.wall { display: grid; gap: 8px; align-content: start; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 .br-stage.wall.some { gap: 10px; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
@@ -571,7 +587,7 @@ th { background: #f7f7f7; color: var(--c-strong); }
 .pc-cap i { display: block; margin-top: 2px; font-size: 11px; font-style: normal; color: var(--c-light); }
 
 /* 堆疊：時間軸是直的，一段時間一列（上面新、下面舊）；
-   每列左邊是時間標籤，右邊是那段時間的文章，最新的在最前面，其餘往右後方退進畫面深處 */
+   每列左邊是時間標籤，右邊是那段時間的文章疊成一排，最新的在最左、最上面 */
 .br-stage.stacks { position: relative; display: block; }
 .br-stage.stacks::before {          /* 貫穿各列的時間軸線 */
   content: "";
@@ -579,31 +595,20 @@ th { background: #f7f7f7; color: var(--c-strong); }
   top: 6px; bottom: 6px; left: 31px;
   border-left: 2px solid #e6e6e6;
 }
-.stack { position: relative; display: flex; align-items: center; margin-bottom: 22px; }
-/* 每一列自己有一個消失點（右端偏上），卡片一張張往右後方退進去、越遠越小 */
-.stack-cards {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: calc(var(--cw, 132px) * .75 + 4px);
-  perspective: 800px;
-  perspective-origin: 100% 12%;
-}
+.stack { position: relative; display: flex; align-items: center; margin-bottom: 16px; }
+.stack-cards { position: relative; flex: 1; min-width: 0; height: calc(var(--cw, 104px) * .75 + 4px); }
 .br-stage.stacks .pc {
   position: absolute;
   top: 0;
-  left: 0;
-  width: var(--cw, 132px);
+  left: calc(var(--i, 0) * var(--dx, 20px));
+  width: var(--cw, 104px);
   height: 100%;
-  transform: translateZ(calc(var(--i, 0) * var(--dz, 60px) * -1)) rotateY(14deg);
-  transform-origin: 0 50%;
-  box-shadow: 0 0 0 1px #d4d4d4, -6px 4px 12px rgba(0, 0, 0, .22);
-  transition: transform .18s ease-out;
+  z-index: calc(400 - var(--i, 0));
+  box-shadow: 0 0 0 1px #d9d9d9, -3px 1px 6px rgba(0, 0, 0, .16);
 }
 .br-stage.stacks .pc:hover, .br-stage.stacks .pc:focus-visible {
-  /* 滑到哪張，哪張就從那一疊裡站起來一點 */
-  transform: translateZ(calc(var(--i, 0) * var(--dz, 60px) * -1)) translateY(-10%) rotateY(0deg);
-  box-shadow: 0 0 0 2px var(--c-blue), 0 6px 18px rgba(51, 155, 203, .45);
+  z-index: 500;                     /* 滑到哪張，哪張就抽到最上面 */
+  box-shadow: 0 0 0 2px var(--c-blue), 0 4px 14px rgba(51, 155, 203, .4);
 }
 .br-stage.stacks .pc-txt { height: 100%; aspect-ratio: auto; font-size: 11px; }
 #content .br-stage.stacks .pc > img { height: 100%; aspect-ratio: auto; }
@@ -630,7 +635,7 @@ th { background: #f7f7f7; color: var(--c-strong); }
 /* 滑過卡片跳出的放大預覽 */
 .br-pop {
   position: fixed;
-  z-index: 30;
+  z-index: 1000;                    /* 要蓋過堆疊裡的卡片（它們的 z-index 到 500） */
   width: 264px;
   padding: 8px 8px 10px;
   font-size: 12px;
@@ -675,8 +680,4 @@ th { background: #f7f7f7; color: var(--c-strong); }
   .br-side button { flex: none; width: auto; padding: 4px 11px; background: #f4f4f4; border: 1px solid #e2e2e2; border-radius: 999px; }
   .br-side button.more { margin-top: 0; }
   .br-stage.wall.few { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .br-stage.stacks .pc { transition: none; }
 }

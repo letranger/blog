@@ -125,7 +125,8 @@
       groups[k].push(c);
     });
     keys.sort().reverse();                         // 時間軸是直的：由上到下，新 → 舊
-    var cw = 132;                                  // 最前面那張卡片的寬
+    var cw = 104, labelW = 78;                     // 卡片寬、左邊時間標籤那一欄的寬（和 blog.css 對應）
+    var room = (stage.clientWidth || 900) - labelW - cw;
     stage.className = 'br-stage stacks';
     stage.style.setProperty('--cw', cw + 'px');
     keys.forEach(function (k) {
@@ -144,9 +145,9 @@
         if (byMonth) state.m = k; else if (/^\d{4}$/.test(k)) state.y = k;
         render();
       });
-      // 一疊往右後方退進畫面深處：篇數少就排鬆一點，多就排緊一點，最深的那張大約縮到三成
+      // 一疊往右攤開：篇數少就鬆一點，多就疊緊一點，剛好排滿一列
       var n = groups[k].length;
-      pile.style.setProperty('--dz', (n > 1 ? Math.min(170, 1900 / (n - 1)) : 0) + 'px');
+      pile.style.setProperty('--dx', (n > 1 ? Math.max(6, Math.min(cw * 0.58, room / (n - 1))) : 0) + 'px');
       stack.appendChild(label);
       stack.appendChild(pile);
       stage.appendChild(stack);
@@ -273,6 +274,27 @@
     stage.addEventListener('mouseleave', hidePop);
     window.addEventListener('scroll', hidePop, { passive: true });
   }
+  /* 單張卡片的立體效果：滑鼠在卡片上移動時，卡片浮起來並朝游標的方向傾斜 */
+  var tilted = null;
+  function untilt() {
+    if (tilted) { tilted.classList.remove('tilt'); tilted = null; }
+  }
+  if (canHover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stage.addEventListener('mousemove', function (e) {
+      var a = e.target.closest ? e.target.closest('.pc') : null;
+      if (a !== tilted) { untilt(); tilted = a; if (a) a.classList.add('tilt'); }
+      if (!a) return;
+      var r = a.getBoundingClientRect();
+      var px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+      var py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+      a.style.setProperty('--ry', (px * 16).toFixed(1) + 'deg');
+      a.style.setProperty('--rx', (-py * 14).toFixed(1) + 'deg');
+      a.style.setProperty('--gx', ((px + 1) * 50).toFixed(0) + '%');   // 反光跟著游標走
+      a.style.setProperty('--gy', ((py + 1) * 50).toFixed(0) + '%');
+    });
+    stage.addEventListener('mouseleave', untilt);
+  }
+
   stage.addEventListener('focusin', function (e) { var c = cardOf(e.target); if (c) showPop(c); });
   stage.addEventListener('focusout', hidePop);
 
