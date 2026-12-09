@@ -308,11 +308,25 @@ ACTIVE 是目前所在的頁面檔名（文章頁為 nil）。"
               blog/nav "\n")
    "\n</nav>\n"))
 
+(defun blog/analytics ()
+  "流量統計的追蹤碼：讀上一層 analytics.org 裡的 #+HTML_HEAD_EXTRA 各行，和其他教材共用同一份。
+找不到檔案時回傳空字串，網站照常產生。"
+  (let ((f (expand-file-name "../analytics.org" blog/root)))
+    (if (not (file-readable-p f)) ""
+      (with-temp-buffer
+        (insert-file-contents f)
+        (let (lines)
+          (goto-char (point-min))
+          (while (re-search-forward "^#\\+HTML_HEAD_EXTRA: \\(.*\\)$" nil t)
+            (push (match-string 1) lines))
+          (if lines (concat (mapconcat #'identity (nreverse lines) "\n") "\n") ""))))))
+
 (defun blog/head (up kind)
   "KIND 是頁面種類：home、list、browse 或 post，會變成 <html> 上的 class 給 CSS 用。"
   (concat "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
           "<link rel=\"stylesheet\" type=\"text/css\" href=\"" up "css/blog.css\" />\n"
-          "<script>document.documentElement.className='kind-" kind "';</script>\n"))
+          "<script>document.documentElement.className='kind-" kind "';</script>\n"
+          (blog/analytics)))
 
 (defun blog/post-extras (_backend)
   "在文章開頭加上日期、分類、標籤，結尾加上前後篇連結。"
